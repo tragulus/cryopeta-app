@@ -470,6 +470,14 @@ input:focus,select:focus,textarea:focus,.search input:focus{outline:none;border-
 #home .tile.p i{background:rgba(255,255,255,.22);color:inherit}
 #home .tile b{font-size:16px;font-weight:600}
 #home .srch{background:var(--soft);border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+#home .qwrap{position:relative;flex:1}#home .qwrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut);pointer-events:none}
+#home input.qsearch{width:100%;box-sizing:border-box;padding:13px 14px 13px 42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;min-height:48px}
+#home input.qsearch:focus{outline:2px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:1px;border-color:var(--acc)}
+#home .hres{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}
+#home .hres button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;box-shadow:var(--shadow)}
+#home .hres button span{flex:1;min-width:0}#home .hres b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .hres small{display:block;color:var(--mut);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .hres em{font-style:normal;color:var(--mut)}#home .hnone{color:var(--mut);font-size:13.5px;padding:8px 2px;margin:0}
 #home .chips button,#home .chips span{background:var(--surface);border:1px solid var(--line);color:var(--mut)}
 #home .lng{background:var(--soft);border:1px solid var(--line)}
 #home .lng button{color:var(--mut)}#home .lng button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
@@ -14046,7 +14054,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.18.1';
+const KEY='labsampel3d.v1',APP_VERSION='0.18.2';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14684,6 +14692,7 @@ let LNCH=false;
 function showLaunch(){const h=$('#home'),gear=$('#imTheme').innerHTML,last=l=>{const t=(l.log&&l.log[0]&&l.log[0].t)||0;return t?`aktif ${dur(Date.now()-t)} lalu`:''};
  h.innerHTML=`<div class="hm"><div class="top"><b>${$('.brand svg').outerHTML}CryoPeta</b><button class="ib" data-h="settings" aria-label="Pengaturan">${gear}</button></div>
  <h1 class="lh">Pilih lab</h1><p class="lsub">Sampel dicatat per lab. Pilih lab yang mau dibuka.</p>
+ ${qSearchHtml()}
  <div class="llist">${DB.labs.map(l=>{const n=l.units.reduce((a,u)=>a+unitN(u),0),nu=l.units.filter(u=>!isBench(u)).length;return `<button class="lcard${l===S?' on':''}" data-h="open" data-v="${l.id}">${labLogo(l,'llogo')||`<i>${labInitials(l)}</i>`}<span><b>${esc(l.lab)}</b><small>${nu} unit · ${n.toLocaleString(LOC())} sampel${last(l)?' · '+last(l):''}</small></span><em>›</em></button>`}).join('')}</div>
  <div class="lacts"><button class="p" data-h="newlab">+ Lab baru</button><button data-h="lexcel">Isi lab baru dari Excel</button></div>
  <div class="foot"><small class="ver" data-notr>CryoPeta ${APP_VERSION}</small></div></div>`;
@@ -14904,11 +14913,17 @@ async function backupNow(){const data=JSON.stringify(DB),f=new File([data],`cryo
  if(sh){const f=sh;try{await navigator.share({files:[f],title:'Cadangan CryoPeta'});markBk();toast('Cadangan dibuat');reHome();return}catch(e){if(e&&e.name==='AbortError')return}}
  download(f,f.name);markBk();toast('Cadangan disimpan. Simpan file ini ke Google Drive.');reHome()}
 function homeExtra(n){if(REMOTE)return '';return window.CRYO_PWA&&!STANDALONE()&&instEvt?`<div class="bk"><span>Pasang CryoPeta sebagai aplikasi</span><button data-h="install">Pasang</button></div>`:''}
+function homeSearch(q){const box=$('#hres');if(!box)return;q=String(q||'').trim().toLowerCase();if(q.length<2){box.innerHTML='';return}
+ const out=[];for(const L of DB.labs)for(const u of L.units)for(const r of u.racks)for(const b of r.boxes)for(const pos in b.s){const x=b.s[pos];if(!x)continue;
+  const hay=[x.name,x.type,x.owner,x.notes,b.name,u.name,L.lab,...Object.values(x.x||{})].join(' ').toLowerCase();
+  if(hay.includes(q))out.push({L,u,r,b,pos,x});if(out.length>=30)break}
+ box.innerHTML=out.length?out.map(o=>`<button data-h="goto" data-v="${o.L.id}|${o.b.id}|${o.pos}"><span><b>${esc(o.x.name)}${o.x.type?` · ${esc(o.x.type)}`:''}${o.x.owner?` · ${esc(o.x.owner)}`:''}</b><small>${esc(o.L.lab)} › ${esc(o.u.name)} › ${esc(o.r.name)} › ${esc(o.b.name)} › ${esc(posLbl(o.b,o.pos))}</small></span><em>›</em></button>`).join(''):`<p class="hnone">Tidak ada sampel cocok dengan “${esc(q)}”.</p>`}
+const qSearchHtml=()=>`<div class="srow"><div class="qwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="qsearch" type="search" placeholder="Cari sampel, jenis, pemilik…" autocomplete="off" aria-label="Cari sampel"></div><button class="scanb" data-h="scan" aria-label="Scan QR label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></button></div><div class="hres" id="hres"></div>`;
 function showHome(){const n=allSamples().length,ex=allSamples().filter(x=>isExp(x.s)).length,out=outList().length,h=$('#home');
  const opts=DB.labs.map(l=>opt(l.id,l.lab,l===S)).join('')+opt('__new','+ Lab baru…');
  h.innerHTML=`<div class="hm"><div class="top"><b>${$('.brand svg').outerHTML}CryoPeta</b><button class="ib" data-h="settings" aria-label="Pengaturan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
  <div class="hero">${labLogo(S,'hlogo')}<div><small>Lab Anda</small><label class="lab">${esc(S.lab)}<select data-h="lab" aria-label="Pilih lab">${opts}</select></label><p>${n.toLocaleString(LOC())} sampel di ${S.units.length} unit penyimpanan</p><button class="chlab" data-h="labs">Ganti lab</button></div></div>
- ${S.units.some(u=>!isBench(u))?` <div class="srow"><button class="srch" data-h="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cari sampel, jenis, pemilik…</button><button class="scanb" data-h="scan" aria-label="Scan QR label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></button></div>
+ ${S.units.some(u=>!isBench(u))?` ${qSearchHtml()}
  <button class="tile p" data-h="add"><i>${ICN2.plus}</i><span><b>Tambah sampel</b><small>Pilih freezer, rak, kotak, lalu posisi</small></span><em>›</em></button>
  <button class="tile" data-h="new"><i>${HICN.new}</i><span><b>Siapkan sampel baru</b><small>Catat di meja kerja, simpan ke freezer nanti</small></span><em>›</em></button>
  <button class="tile" data-h="work"><i>${HICN.work}</i><span><b>Kerja dengan sampel</b><small>Ambil dari freezer ke meja, lalu kembalikan</small></span><em>›</em></button>
@@ -14928,10 +14943,12 @@ const HOME={
  new:()=>{closeHome();const bx=allBoxes().find(x=>isBench(x.u)&&nOf(x.b)<cap(x.b));if(bx)openBox(bx.b.id);else if(V.view!=='lab')openLab();V.list=null;V.quick=bx?{step:4,unitId:bx.u.id,rackId:bx.r.id,boxId:bx.b.id,pos:firstEmpty(bx.b.id)}:{step:1,fromHome:true};renderPanel();toPanel();const n=$('#s-name');if(n)n.focus({preventScroll:true})},
  work:()=>{closeHome();V.quick=null;if(V.view!=='lab')openLab();V.list={f:'all',work:true,sort:'name'};renderPanel();toPanel()},
  exp:()=>{closeHome();V.quick=null;if(V.view!=='lab')openLab();V.list={f:'exp'};renderPanel();toPanel()},
+ goto:v=>{const [lid,bid,pos]=String(v).split('|');hap(10);if(lid!==S.id){const L=DB.labs.find(l=>l.id===lid);if(L){DB.cur=lid;S=L;undoStack=[];savePref();renderLabSel()}}closeHome();openBox(bid,pos);toPanel()},
  search:()=>{closeHome();if(matchMedia('(max-width:820px)').matches)$('#imSearch').click();else $('#q').focus()},
  theme:()=>{$('#themeBtn').click()},settings:()=>showSet(),addunit:()=>{closeHome();openWz()},addexcel:()=>{closeHome();if(V.view!=='lab')openLab();downloadTemplate('full');setTimeout(()=>{const d=$('[data-act=pickImport]');if(d)d.scrollIntoView({block:'center'})},200);toast('Template diunduh. Isi di Excel, lalu tekan Impor Excel/CSV/JSON.')},scan:()=>openScan(),labs:()=>showLaunch(),open:id=>{if(id!==S.id){const L=DB.labs.find(l=>l.id===id);if(L){DB.cur=id;S=L;undoStack=[];V={view:'lab'};savePref();renderLabSel();rebuild(true);renderPanel()}}showHome()},newlab:()=>newLabFlow(),lexcel:()=>newLabFlow(),lrestore:()=>INTRO_ACT.restore(),intro:()=>showIntro(false),manual:()=>showDoc('man'),about:()=>showDoc('about'),backup:()=>backupNow(),install:async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;showHome()},'lang-id':()=>{setLang('id');reHome()},'lang-en':()=>{setLang('en');reHome()}};
 function reHome(){const h=$('#home');if(h.hidden)return;if(h.dataset.mode==='launch')showLaunch();else showHome()}
 $('#home').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(b&&HOME[b.dataset.h])HOME[b.dataset.h](b.dataset.v)});
+$('#home').addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('qsearch'))homeSearch(e.target.value)});
 $('#home').addEventListener('change',e=>{if(e.target.dataset.h!=='lab')return;const v=e.target.value,m=$('#labSel');m.value=v;if(v==='__new'){closeHome()}m.dispatchEvent(new Event('change'));if(v!=='__new')showHome()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#home').hidden)HOME.view()});
 $('.brand').classList.add('home-go');$('.brand').addEventListener('click',showHome);
