@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CryoPeta">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.CRYO_PWA=1;if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&window.__hadSW&&typeof toast==="function")toast(T("Versi baru CryoPeta terpasang. Berlaku saat aplikasi dibuka lagi."))})})});window.__hadSW=!!navigator.serviceWorker.controller})</script>
+<script>window.CRYO_PWA=1;if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){var had=!!navigator.serviceWorker.controller;function banner(){if(document.getElementById("cryo-upd"))return;var d=document.createElement("div");d.id="cryo-upd";d.setAttribute("style","position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#0b1b33;color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px system-ui,sans-serif");d.innerHTML="<span>Versi baru CryoPeta tersedia.</span>";var b=document.createElement("button");b.textContent="Muat ulang";b.setAttribute("style","background:#2f7cf6;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 15px system-ui,sans-serif;min-height:44px");b.onclick=function(){location.reload()};d.appendChild(b);document.body.appendChild(d)}navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update()});r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&had)banner()})})})})</script>
 <title>CryoPeta</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13888,7 +13888,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.17.1';
+const KEY='labsampel3d.v1',APP_VERSION='0.17.2';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
