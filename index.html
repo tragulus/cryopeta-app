@@ -14082,7 +14082,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.18.7';
+const KEY='labsampel3d.v1',APP_VERSION='0.18.8';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14286,11 +14286,12 @@ $('#themeBtn').addEventListener('click',()=>{const i=THEMES.findIndex(a=>a[0]===
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const stage=$('#stage');
 let renderer,GL=true,LITE=false;try{LITE=localStorage.getItem('cryopeta.lite')==='1'}catch(e){}
-try{if(LITE)throw new Error('lite');const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw new Error('WebGL tidak tersedia');renderer=new THREE.WebGLRenderer({antialias:(window.devicePixelRatio||1)<2,powerPreference:'default'})}
+try{if(LITE)throw new Error('lite');if(!window.WebGLRenderingContext)throw new Error('WebGL tidak tersedia');renderer=new THREE.WebGLRenderer({antialias:(window.devicePixelRatio||1)<2,powerPreference:'default'})}
 catch(e){GL=false;console.warn('3D off:',e);renderer={domElement:document.createElement('canvas'),setPixelRatio(){},setSize(){},render(){}};stage.classList.add('nogl');stage.insertAdjacentHTML('beforeend',LITE?'<div id="nogl"><b>Mode ringan aktif: peta 3D dimatikan.</b><span>Semua fitur tetap bisa dipakai lewat kartu dan peta kotak 2D. Ubah di Pengaturan › Tampilan.</span></div>':'<div id="nogl"><b>Tampilan 3D tidak bisa dimuat di perangkat ini.</b><span>Semua fitur tetap bisa dipakai lewat panel: daftar unit, rak, kotak, dan grid posisi.</span></div>')}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,matchMedia('(max-width:820px)').matches?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 stage.prepend(renderer.domElement);
+if(GL)renderer.domElement.addEventListener('webglcontextrestored',()=>{try{rebuild(false)}catch(e){}kick3D(10)});
 if(GL)renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('Tampilan 3D berhenti (memori grafis HP penuh). Muat ulang halaman, atau aktifkan Mode ringan di Pengaturan › Tampilan.')});
 const canvas=renderer.domElement;
 const scene=new THREE.Scene();
@@ -15033,14 +15034,15 @@ function unitSvg(u){const t=u.type,c='var(--acc)',f='var(--bg)',l='var(--line)',
 const tempOf=u=>{const m=String(u.temp||'').replace(/[−–]/g,'-').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
 function tPal(u){const t=tempOf(u);if(u.type==='ln2'||(t!==null&&t<=-120))return['#67e8f9','#2e1065'];if(u.type==='bench')return['#fcd34d','#7c2d12'];if(t===null)return['#93c5fd','#1e293b'];if(t<=-50)return['#38bdf8','#0b1f4d'];if(t<=-5)return['#818cf8','#1e3a8a'];if(t<=12)return['#5eead4','#134e4a'];return['#fcd34d','#7c2d12']}
 const tempTxt=u=>{const t=tempOf(u);return t===null?esc(u.temp||''):`${t<0?'−':''}${Math.abs(t)}°<small>C</small>`};
-const thumbs={};let TR=null;
+const thumbs={};let TR=null,trT=0;
+function releaseTR(){clearTimeout(trT);trT=setTimeout(()=>{if(!TR)return;try{TR.dispose();TR.forceContextLoss();TR.domElement.width=TR.domElement.height=1}catch(e){}TR=null},1500)}
 function thumb(u){const key=[u.type,u.temp,u.racks.length,isDark()].join('|');if(thumbs[key])return thumbs[key];if(!GL)return null;
  try{if(!TR){TR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});TR.outputEncoding=THREE.sRGBEncoding;TR.setPixelRatio(1);TR.setSize(360,420)}
   const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x6b7d93,.95));const l1=new THREE.DirectionalLight(0xffffff,.9);l1.position.set(3,6,5);sc.add(l1);const l2=new THREE.DirectionalLight(0x9be7ff,.45);l2.position.set(-4,2,-2);sc.add(l2);
   const g=makeUnit(u,false,false);g.children.filter(c=>c.material&&c.material.map&&c.material.transparent&&c.material.depthWrite===false).forEach(c=>g.remove(c));sc.add(g);
   const bb=new THREE.Box3().setFromObject(g),sz=bb.getSize(new THREE.Vector3()),ct=bb.getCenter(new THREE.Vector3());
   const cam=new THREE.PerspectiveCamera(24,360/420,.05,50),sph=bb.getBoundingSphere(new THREE.Sphere()),vf=12*Math.PI/180,hf=Math.atan(Math.tan(vf)*360/420),R=sph.radius/Math.sin(Math.min(vf,hf))*.92,dir=new THREE.Vector3(.45,.3,.88).normalize();
-  cam.position.copy(sph.center).addScaledVector(dir,R);cam.lookAt(sph.center);TR.render(sc,cam);const url=TR.domElement.toDataURL('image/png');
+  cam.position.copy(sph.center).addScaledVector(dir,R);cam.lookAt(sph.center);TR.render(sc,cam);const url=TR.domElement.toDataURL('image/png');releaseTR();
   sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=o.material;(Array.isArray(m)?m:[m]).forEach(x=>{if(x.map)x.map.dispose();x.dispose()})}});
   return thumbs[key]=url}catch(e){console.warn('thumb',e);return null}}
 function renderImbar(cardsOn){const imm=matchMedia('(max-width:820px)').matches,B=document.body,was=[B.classList.contains('imm'),B.classList.contains('labv')].join();
