@@ -14064,7 +14064,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.18.3';
+const KEY='labsampel3d.v1',APP_VERSION='0.18.4';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14241,7 +14241,7 @@ let undoStack=[];
 function mutate(msg,fn){undoStack.push(JSON.stringify(S));if(undoStack.length>30)undoStack.shift();fn();S.log.unshift({t:Date.now(),m:msg,...(USER?{u:USER}:{})});S.log=S.log.slice(0,300);save();toast(msg,true);fixView();rebuild(false);renderPanel()}
 function undo(){const p=undoStack.pop();if(!p)return;setS(JSON.parse(p));S.log.unshift({t:Date.now(),m:'Perubahan terakhir dibatalkan'});save();fixView();rebuild(false);renderPanel();toast('Perubahan dibatalkan')}
 let toastT;
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.btn.p,.tile.p,.lacts button.p,#fab,.gbtns .btn.p'))hap(10)});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn.p,.tile.p,.lacts button.p,#fab,.gbtns .btn.p,button[type=submit].p,.labcard,.tabs button'))hap(25)},{passive:true});
 function toast(m,canUndo){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>`+(canUndo?'<button type="button">Urungkan</button>':'');t.hidden=false;const b=t.querySelector('button');if(b)b.onclick=()=>{t.hidden=true;undo()};clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,5000)}
 
 /* ---------- view state ---------- */
@@ -14718,7 +14718,7 @@ async function openScan(){let el=$('#scan');if(!el){el=document.body.appendChild
  const v=el.querySelector('video');v.srcObject=scanStream;try{await v.play()}catch(e){}
  const bd='BarcodeDetector' in window?new BarcodeDetector({formats:['qr_code']}):null,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
  const tick=async()=>{if(!scanStream)return;let txt='';try{if(v.readyState>=2){if(bd){const r=await bd.detect(v);if(r[0])txt=r[0].rawValue}else if(window.jsQR){const w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);const r=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r)txt=r.data}}}catch(e){}
-  if(txt){hap([15,40,15]);closeScan();openScanned(txt);return}scanLoop=setTimeout(tick,180)};tick()}
+  if(txt){hap([30,60,30]);closeScan();openScanned(txt);return}scanLoop=setTimeout(tick,180)};tick()}
 function closeScan(){clearTimeout(scanLoop);if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const el=$('#scan');if(el)el.hidden=true;document.body.classList.remove('introv')}
 function openScanned(txt){const parts=String(txt).split('|').map(x=>x.trim()),nm=(parts[0]||'').toLowerCase(),loc=parts[1]||'';
  const tryLab=L=>{for(const u of L.units)for(const r of u.racks)for(const b of r.boxes){if(loc&&loc.toLowerCase().startsWith(b.name.toLowerCase()+' ')){const pl=loc.slice(b.name.length+1).trim();for(const p in b.s){if(b.s[p]&&posLbl(b,p).toLowerCase()===pl.toLowerCase())return {b,p}}}}
@@ -14855,7 +14855,7 @@ const SETA={tab:v=>{SETTAB=v;renderSet();$('#set').scrollTop=0},close:()=>closeS
   if(!gsValid(u)){toast('URL belum benar. Harus diawali https://script.google.com/macros/s/ dan berakhiran /exec');return}
   gsSet('url',u);if(el)el.textContent='Menguji koneksi…';
   try{await gsTest(u);toast('Koneksi berhasil. Lanjut tekan Sinkron sekarang.');renderSet()}
-  catch(e){hap([30,50,30]);if(el)el.textContent='Koneksi gagal: '+e.message;toast('Koneksi gagal. Periksa URL dan izin web app.')}},
+  catch(e){hap([45,70,45]);if(el)el.textContent='Koneksi gagal: '+e.message;toast('Koneksi gagal. Periksa URL dan izin web app.')}},
  gsyncNow:async()=>{const u=(($('#set-gsync-url')||{}).value||'').trim();
   if(!gsValid(u)){toast('Tempel dulu URL web app yang berakhiran /exec');return}
   gsSet('url',u);await gsSync(true);renderSet()},
@@ -14864,7 +14864,7 @@ $('#set').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if
 $('#set').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(e.target.id==='set-sw'){switchLab(e.target.value);renderSet();return}if(!f)return;if(e.target.dataset.photo&&f){const pre=e.target.dataset.photo;resizeImg(f).then(d=>{$('#'+pre+'photo').value=d;$('#'+pre+'prev').innerHTML=`<img src="${d}" alt="Pratinjau foto"><span class="mut">${Math.round(d.length*.75/1024)} KB · tersimpan saat formulir disimpan</span>`},()=>toast('Berkas bukan gambar'));e.target.value='';return}
  if(e.target.id==='nu-preset'){const P=PRESETS[e.target.value];if(P[1]){$('#nu-name').value=P[0];$('#nu-type').value=P[1];$('#nu-temp').value=P[2];$('#nu-racks').value=P[3];$('#nu-cap').value=P[4];$('#nu-kind').value=P[5];$('#nu-kind').closest('form').querySelector('.custom-size').hidden=true}else $('#nu-name').select();if(e.target.form)updSum(e.target.form);return}
  if(e.target.matches&&e.target.matches('[data-size]')){e.target.closest('form').querySelector('.custom-size').hidden=e.target.value!=='custom';if(e.target.form)updSum(e.target.form);return}
- if(e.target.id==='set-logo-file'){resizeLogo(f).then(d=>{mutate(`Logo ${S.lab} diperbarui`,()=>{S.logo=d});hap([12,40,12]);renderSet();reHome()}).catch(err=>{hap([30,50,30]);toast('Logo tidak bisa dibaca: '+err.message)});e.target.value='';return}if(e.target.id==='set-imp'){closeSet();closeHome();if(V.view!=='lab')openLab();importFile(f)}else if(e.target.id==='set-impT'){importTypes(f);setTimeout(renderSet,400)}e.target.value=''});
+ if(e.target.id==='set-logo-file'){resizeLogo(f).then(d=>{mutate(`Logo ${S.lab} diperbarui`,()=>{S.logo=d});hap([25,50,25]);renderSet();reHome()}).catch(err=>{hap([45,70,45]);toast('Logo tidak bisa dibaca: '+err.message)});e.target.value='';return}if(e.target.id==='set-imp'){closeSet();closeHome();if(V.view!=='lab')openLab();importFile(f)}else if(e.target.id==='set-impT'){importTypes(f);setTimeout(renderSet,400)}e.target.value=''});
 $('#set').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!FORM[f.dataset.form])return;if(f.dataset.form==='addUnit'){closeSet();closeHome()}FORM[f.dataset.form](new FormData(f),f);if(!$('#set').hidden){renderSet();reHome()}});
 $('#set').addEventListener('input',e=>{if(e.target.form&&e.target.type==='number')updSum(e.target.form)});
 $('#set').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='set-lab'){e.preventDefault();SETA.labName()}else if(id==='set-user'){e.preventDefault();SETA.userName()}else if(/^pin\d$/.test(id)&&SDLG){e.preventDefault();(SDLG.k==='reset'?SETA.doReset:SETA.savePin)()}});
@@ -14977,7 +14977,7 @@ const HOME={
  new:()=>{closeHome();const bx=allBoxes().find(x=>isBench(x.u)&&nOf(x.b)<cap(x.b));if(bx)openBox(bx.b.id);else if(V.view!=='lab')openLab();V.list=null;V.quick=bx?{step:4,unitId:bx.u.id,rackId:bx.r.id,boxId:bx.b.id,pos:firstEmpty(bx.b.id)}:{step:1,fromHome:true};renderPanel();toPanel();const n=$('#s-name');if(n)n.focus({preventScroll:true})},
  work:()=>{closeHome();V.quick=null;if(V.view!=='lab')openLab();V.list={f:'all',work:true,sort:'name'};renderPanel();toPanel()},
  exp:()=>{closeHome();V.quick=null;if(V.view!=='lab')openLab();V.list={f:'exp'};renderPanel();toPanel()},
- goto:v=>{const [lid,bid,pos]=String(v).split('|');hap(10);if(lid!==S.id){const L=DB.labs.find(l=>l.id===lid);if(L){DB.cur=lid;S=L;undoStack=[];savePref();renderLabSel()}}closeHome();openBox(bid,pos);toPanel()},
+ goto:v=>{const [lid,bid,pos]=String(v).split('|');hap(25);if(lid!==S.id){const L=DB.labs.find(l=>l.id===lid);if(L){DB.cur=lid;S=L;undoStack=[];savePref();renderLabSel()}}closeHome();openBox(bid,pos);toPanel()},
  search:()=>{closeHome();if(matchMedia('(max-width:820px)').matches)$('#imSearch').click();else $('#q').focus()},
  theme:()=>{$('#themeBtn').click()},settings:()=>showSet(),addunit:()=>{closeHome();openWz()},addexcel:()=>{closeHome();if(V.view!=='lab')openLab();downloadTemplate('full');setTimeout(()=>{const d=$('[data-act=pickImport]');if(d)d.scrollIntoView({block:'center'})},200);toast('Template diunduh. Isi di Excel, lalu tekan Impor Excel/CSV/JSON.')},scan:()=>openScan(),labs:()=>showLaunch(),open:id=>{if(id!==S.id){const L=DB.labs.find(l=>l.id===id);if(L){DB.cur=id;S=L;undoStack=[];V={view:'lab'};savePref();renderLabSel();rebuild(true);renderPanel()}}showHome()},newlab:()=>newLabFlow(),lexcel:()=>newLabFlow(),lrestore:()=>INTRO_ACT.restore(),intro:()=>showIntro(false),manual:()=>showDoc('man'),about:()=>showDoc('about'),backup:()=>backupNow(),install:async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;showHome()},'lang-id':()=>{setLang('id');reHome()},'lang-en':()=>{setLang('en');reHome()}};
 function reHome(){const h=$('#home');if(h.hidden)return;if(h.dataset.mode==='launch')showLaunch();else showHome()}
@@ -15036,7 +15036,7 @@ function cardFocus(){const box=$('#cards');if(box.hidden)return;const mid=box.sc
  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('ucard')){e.target.click();return}if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}})}
 function openUnit(id){V={view:'unit',unitId:id,lastUnit:id};rebuild(true);renderPanel()}
 function openBox(id,pos){const x=findBox(id);V={view:'box',unitId:x.u.id,boxId:id,pos:pos||null};rebuild(true);renderPanel()}
-function selectCell(pos){hap(8);V.pos=pos;V.mode=null;placeRing(selRing,pos);renderPanel();if(matchMedia('(max-width:820px)').matches)(panel.querySelector('.card')||panel).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+function selectCell(pos){hap(25);V.pos=pos;V.mode=null;placeRing(selRing,pos);renderPanel();if(matchMedia('(max-width:820px)').matches)(panel.querySelector('.card')||panel).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 function renderCrumbs(){const c=$('#crumbs');const parts=[];
  if(V.view==='lab')parts.push(`<span>${esc(S.lab)}</span>`);else parts.push(`<button data-go="lab">Lab</button>`);
  if(V.unitId){const u=findUnit(V.unitId);parts.push('<b>›</b>',V.view==='unit'?`<span>${esc(u.name)}</span>`:`<button data-go="unit">${esc(u.name)}</button>`)}
@@ -15244,7 +15244,7 @@ function pList(){
  ${rows.slice(0,400).map(x=>`<tr><td><button data-act="goto" data-id="${x.b.id}|${x.pos}">${esc(x.s.name)}</button><br><span class="mut">${esc(x.s.type)}</span></td><td>${esc(x.u.name)}<br><span class="mut">${esc(x.b.name)} · ${esc(x.pos)}</span></td><td style="white-space:nowrap${isExp(x.s)?';color:var(--warn)':''}">${fmtDate(x.s.exp)}</td></tr>`).join('')}</tbody></table></div>${rows.length>400?'<p class="mut">Menampilkan 400 pertama. Persempit saringan.</p>':''}`}
 function saveNew(boxId,pos0,f){const {b}=findBox(boxId);const n=Math.max(1,Math.min(100,+f.get('n')||1));const base={name:f.get('name').trim(),type:f.get('type'),owner:f.get('owner').trim(),date:f.get('date'),exp:f.get('exp'),qty:f.get('qty').trim(),notes:f.get('notes').trim(),x:readX(f)};
   const ps=[];const st=parsePos(pos0),startI=st[0]*b.cols+st[1];for(let i=startI;i<cap(b)&&ps.length<n;i++){const p=posName(Math.floor(i/b.cols),i%b.cols);if(!b.s[p])ps.push(p)}
-  if(ps.length<n){hap([30,50,30]);toast(`Hanya ${ps.length} posisi kosong tersisa setelah ${pos0}`)}else hap([12,40,12]);
+  if(ps.length<n){hap([45,70,45]);toast(`Hanya ${ps.length} posisi kosong tersisa setelah ${pos0}`)}else hap([25,50,25]);
   mutate(ps.length>1?`${ps.length} tabung ${base.name} disimpan di ${b.name} ${ps[0]}–${ps[ps.length-1]}`:`${base.name} disimpan di ${b.name} ${ps[0]}`,()=>ps.forEach((p,i)=>b.s[p]={...base,x:{...base.x},name:n>1?`${base.name}-${i+1}`:base.name}));return ps}
 function boxOpts(sel){return S.units.map(u=>`<optgroup label="${esc(u.name)}">${u.racks.flatMap(r=>r.boxes.map(b=>`<option value="${b.id}"${b.id===sel?' selected':''}${nOf(b)>=cap(b)?' disabled':''}>${esc(r.name)} · ${esc(b.name)} (${cap(b)-nOf(b)} kosong)</option>`)).join('')}</optgroup>`).join('')}
 function firstEmpty(id){const {b}=findBox(id);for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){const p=posName(r,c);if(!b.s[p])return p}return null}
