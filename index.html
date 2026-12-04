@@ -373,6 +373,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #toast{border-radius:14px;padding:12px 14px 12px 18px;box-shadow:0 16px 40px -12px rgba(0,0,0,.45);max-width:min(92vw,520px)}
 #toast button{min-height:38px;border-radius:9px;padding:6px 12px}
 @media(max-width:820px){.btn,.chip{min-height:46px}#set .sr{padding:15px 16px}.gbtns .btn{flex-basis:100%}}
+
+#set .sr.accentrow{flex-wrap:wrap;cursor:default}
+#set .sr.accentrow .sw{display:flex;flex-wrap:wrap;gap:12px;width:100%;flex:1 1 100%;padding:2px}
+#set .sr.accentrow .sw button{position:relative;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:1;padding:0;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+#set .sr.accentrow .sw button.on{box-shadow:0 0 0 3px var(--ink)}
+#set .sr.accentrow .sw button.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 20px/1 Inter,system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -13888,7 +13894,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.17.2';
+const KEY='labsampel3d.v1',APP_VERSION='0.17.3';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14561,7 +14567,7 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
  <h2>${L('Tampilan','Display')}</h2><div class="grp">
   <div class="sr wrap"><span><b>${L('Bahasa','Language')}</b></span>${seg('lang',[['id','Indonesia'],['en','English']],LANG)}</div>
   <div class="sr wrap"><span><b>${L('Tema','Theme')}</b></span>${seg('theme',[['auto',L('Otomatis','Auto')],['light',L('Terang','Light')],['dark',L('Gelap','Dark')]],theme)}</div>
-  <div class="sr wrap"><span><b>${L('Warna aplikasi','App colour')}</b></span><div class="sw">${ACCENTS.map(([k,c,nm])=>`<button data-s="accent" data-v="${k}" class="${k===accent?'on':''}" style="background:${c}" aria-label="${esc(nm)}" title="${esc(nm)}"></button>`).join('')}</div></div></div>
+  <div class="sr wrap accentrow"><span><b>${L('Warna aplikasi','App colour')}</b></span><div class="sw" role="group" aria-label="${L('Warna aplikasi','App colour')}">${ACCENTS.map(([k,c,nm])=>`<button type="button" data-s="accent" data-v="${k}" class="${k===accent?'on':''}" style="background:${c}" aria-label="${esc(nm)}" aria-pressed="${k===accent}" title="${esc(nm)}"></button>`).join('')}</div></div></div>
  ${REMOTE?'':`<h2>${L('Pengguna','User')}</h2><div class="grp"><div class="sr"><input type="text" id="set-user" value="${esc(USER)}" placeholder="${L('Nama Anda, mis. Rina','Your name, e.g. Rina')}" aria-label="${L('Nama Anda','Your name')}"><button class="sb" data-s="userName">${L('Simpan','Save')}</button></div><div class="sr" style="cursor:default"><span><small>${L('Nama ini dicatat di riwayat setiap perubahan, jadi terlihat siapa yang menyimpan atau mengambil sampel.','This name is recorded in the history of every change, so you can see who stored or took a sample.')}</small></span></div></div>`}
  <h2>${L('Alat','Tools')}</h2><div class="grp">${row('scan',L('Scan QR label','Scan label QR'),L('Arahkan kamera ke label untuk langsung membuka posisi sampel','Point the camera at a label to open the sample position'))}</div>
  <h2>Lab</h2><div class="grp">
@@ -14581,10 +14587,10 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
   ${row('imp',L('Impor Excel yang sudah diisi','Import a filled-in Excel'),L('Juga untuk CSV dan file cadangan','Also for CSV and backup files'),'<em>↑</em>')}</div>
  ${REMOTE?'':`<h2>${L('Sinkron Google','Google sync')}</h2><div class="grp">
   <ol class="gsteps">
-   <li>${L('Tekan <b>Salin kode Google Script</b> — kode servernya sudah ada di aplikasi ini, tidak perlu membuka repo atau file lain.','Tap <b>Copy the Google Script code</b> — the server code is already inside this app; no repository or other file needed.')}</li>
-   <li>${L('Tekan <b>Buka script.new</b>, hapus isi editor, tempel kode tadi (Ctrl+V). Alternatif: <b>Salin template Sheet</b> lalu di salinan Sheet Anda buka <b>Ekstensi &gt; Apps Script</b> dan tempel di sana. Template hanya berisi struktur tab — script tidak ikut tersalin, jadi langkah tempel ini tetap perlu. Tanpa template pun bisa: Sheet data dibuat otomatis oleh script.','Tap <b>Open script.new</b>, clear the editor, paste the code (Ctrl+V). Alternative: <b>Copy the Sheet template</b>, then in your copy open <b>Extensions &gt; Apps Script</b> and paste there. The template only holds the tab structure — the script does not come with it, so pasting is still required. Without the template it also works: the script creates the data Sheet automatically.')}</li>
-   <li>${L('Di Apps Script: <b>Terapkan &gt; Deployment baru &gt; Aplikasi web</b>. Jalankan sebagai <b>saya</b>, akses <b>siapa saja yang memiliki link</b>, setujui izin, lalu salin URL yang berakhiran <b>/exec</b>.','In Apps Script: <b>Deploy &gt; New deployment &gt; Web app</b>. Execute as <b>me</b>, access <b>anyone with the link</b>, approve the permissions, then copy the URL ending in <b>/exec</b>.')}</li>
-   <li>${L('Tempel URL itu di bawah, tekan <b>Uji koneksi</b>, lalu <b>Sinkron sekarang</b>. Sesudah itu sinkron berjalan otomatis setiap ada perubahan.','Paste that URL below, tap <b>Test connection</b>, then <b>Sync now</b>. After that, sync runs automatically on every change.')}</li>
+   <li>${L('Salin kode Google Script (tombol 1).','Copy the Google Script code (button 1).')}</li>
+   <li>${L('Buka script.new, hapus isi editor, tempel kode.','Open script.new, clear the editor, paste the code.')}</li>
+   <li>${L('Terapkan › Deployment baru › Aplikasi web. Jalankan sebagai saya, akses siapa saja yang memiliki link. Salin URL /exec.','Deploy › New deployment › Web app. Execute as me, access anyone with the link. Copy the /exec URL.')}</li>
+   <li>${L('Tempel URL di bawah, uji koneksi, lalu sinkron. Sesudah itu otomatis.','Paste the URL below, test the connection, then sync. After that it is automatic.')}</li>
   </ol>
   <div class="gbtns">
    <button class="btn p" data-s="gsyncCopy">${L('1 · Salin kode Google Script','1 · Copy the Google Script code')}</button>
