@@ -340,6 +340,39 @@ input[type=file]{font-size:14px}
  #panel{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
  .search{order:3;max-width:none;flex-basis:100%;margin-left:0}
 }
+
+/* v0.17 poles visual & UX: spacing konsisten, kartu lembut, target sentuh >=44px, fokus jelas */
+:root{--r:14px;--shadow:0 1px 2px rgba(11,27,51,.05),0 8px 24px -18px rgba(11,27,51,.35)}
+body{letter-spacing:-.005em}
+header{gap:10px 12px;padding-top:12px;padding-bottom:12px;box-shadow:var(--shadow);position:relative;z-index:5}
+.brand{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:22px}
+#labSel,.search input{border-radius:12px;min-height:44px;padding:9px 14px}
+#themeBtn,#langBtn,#setBtn{min-height:40px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px}
+#crumbs button,#crumbs span{min-height:38px;display:inline-flex;align-items:center;box-shadow:var(--shadow)}
+#hint{border-radius:999px;padding:6px 12px}
+#panel{padding:20px max(20px,env(safe-area-inset-right,0px)) 48px 20px}
+.card,.row,.stats>*{border-radius:var(--r)}
+.card{box-shadow:var(--shadow);padding:16px}
+.row{min-height:52px;padding:11px 12px}
+.stats{gap:8px}.stats>*{padding:12px}
+.chip{min-height:40px;padding:8px 12px;border-radius:999px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px}
+.btn.p{box-shadow:0 6px 16px -8px var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+#set .grp{border-radius:18px;box-shadow:var(--shadow)}
+#set h2{margin:26px 6px 10px}
+#set .sr{min-height:58px;padding:14px 16px}
+#set .seg button{min-height:40px;padding:8px 14px}
+#set .sb{min-height:44px;padding:10px 18px;border-radius:12px}
+#set .sr input[type=text],#set .sr select{min-height:48px;border-radius:12px}
+.gsteps{margin:0;padding:14px 16px 4px 36px;color:var(--mut);font-size:14px;line-height:1.55}
+.gsteps li{margin:0 0 8px}.gsteps b{color:var(--ink)}
+.gbtns{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px}
+.gbtns .btn{flex:1 1 150px}
+.gstat{padding:0 16px 14px;color:var(--mut);font-size:13.5px}
+#toast{border-radius:14px;padding:12px 14px 12px 18px;box-shadow:0 16px 40px -12px rgba(0,0,0,.45);max-width:min(92vw,520px)}
+#toast button{min-height:38px;border-radius:9px;padding:6px 12px}
+@media(max-width:820px){.btn,.chip{min-height:46px}#set .sr{padding:15px 16px}.gbtns .btn{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -13855,7 +13888,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.16.6';
+const KEY='labsampel3d.v1',APP_VERSION='0.17.1';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -13960,10 +13993,56 @@ function applyRemote(db,ver){const labs=(db&&db.labs||[]).map(l=>normalize({...l
  let cur='';try{cur=localStorage.getItem(KEY2+'.cur')||''}catch(e){}
  DB={v:2,cur:labs.some(l=>l.id===(DB&&DB.cur))?DB.cur:labs.some(l=>l.id===cur)?cur:labs[0].id,labs};S=DB.labs.find(l=>l.id===DB.cur);RV=ver;undoStack=[];
  if(started){fixView();renderLabSel();rebuild(false);renderPanel()}}
-function save(){if(REMOTE){dirty=true;clearTimeout(syncT);syncT=setTimeout(push,600);syncStatus('Belum tersimpan…','');return}try{localStorage.setItem(KEY2,JSON.stringify(DB))}catch(e){if(/quota/i.test(e.name+e.message))setTimeout(()=>toast('Penyimpanan browser penuh. Kurangi foto atau ekspor cadangan.'),50)}}
+
+/* ---------- Sinkron Google: aplikasi mandiri <-> web app Apps Script milik pengguna ----------
+   Aturan: versi terakhir menang (timestamp). POST text/plain agar tanpa preflight CORS. */
+const GSK='cryopeta.gsync.';
+const gsUrl=()=>{try{return localStorage.getItem(GSK+'url')||''}catch(e){return ''}};
+const gsTs=()=>{try{return +localStorage.getItem(GSK+'ts')||0}catch(e){return 0}};
+const gsSet=(k,v)=>{try{localStorage.setItem(GSK+k,String(v))}catch(e){}};
+let gsBusy=false,gsTimer=0,gsApplying=false;
+function gsValid(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(String(u||'').trim())}
+/* Kode server Apps Script tertanam di aplikasi; build.py menyuntikkan isi
+   sample-tracker-3d/apps-script/Code.gs menggantikan penanda di bawah. */
+const GS_CODE="/**\n * CryoPeta: server Google Apps Script.\n * Data disimpan di tab-tab Google Sheet tempat skrip ini menempel.\n * Cara paling mudah: di aplikasi CryoPeta buka Pengaturan > Sinkron Google >\n * Salin kode Google Script, tempel di script.new (atau di Ekstensi > Apps\n * Script pada salinan template Sheet), lalu Terapkan > Deployment baru >\n * Aplikasi web. Google Sheet untuk data dibuat otomatis pada pembukaan pertama.\n */\n\nvar TABS = {\n  Lab:     ['lab_id', 'nama', 'urutan', 'jenis_sampel'],\n  Kolom:   ['lab_id', 'kolom_id', 'label', 'tipe', 'pilihan', 'urutan'],\n  Unit:    ['lab_id', 'unit_id', 'nama', 'kode', 'serial', 'tipe', 'suhu', 'kotak_per_rak', 'ukuran_kotak', 'ukuran_kustom', 'urutan', 'foto'],\n  Rak:     ['unit_id', 'rak_id', 'nama', 'kapasitas', 'urutan', 'baris', 'tumpuk'],\n  Kotak:   ['rak_id', 'kotak_id', 'nama', 'bentuk', 'baris', 'kolom', 'warna', 'urutan', 'asal_rak', 'keluar_sejak'],\n  Sampel:  ['kotak_id', 'posisi', 'nama', 'jenis', 'pemilik', 'tanggal_simpan', 'kedaluwarsa', 'volume', 'catatan', 'kolom_tambahan', 'asal', 'keluar_sejak'],\n  Riwayat: ['lab_id', 'waktu', 'pesan', 'oleh']\n};\nvar LOG_KEEP = 300;\n\nfunction jsonOut_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\nfunction syncTs_() { return Number(PropertiesService.getScriptProperties().getProperty('syncTs') || 0); }\n\n/** Endpoint JSON untuk aplikasi CryoPeta mandiri (Pengaturan > Sinkron Google).\n *  GET  ?action=ping  -> uji koneksi\n *  GET  ?action=data  -> { ok, ts, version, db }\n *  POST {action:'sync', ts, db} -> versi terakhir menang berdasarkan ts;\n *       bila data server lebih baru, db server dikembalikan (newer:true). */\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  if (!lock.tryLock(20000)) return jsonOut_({ ok: false, error: 'server sibuk, coba lagi' });\n  try {\n    var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');\n    if (req.action !== 'sync' || !req.db || !Array.isArray(req.db.labs)) {\n      return jsonOut_({ ok: false, error: 'format tidak dikenali' });\n    }\n    var serverTs = syncTs_(), clientTs = Number(req.ts) || 0;\n    if (clientTs < serverTs) {\n      return jsonOut_({ ok: true, newer: true, ts: serverTs, version: version_(), db: readDb_() });\n    }\n    writeDb_(req.db);\n    SpreadsheetApp.flush();\n    var props = PropertiesService.getScriptProperties();\n    props.setProperty('syncTs', String(clientTs));\n    props.setProperty('version', String(version_() + 1));\n    return jsonOut_({ ok: true, newer: false, ts: clientTs, version: version_() });\n  } catch (err) {\n    return jsonOut_({ ok: false, error: String(err && err.message || err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction doGet(e) {\n  var action = e && e.parameter && e.parameter.action;\n  if (action === 'ping') return jsonOut_({ ok: true, app: 'cryopeta', ts: syncTs_(), version: version_() });\n  if (action === 'data') return jsonOut_({ ok: true, ts: syncTs_(), version: version_(), db: readDb_() });\n  ss_();\n  var page;\n  if (typeof CRYO_HTML !== 'undefined') page = HtmlService.createHtmlOutput(CRYO_HTML);\n  else {\n    try { page = HtmlService.createHtmlOutputFromFile('index'); }\n    catch (err) { /* Kode hasil salin dari aplikasi: hanya server sinkron, tanpa tampilan. */\n      page = HtmlService.createHtmlOutput('<h1>CryoPeta \u2014 server sinkron aktif</h1>' +\n        '<p>Web app ini dipakai aplikasi CryoPeta untuk sinkron data. ' +\n        'Tempel URL /exec ini di Pengaturan &gt; Sinkron Google pada aplikasi.</p>');\n    }\n  }\n  return page\n    .setTitle('CryoPeta')\n    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')\n    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);\n}\n\n/* ---------- helpers ---------- */\nvar SS_ = null;\n/** Sheet data: Sheet tempat skrip menempel, atau Sheet yang dibuat otomatis untuk skrip mandiri. */\nfunction ss_() {\n  if (SS_) return SS_;\n  try { SS_ = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) { SS_ = null; }\n  if (SS_) return SS_;\n  var p = PropertiesService.getScriptProperties(), id = p.getProperty('sheetId');\n  if (id) { try { SS_ = SpreadsheetApp.openById(id); } catch (e) { SS_ = null; } }\n  if (SS_) return SS_;\n  var lock = LockService.getScriptLock(); lock.waitLock(20000);\n  try {\n    id = p.getProperty('sheetId');\n    if (id) { SS_ = SpreadsheetApp.openById(id); return SS_; }\n    SS_ = SpreadsheetApp.create('CryoPeta - data sampel');\n    var first = SS_.getSheets()[0];\n    Object.keys(TABS).forEach(sheet_);\n    if (first && SS_.getSheets().length > 1) SS_.deleteSheet(first);\n    p.setProperty('sheetId', SS_.getId());\n  } finally { lock.releaseLock(); }\n  return SS_;\n}\n/** Alamat Google Sheet tempat data disimpan (ditampilkan di aplikasi, menu Data). */\nfunction sheetUrl_() { try { return ss_().getUrl(); } catch (e) { return ''; } }\nfunction tz_() { return ss_().getSpreadsheetTimeZone() || Session.getScriptTimeZone() || 'Asia/Jakarta'; }\nfunction sheet_(name) {\n  var sh = ss_().getSheetByName(name);\n  if (!sh) {\n    sh = ss_().insertSheet(name);\n    sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold');\n    sh.setFrozenRows(1);\n  }\n  return sh;\n}\nfunction str_(v) {\n  if (v === null || v === undefined) return '';\n  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, tz_(), 'yyyy-MM-dd');\n  return String(v).trim();\n}\nfunction num_(v, d) { var n = parseInt(str_(v), 10); return isNaN(n) ? d : n; }\nfunction rows_(name) {\n  var sh = sheet_(name), last = sh.getLastRow(), cols = TABS[name];\n  if (last < 2) return [];\n  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(str_);\n  var vals = sh.getRange(2, 1, last - 1, head.length).getValues();\n  return vals.filter(function (r) { return r.some(function (c) { return str_(c) !== ''; }); }).map(function (r) {\n    var o = {};\n    cols.forEach(function (c) { var i = head.indexOf(c); o[c] = i < 0 ? '' : r[i]; });\n    return o;\n  });\n}\nfunction write_(name, data) {\n  var sh = sheet_(name), cols = TABS[name];\n  sh.getRange(1, 1, 1, cols.length).setValues([cols]);\n  var last = sh.getLastRow();\n  if (last > 1) sh.getRange(2, 1, last - 1, Math.max(sh.getLastColumn(), cols.length)).clearContent();\n  if (!data.length) return;\n  var rng = sh.getRange(2, 1, data.length, cols.length);\n  rng.setNumberFormat('@');\n  rng.setValues(data.map(function (r) { return r.map(function (v) { return v === undefined || v === null ? '' : String(v); }); }));\n}\nfunction version_() { return Number(PropertiesService.getScriptProperties().getProperty('version') || 0); }\n\n/* ---------- Sheet -> DB ---------- */\nfunction readDb_() {\n  var byOrder = function (a, b) { return num_(a.urutan, 0) - num_(b.urutan, 0); };\n  var labs = rows_('Lab').sort(byOrder).map(function (r) {\n    var types = str_(r.jenis_sampel).split('\\n').map(function (x) {\n      var i = x.lastIndexOf('='); var n = (i > 0 ? x.slice(0, i) : x).trim(), c = i > 0 ? x.slice(i + 1).trim() : '';\n      return n ? [n, /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#94a3b8'] : null;\n    }).filter(Boolean);\n    var lab = { id: str_(r.lab_id), lab: str_(r.nama) || 'Lab', units: [], fields: [], log: [] };\n    if (types.length) lab.types = types;\n    return lab;\n  });\n  var labById = {}; labs.forEach(function (l) { labById[l.id] = l; });\n  rows_('Kolom').sort(byOrder).forEach(function (r) {\n    var l = labById[str_(r.lab_id)]; if (!l) return;\n    var f = { id: str_(r.kolom_id), label: str_(r.label), type: str_(r.tipe) || 'text' };\n    if (f.type === 'select') f.options = str_(r.pilihan).split(',').map(function (x) { return x.trim(); }).filter(String);\n    l.fields.push(f);\n  });\n  var unitById = {};\n  rows_('Unit').sort(byOrder).forEach(function (r) {\n    var l = labById[str_(r.lab_id)]; if (!l) return;\n    var u = { id: str_(r.unit_id), name: str_(r.nama), code: str_(r.kode), serial: str_(r.serial), type: str_(r.tipe) || 'upright',\n      temp: str_(r.suhu), rackCap: num_(r.kotak_per_rak, 5), boxSize: str_(r.ukuran_kotak) || 'box9', racks: [] };\n    var cs = str_(r.ukuran_kustom).match(/^(box|plate|straw)\\s+(\\d+)x(\\d+)$/);\n    if (cs) u.custom = { kind: cs[1], rows: +cs[2], cols: +cs[3] };\n    var ph = str_(r.foto); if (ph) u.photo = ph;\n    l.units.push(u); unitById[u.id] = u;\n  });\n  var rackById = {};\n  rows_('Rak').sort(byOrder).forEach(function (r) {\n    var u = unitById[str_(r.unit_id)]; if (!u) return;\n    var k = { id: str_(r.rak_id), name: str_(r.nama), cap: num_(r.kapasitas, u.rackCap), deep: Math.min(4, Math.max(1, num_(r.baris, 1))), stack: Math.min(6, Math.max(1, num_(r.tumpuk, 1))), boxes: [] };\n    u.racks.push(k); rackById[k.id] = k;\n  });\n  var boxById = {};\n  rows_('Kotak').sort(byOrder).forEach(function (r) {\n    var k = rackById[str_(r.rak_id)]; if (!k) return;\n    var b = { id: str_(r.kotak_id), name: str_(r.nama), kind: /^(plate|straw)$/.test(str_(r.bentuk)) ? str_(r.bentuk) : 'box',\n      rows: num_(r.baris, 9), cols: num_(r.kolom, 9), color: str_(r.warna) || '#94a3b8', s: {} };\n    if (str_(r.asal_rak)) { b.home = str_(r.asal_rak); b.outAt = Number(str_(r.keluar_sejak)) || Date.now(); }\n    k.boxes.push(b); boxById[b.id] = b;\n  });\n  rows_('Sampel').forEach(function (r) {\n    var b = boxById[str_(r.kotak_id)], pos = str_(r.posisi).toUpperCase(); if (!b || !pos) return;\n    var x = {}; try { x = JSON.parse(str_(r.kolom_tambahan) || '{}') || {}; } catch (e) { x = {}; }\n    b.s[pos] = { name: str_(r.nama), type: str_(r.jenis) || 'Lainnya', owner: str_(r.pemilik), date: str_(r.tanggal_simpan),\n      exp: str_(r.kedaluwarsa), qty: str_(r.volume), notes: str_(r.catatan), x: x };\n    var asal = str_(r.asal).split('|'); if (asal.length === 2) { b.s[pos].home = { box: asal[0], pos: asal[1] }; b.s[pos].outAt = Number(str_(r.keluar_sejak)) || Date.now(); }\n  });\n  rows_('Riwayat').forEach(function (r) {\n    var l = labById[str_(r.lab_id)]; if (!l) return;\n    var t = r.waktu, ms = Object.prototype.toString.call(t) === '[object Date]' ? t.getTime() : Number(t) || Date.parse(str_(t)) || 0;\n    var g = { t: ms, m: str_(r.pesan) }; if (str_(r.oleh)) g.u = str_(r.oleh); l.log.push(g);\n  });\n  labs.forEach(function (l) { l.log.sort(function (a, b) { return b.t - a.t; }); });\n  return { v: 2, labs: labs };\n}\n\n/* ---------- DB -> Sheet ---------- */\nfunction writeDb_(db) {\n  var T = { Lab: [], Kolom: [], Unit: [], Rak: [], Kotak: [], Sampel: [], Riwayat: [] };\n  (db.labs || []).forEach(function (l, li) {\n    T.Lab.push([l.id, l.lab, li, (l.types || []).map(function (t) { return String(t[0]).replace(/[\\r\\n]+/g, ' ').trim() + ' = ' + t[1]; }).join('\\n')]);\n    (l.fields || []).forEach(function (f, fi) { T.Kolom.push([l.id, f.id, f.label, f.type, (f.options || []).join(', '), fi]); });\n    (l.units || []).forEach(function (u, ui) {\n      var cs = u.boxSize === 'custom' && u.custom ? u.custom.kind + ' ' + u.custom.rows + 'x' + u.custom.cols : '';\n      var ph = String(u.photo || '');\n      if (ph.length > 49000) ph = ''; // batas 50.000 karakter per sel\n      T.Unit.push([l.id, u.id, u.name, u.code || '', u.serial || '', u.type, u.temp, u.rackCap, u.boxSize, cs, ui, ph]);\n      (u.racks || []).forEach(function (r, ri) {\n        T.Rak.push([u.id, r.id, r.name, r.cap, ri, r.deep || 1, r.stack || 1]);\n        (r.boxes || []).forEach(function (b, bi) {\n          T.Kotak.push([r.id, b.id, b.name, b.kind, b.rows, b.cols, b.color, bi, b.home || '', b.outAt || '']);\n          Object.keys(b.s || {}).forEach(function (p) {\n            var s = b.s[p], x = s.x && Object.keys(s.x).length ? JSON.stringify(s.x) : '';\n            T.Sampel.push([b.id, p, s.name, s.type, s.owner || '', s.date || '', s.exp || '', s.qty || '', s.notes || '', x, s.home ? s.home.box + '|' + s.home.pos : '', s.outAt || '']);\n          });\n        });\n      });\n    });\n    (l.log || []).slice(0, LOG_KEEP).forEach(function (g) {\n      T.Riwayat.push([l.id, Utilities.formatDate(new Date(g.t), tz_(), \"yyyy-MM-dd HH:mm:ss\"), g.m, g.u || '']);\n    });\n  });\n  Object.keys(T).forEach(function (k) { write_(k, T[k]); });\n}\n\n/* ---------- API untuk aplikasi ---------- */\nfunction getData() {\n  return JSON.stringify({ db: readDb_(), version: version_(), user: userEmail_(), sheet: sheetUrl_() });\n}\nfunction getVersion() { return version_(); }\n\nfunction saveData(json, baseVersion) {\n  var lock = LockService.getScriptLock();\n  if (!lock.tryLock(20000)) return JSON.stringify({ ok: false, busy: true });\n  try {\n    var cur = version_();\n    if (Number(baseVersion) !== cur) {\n      return JSON.stringify({ ok: false, conflict: true, db: readDb_(), version: cur });\n    }\n    var db = JSON.parse(json);\n    if (!db || !Array.isArray(db.labs)) throw new Error('Format data tidak dikenali');\n    writeDb_(db);\n    SpreadsheetApp.flush();\n    var props2 = PropertiesService.getScriptProperties();\n    props2.setProperty('version', String(cur + 1));\n    props2.setProperty('syncTs', String(Date.now()));\n    return JSON.stringify({ ok: true, version: cur + 1 });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction userEmail_() {\n  try { return Session.getActiveUser().getEmail() || ''; } catch (e) { return ''; }\n}\n\n/** Jalankan sekali dari editor (opsional) untuk membuat semua tab. */\nfunction setup() {\n  Object.keys(TABS).forEach(sheet_);\n  return 'Tab siap: ' + Object.keys(TABS).join(', ');\n}\n";
+const GS_TEMPLATE='https://docs.google.com/spreadsheets/d/121-hAE63hD7I_9Ekx4rjJK9CtYQfDCGIvLrbDJtyLrU/copy';
+function gsShowCode(){const w=$('#gs-code-wrap'),t=$('#gs-code-text');if(!w||!t)return;w.hidden=false;t.value=GS_CODE;t.focus();t.select()}
+async function gsCopyCode(){
+ if(!GS_CODE){toast('Kode belum tertanam di versi ini. Unduh Code.gs dari pengelola aplikasi.');return}
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('clipboard tidak tersedia');
+  await navigator.clipboard.writeText(GS_CODE);
+  toast('Kode Google Script tersalin. Lanjut buka script.new lalu tempel (Ctrl+V).');return}catch(e){}
+ /* Cadangan: tampilkan teks, coba salin lewat execCommand, sisanya salin manual. */
+ gsShowCode();
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ toast(ok?'Kode Google Script tersalin. Lanjut buka script.new lalu tempel (Ctrl+V).':'Browser menolak menyalin otomatis. Kode ditampilkan di bawah — salin manual (Ctrl+A lalu Ctrl+C).')}
+function gsStatusText(){const last=+((()=>{try{return localStorage.getItem(GSK+'last')}catch(e){return 0}})())||0;
+ return !gsUrl()?'Belum terhubung. Ikuti langkah 1-4 di atas.':last?`Terhubung. Sinkron terakhir ${new Date(last).toLocaleString(LOC())}. Perubahan berikutnya tersinkron otomatis.`:'Terhubung. Tekan "Sinkron sekarang" untuk sinkron pertama.'}
+async function gsFetch(url,opt){const r=await fetch(url,opt);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function gsTest(url){const r=await gsFetch(url+'?action=ping');if(!r||r.app!=='cryopeta')throw new Error('bukan web app CryoPeta');return r}
+async function gsSync(manual){
+ const url=gsUrl();if(!url||REMOTE||gsBusy)return;gsBusy=true;syncStatus('Menyinkronkan ke Google…','');
+ try{
+  const r=await gsFetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({action:'sync',ts:gsTs(),db:{v:2,labs:DB.labs}})});
+  if(!r||!r.ok)throw new Error((r&&r.error)||'jawaban tidak dikenali');
+  if(r.newer&&r.db&&Array.isArray(r.db.labs)&&r.db.labs.length){
+   gsApplying=true;applyRemote(r.db,r.version||RV);gsApplying=false;
+   try{localStorage.setItem(KEY2,JSON.stringify(DB))}catch(e){}
+   gsSet('ts',r.ts||Date.now());
+   if(manual)toast('Data yang lebih baru dari Google dimuat.');
+  }
+  gsSet('last',Date.now());syncStatus('Tersinkron ke Google','ok');
+  if(manual&&!r.newer)toast('Sudah tersinkron ke Google.');
+ }catch(e){syncStatus('Sinkron Google gagal','err');if(manual)toast('Sinkron gagal: '+e.message+'. Periksa URL dan izin web app.')}
+ finally{gsBusy=false;const el=document.getElementById('gs-stat');if(el)el.textContent=gsStatusText()}}
+function gsQueue(){if(REMOTE||!gsUrl()||gsApplying)return;clearTimeout(gsTimer);gsTimer=setTimeout(()=>gsSync(false),1500)}
+function save(){if(REMOTE){dirty=true;clearTimeout(syncT);syncT=setTimeout(push,600);syncStatus('Belum tersimpan…','');return}try{localStorage.setItem(KEY2,JSON.stringify(DB));if(!gsApplying){gsSet('ts',Date.now());gsQueue()}}catch(e){if(/quota/i.test(e.name+e.message))setTimeout(()=>toast('Penyimpanan browser penuh. Kurangi foto atau ekspor cadangan.'),50)}}
 function setS(x){x.id=S.id;DB.labs[DB.labs.indexOf(S)]=x;S=x}
 const FIRST_RUN=(()=>{try{return !localStorage.getItem('labsampel3d.v2')&&!localStorage.getItem('labsampel3d.v1')&&!localStorage.getItem('cryopeta.intro')}catch(e){return false}})();
 DB=loadDB();S=DB.labs.find(l=>l.id===DB.cur)||DB.labs[0];DB.cur=S.id;
+if(!REMOTE&&!FIRST_RUN&&!gsTs())gsSet('ts',Date.now());
+if(!REMOTE&&gsUrl())setTimeout(()=>gsSync(false),2500);
 
 function allBoxes(){const o=[];for(const u of S.units)for(const r of u.racks)for(const b of r.boxes)o.push({u,r,b});return o}
 const findBox=id=>allBoxes().find(x=>x.b.id===id);
@@ -14500,6 +14579,28 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
   ${row('tplSample',L('Template daftar sampel','Sample list template'),L('Untuk menambah sampel ke kotak yang sudah ada','To add samples to boxes that already exist'),'<em>↓</em>')}
   ${row('tplTypes',L('Template jenis sampel','Sample type template'),'','<em>↓</em>')}
   ${row('imp',L('Impor Excel yang sudah diisi','Import a filled-in Excel'),L('Juga untuk CSV dan file cadangan','Also for CSV and backup files'),'<em>↑</em>')}</div>
+ ${REMOTE?'':`<h2>${L('Sinkron Google','Google sync')}</h2><div class="grp">
+  <ol class="gsteps">
+   <li>${L('Tekan <b>Salin kode Google Script</b> — kode servernya sudah ada di aplikasi ini, tidak perlu membuka repo atau file lain.','Tap <b>Copy the Google Script code</b> — the server code is already inside this app; no repository or other file needed.')}</li>
+   <li>${L('Tekan <b>Buka script.new</b>, hapus isi editor, tempel kode tadi (Ctrl+V). Alternatif: <b>Salin template Sheet</b> lalu di salinan Sheet Anda buka <b>Ekstensi &gt; Apps Script</b> dan tempel di sana. Template hanya berisi struktur tab — script tidak ikut tersalin, jadi langkah tempel ini tetap perlu. Tanpa template pun bisa: Sheet data dibuat otomatis oleh script.','Tap <b>Open script.new</b>, clear the editor, paste the code (Ctrl+V). Alternative: <b>Copy the Sheet template</b>, then in your copy open <b>Extensions &gt; Apps Script</b> and paste there. The template only holds the tab structure — the script does not come with it, so pasting is still required. Without the template it also works: the script creates the data Sheet automatically.')}</li>
+   <li>${L('Di Apps Script: <b>Terapkan &gt; Deployment baru &gt; Aplikasi web</b>. Jalankan sebagai <b>saya</b>, akses <b>siapa saja yang memiliki link</b>, setujui izin, lalu salin URL yang berakhiran <b>/exec</b>.','In Apps Script: <b>Deploy &gt; New deployment &gt; Web app</b>. Execute as <b>me</b>, access <b>anyone with the link</b>, approve the permissions, then copy the URL ending in <b>/exec</b>.')}</li>
+   <li>${L('Tempel URL itu di bawah, tekan <b>Uji koneksi</b>, lalu <b>Sinkron sekarang</b>. Sesudah itu sinkron berjalan otomatis setiap ada perubahan.','Paste that URL below, tap <b>Test connection</b>, then <b>Sync now</b>. After that, sync runs automatically on every change.')}</li>
+  </ol>
+  <div class="gbtns">
+   <button class="btn p" data-s="gsyncCopy">${L('1 · Salin kode Google Script','1 · Copy the Google Script code')}</button>
+   <button class="btn" data-s="gsyncDownload">${L('Unduh Code.gs','Download Code.gs')}</button>
+   <button class="btn" data-s="gsyncGuide">${L('2 · Buka script.new','2 · Open script.new')}</button>
+   <button class="btn" data-s="gsyncTemplate">${L('Salin template Sheet (opsional)','Copy the Sheet template (optional)')}</button>
+  </div>
+  <div id="gs-code-wrap" hidden><textarea id="gs-code-text" readonly rows="8" style="width:100%;box-sizing:border-box" aria-label="${L('Kode Google Script untuk disalin manual','Google Script code to copy manually')}"></textarea></div>
+  <div class="sr" style="cursor:default"><input type="text" id="set-gsync-url" value="${esc(gsUrl())}" placeholder="https://script.google.com/macros/s/…/exec" aria-label="${L('URL web app Apps Script','Apps Script web app URL')}"></div>
+  <div class="gbtns">
+   <button class="btn" data-s="gsyncTest">${L('3 · Uji koneksi','3 · Test connection')}</button>
+   <button class="btn p" data-s="gsyncNow">${L('4 · Sinkron sekarang','4 · Sync now')}</button>
+  </div>
+  <div class="gstat" id="gs-stat">${esc(gsStatusText())}</div>
+  <div class="sr" style="cursor:default"><span><small>${L('Data disimpan di Google Sheet milik Anda. Bila dua perangkat mengubah data, versi yang terakhir diubah yang dipakai.','Data is stored in your own Google Sheet. If two devices change data, the most recently changed version wins.')}</small></span></div>
+ </div>`}
  <h2>${L('Data dan cadangan','Data and backup')}</h2><div class="grp">
   ${REMOTE?'':row('backup',L('Cadangkan ke Drive','Back up to Drive'),lb?L(`Terakhir ${dur(Date.now()-lb)} lalu`,`Last backup ${dur(Date.now()-lb)} ago`):L('Belum pernah dicadangkan','Never backed up'),'<em>↑</em>')}
   ${REMOTE?'':row('imp',L('Pulihkan dari cadangan','Restore from a backup'),L('Pilih file cadangan .txt atau .json','Choose a .txt or .json backup file'))}
@@ -14531,6 +14632,19 @@ const SETA={close:()=>closeSet(),lang:v=>{setLang(v);renderSet();reHome()},theme
   closeSet();closeHome();if(pick==='demo')ACT.reset();else ACT.wipe()},
  accent:v=>{setAccent(v);renderSet()},userName:()=>{USER=($('#set-user').value||'').trim().slice(0,40);try{localStorage.setItem('cryopeta.user',USER)}catch(e){}toast(USER?`Nama disimpan: ${USER}`:'Nama dihapus');renderSet()},scan:()=>{closeSet();openScan()},
  tplTypes:()=>downloadTypesTemplate(),tplFull:()=>downloadTemplate('full'),tplSample:()=>downloadTemplate('sample'),imp:()=>$('#set-imp').click(),impTypes:()=>$('#set-impT').click(),
+
+ gsyncCopy:()=>gsCopyCode(),
+ gsyncDownload:()=>{if(!GS_CODE){toast('Kode belum tertanam di versi ini.');return}download(new Blob([GS_CODE],{type:'text/plain;charset=utf-8'}),'Code.gs')},
+ gsyncTemplate:()=>{window.open(GS_TEMPLATE,'_blank')},
+ gsyncGuide:()=>{window.open('https://script.new','_blank')},
+ gsyncTest:async()=>{const u=(($('#set-gsync-url')||{}).value||'').trim();const el=$('#gs-stat');
+  if(!gsValid(u)){toast('URL belum benar. Harus diawali https://script.google.com/macros/s/ dan berakhiran /exec');return}
+  gsSet('url',u);if(el)el.textContent='Menguji koneksi…';
+  try{await gsTest(u);toast('Koneksi berhasil. Lanjut tekan Sinkron sekarang.');renderSet()}
+  catch(e){if(el)el.textContent='Koneksi gagal: '+e.message;toast('Koneksi gagal. Periksa URL dan izin web app.')}},
+ gsyncNow:async()=>{const u=(($('#set-gsync-url')||{}).value||'').trim();
+  if(!gsValid(u)){toast('Tempel dulu URL web app yang berakhiran /exec');return}
+  gsSet('url',u);await gsSync(true);renderSet()},
  backup:()=>backupNow().then(()=>{if(!$('#set').hidden)renderSet()}),exportXlsx:()=>exportXlsx(),exportBoxes:()=>exportBoxes(),niimbot:()=>ACT.niimbotAll(),intro:()=>{closeSet();showIntro(false)},manual:()=>showDoc('man'),about:()=>showDoc('about')};
 $('#set').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||!SETA[b.dataset.s])return;if(b.dataset.s==='dlgBg'&&e.target!==b)return;SETA[b.dataset.s](b.dataset.v,e)});
 $('#set').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(e.target.id==='set-sw'){switchLab(e.target.value);renderSet();return}if(!f)return;if(e.target.id==='set-imp'){closeSet();closeHome();if(V.view!=='lab')openLab();importFile(f)}else if(e.target.id==='set-impT'){importTypes(f);setTimeout(renderSet,400)}e.target.value=''});
