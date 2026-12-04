@@ -325,6 +325,16 @@ body.introv{overflow:hidden}
 #home .foot{margin-top:auto;padding-top:18px;text-align:center;font-size:12px;color:#8ea3c0}
 .home-go{cursor:pointer}
 body.homev #fab{display:none}
+body.homev{overflow:hidden}
+body.homev main,body.homev header{visibility:hidden}
+#home{overscroll-behavior:contain}
+#panel details,#set details{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);margin-top:12px;padding:2px 16px 14px}
+#panel summary,#set summary{min-height:48px;display:flex;align-items:center;gap:8px;list-style:none;font-weight:650}
+#panel summary::-webkit-details-marker,#set summary::-webkit-details-marker{display:none}
+#panel summary::after,#set summary::after{content:'›';margin-left:auto;color:var(--mut);font-size:20px;transition:transform .15s}
+#panel details[open ] summary::after,#set details[open ] summary::after{transform:rotate(90deg)}
+#set details{margin:10px 12px 12px;background:var(--surface)}
+@media(max-width:820px){#panel{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}}
 
 #stage.cards #nogl{display:none}
 #stage.nogl.cards{height:60vh;min-height:380px;padding:0}
@@ -14054,7 +14064,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.18.2';
+const KEY='labsampel3d.v1',APP_VERSION='0.18.3';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14462,7 +14472,7 @@ $('#q').addEventListener('blur',()=>setTimeout(()=>{if(!$('#q').value)document.b
 $('#imTheme').addEventListener('click',()=>showSet());$('#setBtn').addEventListener('click',()=>showSet());
 $('#imBack').addEventListener('click',()=>{if(V.view==='box')openUnit(V.unitId);else if(V.view==='unit')openLab();else showHome()});
 $('#imView').addEventListener('click',()=>{cardMode=!useCards();try{localStorage.setItem('cryopeta.cards',cardMode?'1':'0')}catch(e){}renderCrumbs();renderCards();resize()});
-$('#labSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__new'){e.target.value=S.id;V={view:'lab',newLab:true};rebuild(true);renderPanel();const d=$('#d-labs');if(d){d.scrollIntoView({block:'start'});$('#nl-name').focus()}V.newLab=false}else switchLab(v)});
+$('#labSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__new'){e.target.value=S.id;SETTAB='user';showSet();const d=$('#d-labs');if(d){d.open=true;d.scrollIntoView({block:'start'});const n=$('#nl-name');if(n)n.focus()}}else switchLab(v)});
 function openLab(){V={view:'lab',lastUnit:V.lastUnit||V.unitId};rebuild(true);renderPanel()}
 /* ---------- bahasa / language ---------- */
 let LANG='id',i18nReady=false;try{LANG=localStorage.getItem('cryopeta.lang')||'id'}catch(e){}
@@ -14691,7 +14701,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#doc').hidden)closeDoc()
 let LNCH=false;
 function showLaunch(){const h=$('#home'),gear=$('#imTheme').innerHTML,last=l=>{const t=(l.log&&l.log[0]&&l.log[0].t)||0;return t?`aktif ${dur(Date.now()-t)} lalu`:''};
  h.innerHTML=`<div class="hm"><div class="top"><b>${$('.brand svg').outerHTML}CryoPeta</b><button class="ib" data-h="settings" aria-label="Pengaturan">${gear}</button></div>
- <h1 class="lh">Pilih lab</h1><p class="lsub">Sampel dicatat per lab. Pilih lab yang mau dibuka.</p>
+ <h1 class="lh">Pilih lab</h1><p class="lsub">Sampel dicatat per lab. Pilih lab yang mau dibuka, atau cari sampel langsung lewat kotak pencarian di bawah.</p>
  ${qSearchHtml()}
  <div class="llist">${DB.labs.map(l=>{const n=l.units.reduce((a,u)=>a+unitN(u),0),nu=l.units.filter(u=>!isBench(u)).length;return `<button class="lcard${l===S?' on':''}" data-h="open" data-v="${l.id}">${labLogo(l,'llogo')||`<i>${labInitials(l)}</i>`}<span><b>${esc(l.lab)}</b><small>${nu} unit · ${n.toLocaleString(LOC())} sampel${last(l)?' · '+last(l):''}</small></span><em>›</em></button>`}).join('')}</div>
  <div class="lacts"><button class="p" data-h="newlab">+ Lab baru</button><button data-h="lexcel">Isi lab baru dari Excel</button></div>
@@ -14731,11 +14741,28 @@ function setDlg(){if(!SDLG)return '';const en=LANG==='en',L=(a,b)=>esc(en?b:a),h
   ${has?pinIn('pin0',L('PIN lama','Current PIN')):''}${pinIn('pin1',L('PIN baru (4 sampai 8 angka)','New PIN (4 to 8 digits)'))}${pinIn('pin2',L('Ulangi PIN baru','Repeat new PIN'))}${err}
   <div class="dbtn"><button data-s="dlgClose">${L('Batal','Cancel')}</button><button class="ok" data-s="savePin">${L('Simpan PIN','Save PIN')}</button></div></div></div>`}
 function newPinFrom(a,b){const v1=($('#'+a)||{}).value||'',v2=($('#'+b)||{}).value||'';if(!/^\d{4,8}$/.test(v1))return [null,'PIN harus 4 sampai 8 angka'];if(v1!==v2)return [null,'Ulangan PIN tidak sama'];return [v1]}
+function addUnitDetailsHtml(){return `<details id="d-addunit"><summary>Tambah unit dengan isian lengkap</summary><form data-form="addUnit">
+  <label>Pilih tipe<select id="nu-preset" name="preset">${Object.entries(PRESETS).map(([k,v])=>opt(k,v[0])).join('')}</select></label>
+  <label>Nama<input id="nu-name" name="name" required value="Freezer -80 °C tegak (ULT)"></label>
+  ${unitIdFields('nu-')}
+  <div class="two"><label>Bentuk unit<select id="nu-type" name="type">${Object.entries(UTYPES).map(([k,v])=>opt(k,v)).join('')}</select></label><label>Suhu<input id="nu-temp" name="temp" value="-80 °C"></label></div>
+  <div class="two"><label>Jumlah rak<input id="nu-racks" name="racks" type="number" min="1" max="40" value="5"></label><label>Kotak per rak<input id="nu-cap" name="cap" type="number" min="1" max="120" value="5"></label></div>
+  ${sizeFields('nu-','box9')}
+  <label class="chk"><input id="nu-fill" type="checkbox" name="fill" checked> Langsung isi semua rak dengan kotak kosong</label>
+  <p class="mut" data-sum>${capSummary(5,5,81)}</p>
+  <div class="btns"><button class="btn p">Tambah unit</button></div></form></details>`}
+function labsDetailsHtml(){return `<details id="d-labs"><summary>Lab lain & pengaturan lab (${DB.labs.length} lab)</summary>
+  <div class="rows" style="margin-top:8px">${DB.labs.map(l=>{const n=l.units.reduce((a,u)=>a+unitN(u),0);return `<button class="row" data-act="switchLab" data-id="${l.id}"${l===S?' aria-current="true" style="border-color:var(--acc)"':''}><span class="ico">${l===S?'●':''}</span><span>${esc(l.lab)}<small>${l.units.length} unit · ${n} sampel</small></span><em>${l===S?'aktif':'buka'}</em></button>`}).join('')}</div>
+  <form data-form="newLab" class="card"><h3>Lab baru</h3><label>Nama lab<input id="nl-name" name="name" required placeholder="mis. Lab Virologi"></label>
+   <label>Mulai dengan<select id="nl-mode" name="mode">${opt('empty','Kosong, atur unit sendiri')}${opt('copy','Salin unit, rak & kotak dari lab ini (tanpa sampel)')}${opt('sample','Data contoh')}</select></label>
+   <div class="btns"><button class="btn p">Buat lab</button></div></form>
+  <form data-form="editLab" class="card"><h3>Lab aktif</h3><label>Nama lab<input id="el-name" name="name" value="${esc(S.lab)}" required></label>
+   <div class="btns"><button class="btn p">Simpan nama</button>${DB.labs.length>1?'<button type="button" class="btn d" data-act="delLab" data-confirm="Klik lagi: hapus lab ini & semua datanya">Hapus lab</button>':''}</div></form></details>`}
 function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=allSamples().length;
  const row=(k,t,sub,more)=>`<button class="sr" data-s="${k}"><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${more||'<em>›</em>'}</button>`;
  const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,t])=>`<button data-s="${k}" data-v="${v}" class="${v===cur?'on':''}">${t}</button>`).join('')}</div>`;
  $('#set').innerHTML=`<div class="dbar"><button class="ib" data-s="close" aria-label="${L('Tutup','Close')}">‹</button><b>${L('Pengaturan','Settings')}</b></div><article>
- <nav class="tabs" role="tablist">${[['display',L('Tampilan','Display')],['user',L('Pengguna','User')],['data',L('Data','Data')],['sync',L('Sinkron','Sync')],['tools',L('Alat','Tools')]].map(([k,t])=>`<button role="tab" aria-selected="${SETTAB===k}" class="${SETTAB===k?'on':''}" data-s="tab" data-v="${k}">${t}</button>`).join('')}</nav>
+ <nav class="tabs" role="tablist">${[['display',L('Tampilan','Display')],['user',L('Lab','Lab')],['data',L('Data','Data')],['sync',L('Sinkron','Sync')],['tools',L('Alat','Tools')]].map(([k,t])=>`<button role="tab" aria-selected="${SETTAB===k}" class="${SETTAB===k?'on':''}" data-s="tab" data-v="${k}">${t}</button>`).join('')}</nav>
  <h2>${L('Tampilan','Display')}</h2><div class="grp">
   <div class="sr wrap"><span><b>${L('Bahasa','Language')}</b></span>${seg('lang',[['id','Indonesia'],['en','English']],LANG)}</div>
   <div class="sr wrap"><span><b>${L('Tema','Theme')}</b></span>${seg('theme',[['auto',L('Otomatis','Auto')],['light',L('Terang','Light')],['dark',L('Gelap','Dark')]],theme)}</div>
@@ -14748,7 +14775,9 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
   <input id="set-logo-file" type="file" accept="image/*" hidden>
   ${DB.labs.length>1?`<div class="sr"><span><b>${L('Lab aktif','Active lab')}</b></span><select id="set-sw" aria-label="${L('Pilih lab','Choose lab')}">${DB.labs.map(l=>opt(l.id,l.lab,l===S)).join('')}</select></div>`:''}
   ${row('labs',L('Tambah atau hapus lab','Add or delete labs'),L(`${DB.labs.length} lab tersimpan`,`${DB.labs.length} lab(s) saved`))}
-  ${row('units',L('Tambah unit penyimpanan','Add a storage unit'),L(`${S.units.length} unit di lab ini`,`${S.units.length} unit(s) in this lab`))}</div>
+  ${row('units',L('Tambah unit penyimpanan','Add a storage unit'),L(`${S.units.length} unit di lab ini`,`${S.units.length} unit(s) in this lab`))}
+  ${addUnitDetailsHtml()}
+  ${labsDetailsHtml()}</div>
  <h2>${L('Jenis sampel','Sample types')}</h2><div class="grp">
   <div class="tchips">${TY().map(([t,c])=>`<span><i style="background:${esc(c)}"></i>${esc(t)}</span>`).join('')}</div>
   ${row('types',L('Atur jenis sampel','Edit sample types'),L('Ganti nama, warna, tambah, atau hapus','Rename, recolour, add or delete'))}
@@ -14809,7 +14838,7 @@ const SETA={tab:v=>{SETTAB=v;renderSet();$('#set').scrollTop=0},close:()=>closeS
  labName:()=>{const v=($('#set-lab').value||'').trim();if(!v){toast('Nama lab tidak boleh kosong');return}const f=new FormData();f.set('name',v);FORM.editLab(f);toast('Nama lab disimpan');renderSet()},
  labLogo:()=>$('#set-logo-file').click(),
  labLogoDel:()=>{mutate(`Logo ${S.lab} dihapus`,()=>{delete S.logo});renderSet();reHome()},
- labs:()=>setToLab('d-labs','newLab'),units:()=>{closeSet();closeHome();openWz()},types:()=>setToLab('d-types','openTypes'),fields:()=>setToLab('d-fields','openFields'),reset:()=>{SDLG={k:'reset'};renderSet();const i=$('#pin1');if(i)i.focus()},pin:()=>{SDLG={k:'pin'};renderSet();const i=$('#pin0')||$('#pin1');if(i)i.focus()},
+ labs:()=>{SETTAB='user';renderSet();const d=$('#d-labs');if(d){d.open=true;d.scrollIntoView({block:'start'})}},units:()=>{closeSet();closeHome();openWz()},types:()=>setToLab('d-types','openTypes'),fields:()=>setToLab('d-fields','openFields'),reset:()=>{SDLG={k:'reset'};renderSet();const i=$('#pin1');if(i)i.focus()},pin:()=>{SDLG={k:'pin'};renderSet();const i=$('#pin0')||$('#pin1');if(i)i.focus()},
  dlgClose:()=>{SDLG=null;renderSet()},dlgBg:(v,e)=>{if(e&&e.target.classList.contains('sdlg')){SDLG=null;renderSet()}},
  savePin:()=>{if(pinSet()&&!pinOk(($('#pin0')||{}).value||'')){SDLG.err='PIN lama salah';renderSet();return}const [v,er]=newPinFrom('pin1','pin2');if(!v){SDLG.err=er;renderSet();return}try{localStorage.setItem(PINK,pinHash(v))}catch(e){}SDLG=null;renderSet();toast('PIN disimpan')},
  doReset:()=>{const pick=(document.querySelector('#set input[name=rs]:checked')||{}).value||'wipe';SDLG.v=pick;if(pinSet()){if(!pinOk(($('#pin1')||{}).value||'')){SDLG.err='PIN salah';renderSet();return}}else{const [v,er]=newPinFrom('pin1','pin2');if(!v){SDLG.err=er;renderSet();return}try{localStorage.setItem(PINK,pinHash(v))}catch(e){}}
@@ -14831,8 +14860,13 @@ const SETA={tab:v=>{SETTAB=v;renderSet();$('#set').scrollTop=0},close:()=>closeS
   if(!gsValid(u)){toast('Tempel dulu URL web app yang berakhiran /exec');return}
   gsSet('url',u);await gsSync(true);renderSet()},
  backup:()=>backupNow().then(()=>{if(!$('#set').hidden)renderSet()}),exportXlsx:()=>exportXlsx(),exportBoxes:()=>exportBoxes(),niimbot:()=>ACT.niimbotAll(),intro:()=>{closeSet();showIntro(false)},manual:()=>showDoc('man'),about:()=>showDoc('about')};
-$('#set').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||!SETA[b.dataset.s])return;if(b.dataset.s==='dlgBg'&&e.target!==b)return;SETA[b.dataset.s](b.dataset.v,e)});
-$('#set').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(e.target.id==='set-sw'){switchLab(e.target.value);renderSet();return}if(!f)return;if(e.target.id==='set-logo-file'){resizeLogo(f).then(d=>{mutate(`Logo ${S.lab} diperbarui`,()=>{S.logo=d});hap([12,40,12]);renderSet();reHome()}).catch(err=>{hap([30,50,30]);toast('Logo tidak bisa dibaca: '+err.message)});e.target.value='';return}if(e.target.id==='set-imp'){closeSet();closeHome();if(V.view!=='lab')openLab();importFile(f)}else if(e.target.id==='set-impT'){importTypes(f);setTimeout(renderSet,400)}e.target.value=''});
+$('#set').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){if(a.dataset.confirm&&!a.dataset.armed){a.dataset.armed='1';a.dataset.orig=a.textContent;a.textContent=a.dataset.confirm;a.classList.add('armed');setTimeout(()=>{if(a.isConnected){delete a.dataset.armed;a.textContent=a.dataset.orig;a.classList.remove('armed')}},3500);return}ACT[a.dataset.act](a.dataset.id,a);if(a.dataset.act==='switchLab'||a.dataset.act==='delLab'){renderSet();reHome()}return}const b=e.target.closest('[data-s]');if(!b||!SETA[b.dataset.s])return;if(b.dataset.s==='dlgBg'&&e.target!==b)return;SETA[b.dataset.s](b.dataset.v,e)});
+$('#set').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(e.target.id==='set-sw'){switchLab(e.target.value);renderSet();return}if(!f)return;if(e.target.dataset.photo&&f){const pre=e.target.dataset.photo;resizeImg(f).then(d=>{$('#'+pre+'photo').value=d;$('#'+pre+'prev').innerHTML=`<img src="${d}" alt="Pratinjau foto"><span class="mut">${Math.round(d.length*.75/1024)} KB · tersimpan saat formulir disimpan</span>`},()=>toast('Berkas bukan gambar'));e.target.value='';return}
+ if(e.target.id==='nu-preset'){const P=PRESETS[e.target.value];if(P[1]){$('#nu-name').value=P[0];$('#nu-type').value=P[1];$('#nu-temp').value=P[2];$('#nu-racks').value=P[3];$('#nu-cap').value=P[4];$('#nu-kind').value=P[5];$('#nu-kind').closest('form').querySelector('.custom-size').hidden=true}else $('#nu-name').select();if(e.target.form)updSum(e.target.form);return}
+ if(e.target.matches&&e.target.matches('[data-size]')){e.target.closest('form').querySelector('.custom-size').hidden=e.target.value!=='custom';if(e.target.form)updSum(e.target.form);return}
+ if(e.target.id==='set-logo-file'){resizeLogo(f).then(d=>{mutate(`Logo ${S.lab} diperbarui`,()=>{S.logo=d});hap([12,40,12]);renderSet();reHome()}).catch(err=>{hap([30,50,30]);toast('Logo tidak bisa dibaca: '+err.message)});e.target.value='';return}if(e.target.id==='set-imp'){closeSet();closeHome();if(V.view!=='lab')openLab();importFile(f)}else if(e.target.id==='set-impT'){importTypes(f);setTimeout(renderSet,400)}e.target.value=''});
+$('#set').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!FORM[f.dataset.form])return;if(f.dataset.form==='addUnit'){closeSet();closeHome()}FORM[f.dataset.form](new FormData(f),f);if(!$('#set').hidden){renderSet();reHome()}});
+$('#set').addEventListener('input',e=>{if(e.target.form&&e.target.type==='number')updSum(e.target.form)});
 $('#set').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='set-lab'){e.preventDefault();SETA.labName()}else if(id==='set-user'){e.preventDefault();SETA.userName()}else if(/^pin\d$/.test(id)&&SDLG){e.preventDefault();(SDLG.k==='reset'?SETA.doReset:SETA.savePin)()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#set').hidden&&$('#doc').hidden){if(SDLG){SDLG=null;renderSet()}else closeSet()}});
 /* ---------- add-unit wizard: tap-through steps with a live drawing ---------- */
@@ -14995,7 +15029,7 @@ function renderCards(){const on=V.view==='lab'&&useCards(),box=$('#cards'),dots=
 function cardFocus(){const box=$('#cards');if(box.hidden)return;const mid=box.scrollLeft+box.clientWidth/2;let best=0,bd=1e9;[...box.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});[...box.children].forEach((c,i)=>{c.classList.toggle('on',i===best);const cd=c.firstElementChild;const dd=Math.max(-1.4,Math.min(1.4,(c.offsetLeft+c.offsetWidth/2-mid)/(c.offsetWidth+16)));cd.style.transform=reduce?'':`perspective(900px) rotateY(${(-dd*24).toFixed(2)}deg) scale(${(1-Math.min(1,Math.abs(dd))*.1).toFixed(3)})`});[...$('#dots').children].forEach((c,i)=>c.classList.toggle('on',i===best));return best}
 {const box=$('#cards');let raf=0;box.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;cardFocus()})},{passive:true});
  box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){box.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
- box.addEventListener('click',e=>{if(e.target.closest('.addph'))return;const c=e.target.closest('.ucard');if(!c)return;if(!c.parentElement.classList.contains('on')){box.scrollLeft=c.offsetLeft-(box.clientWidth-c.offsetWidth)/2;return}if(c.dataset.add){openWz();return;const d=$('#d-addunit');if(d){d.open=true;d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}return}V.lastUnit=c.dataset.id;openUnit(c.dataset.id)});
+ box.addEventListener('click',e=>{if(e.target.closest('.addph'))return;const c=e.target.closest('.ucard');if(!c)return;if(!c.parentElement.classList.contains('on')){box.scrollLeft=c.offsetLeft-(box.clientWidth-c.offsetWidth)/2;return}if(c.dataset.add){openWz();return;return}V.lastUnit=c.dataset.id;openUnit(c.dataset.id)});
  const step=k=>{const i=cardFocus(),c=box.children[Math.max(0,Math.min(box.children.length-1,i+k))];if(c)box.scrollLeft=c.offsetLeft-(box.clientWidth-c.offsetWidth)/2};
  $('#cprev').addEventListener('click',()=>step(-1));$('#cnext').addEventListener('click',()=>step(1));
  box.addEventListener('change',e=>{const id=e.target.dataset.uphoto;if(!id||!e.target.files[0])return;resizeImg(e.target.files[0]).then(d=>{const u=findUnit(id);V.lastUnit=id;mutate(`Foto ${u.name} ditambahkan`,()=>{u.photo=d});renderCards()}).catch(err=>toast('Foto tidak bisa dibaca: '+err.message))});
@@ -15105,25 +15139,8 @@ function pLab(){
  return `<h1 class="labh">${labLogo(S,'')}${esc(S.lab)}</h1><p class="mut">Klik freezer di tampilan 3D atau pilih dari daftar.</p>
  <div class="stats"><div><b>${n}</b><span>sampel</span></div><div><b>${bx.length}</b><span>kotak & plate</span></div><div><b>${c?Math.round(n/c*100):0}%</b><span>terisi</span></div><button class="warn" data-act="listExp"><b>${ex}</b><span>kedaluwarsa</span></button></div>
  ${(()=>{const o=outList();return o.length?`<h2>Sedang di luar freezer (${o.length})</h2><div class="rows">${o.map(e=>`<button class="row" data-act="goto" data-id="${e.x.b.id}|${e.k==='s'?e.p:''}" style="border-color:var(--warn)"><span class="ico" style="background:var(--warnbg);color:var(--warn)">${e.k==='box'?'K':'S'}</span><span>${e.k==='box'?`Kotak ${esc(e.x.b.name)}`:esc(e.s.name)}<small>${esc(e.x.u.name)}${e.k==='s'?` › ${esc(e.x.b.name)} ${esc(e.p)}`:''} · asal ${esc(e.k==='box'?rackPath(e.x.b.home):(()=>{const h=findBox(e.s.home&&e.s.home.box);return h?h.b.name+' '+e.s.home.pos:'?'})())}</small></span><em>${dur(Date.now()-e.t)}</em></button>`).join('')}</div>`:''})()}
- <h2>Unit penyimpanan</h2><div class="rows">${S.units.map(u=>`<button class="row" data-act="openUnit" data-id="${u.id}">${safeImg(u.photo)?`<img class="thumb" src="${esc(safeImg(u.photo))}" alt="">`:`<span class="ico">${u.type==='ln2'?'LN₂':u.type==='bench'?'RT':esc(u.temp.replace(/[^\-\d]/g,'')||'·')}</span>`}<span>${esc(u.name)}<small>${unitSub(u)?esc(unitSub(u))+' · ':''}${esc(UTYPES[u.type])} · ${u.racks.length} rak × ${u.rackCap} kotak</small>${bar(unitN(u),unitCap(u))}</span><em>${unitN(u)}/${unitCap(u)}</em></button>`).join('')||'<p class="mut">Belum ada unit.</p>'}</div>
+ <h2>Unit penyimpanan</h2><div class="rows">${S.units.map(u=>`<button class="row" data-act="openUnit" data-id="${u.id}">${safeImg(u.photo)?`<img class="thumb" src="${esc(safeImg(u.photo))}" alt="">`:`<span class="ico">${u.type==='ln2'?'LN₂':u.type==='bench'?'RT':esc(u.temp.replace(/[^\-\d]/g,'')||'·')}</span>`}<span>${esc(u.name)}<small>${unitSub(u)?esc(unitSub(u))+' · ':''}${esc(UTYPES[u.type])} · ${u.racks.length} rak × ${u.rackCap} kotak</small>${bar(unitN(u),unitCap(u))}</span><em>${unitN(u)}/${unitCap(u)}</em></button>`).join('')||'<p class="mut">Belum ada unit. Tekan tombol + Tambah unit penyimpanan di bawah untuk menambah freezer, kulkas, atau tangki LN2 pertama.</p>'}</div>
  <div class="btns"><button class="btn p" data-act="wz">+ Tambah unit penyimpanan</button></div>
- <details id="d-addunit"><summary>Tambah unit dengan isian lengkap</summary><form data-form="addUnit">
-  <label>Pilih tipe<select id="nu-preset" name="preset">${Object.entries(PRESETS).map(([k,v])=>opt(k,v[0])).join('')}</select></label>
-  <label>Nama<input id="nu-name" name="name" required value="Freezer -80 °C tegak (ULT)"></label>
-  ${unitIdFields('nu-')}
-  <div class="two"><label>Bentuk unit<select id="nu-type" name="type">${Object.entries(UTYPES).map(([k,v])=>opt(k,v)).join('')}</select></label><label>Suhu<input id="nu-temp" name="temp" value="-80 °C"></label></div>
-  <div class="two"><label>Jumlah rak<input id="nu-racks" name="racks" type="number" min="1" max="40" value="5"></label><label>Kotak per rak<input id="nu-cap" name="cap" type="number" min="1" max="120" value="5"></label></div>
-  ${sizeFields('nu-','box9')}
-  <label class="chk"><input id="nu-fill" type="checkbox" name="fill" checked> Langsung isi semua rak dengan kotak kosong</label>
-  <p class="mut" data-sum>${capSummary(5,5,81)}</p>
-  <div class="btns"><button class="btn p">Tambah unit</button></div></form></details>
- <details id="d-labs"${V.newLab?' open':''}><summary>Lab lain & pengaturan lab (${DB.labs.length} lab)</summary>
-  <div class="rows" style="margin-top:8px">${DB.labs.map(l=>{const n=l.units.reduce((a,u)=>a+unitN(u),0);return `<button class="row" data-act="switchLab" data-id="${l.id}"${l===S?' aria-current="true" style="border-color:var(--acc)"':''}><span class="ico">${l===S?'●':''}</span><span>${esc(l.lab)}<small>${l.units.length} unit · ${n} sampel</small></span><em>${l===S?'aktif':'buka'}</em></button>`}).join('')}</div>
-  <form data-form="newLab" class="card"><h3>Lab baru</h3><label>Nama lab<input id="nl-name" name="name" required placeholder="mis. Lab Virologi"></label>
-   <label>Mulai dengan<select id="nl-mode" name="mode">${opt('empty','Kosong, atur unit sendiri')}${opt('copy','Salin unit, rak & kotak dari lab ini (tanpa sampel)')}${opt('sample','Data contoh')}</select></label>
-   <div class="btns"><button class="btn p">Buat lab</button></div></form>
-  <form data-form="editLab" class="card"><h3>Lab aktif</h3><label>Nama lab<input id="el-name" name="name" value="${esc(S.lab)}" required></label>
-   <div class="btns"><button class="btn p">Simpan nama</button>${DB.labs.length>1?'<button type="button" class="btn d" data-act="delLab" data-confirm="Klik lagi: hapus lab ini & semua datanya">Hapus lab</button>':''}</div></form></details>
  <h2>Daftar sampel</h2><div class="btns"><button class="btn" data-act="list">Buka tabel semua sampel</button></div>
  <h2>Data</h2><p class="mut">${REMOTE?'Data tersimpan di Google Sheet dan dipakai bersama semua anggota lab.':'Data tersimpan di browser ini. Ekspor ke Excel secara berkala sebagai cadangan.'}</p>
  <div class="btns">${SHEET_URL?`<a class="btn" href="${esc(SHEET_URL)}" target="_blank" rel="noopener">Buka Google Sheet</a>`:''}<button class="btn" data-act="exportXlsx">Ekspor daftar sampel (Excel)</button><button class="btn" data-act="exportBoxes">Ekspor daftar kotak (Excel)</button><button class="btn" data-act="niimbotAll">Ekspor label Niimbot</button><button class="btn" data-act="exportJson">Cadangan (JSON)</button><button class="btn" data-act="pickImport">Impor Excel/CSV/JSON</button><button class="btn" data-act="tplFull">Template Excel kotak + sampel</button><button class="btn" data-act="tplSample">Template Excel sampel saja</button><input id="imp" type="file" accept=".xlsx,.xls,.csv,.json,.txt" hidden></div>
@@ -15214,7 +15231,7 @@ function pWork(rows,q){
  return `<button class="link" data-act="closeList">‹ Tutup</button><h1>Kerja dengan sampel</h1><p class="mut">${hb?'Cari sampel, tekan <b>Ke meja</b> saat diambil dari freezer, lalu <b>Kembalikan</b> ke posisi asalnya setelah selesai.':'Tambahkan unit "Meja kerja" agar sampel yang diambil tercatat sedang di luar freezer.'}</p>
  ${out.length?`<h2>Di meja kerja sekarang (${out.length})</h2><div class="wl">${out.map(e=>it({u:e.x.u,r:e.x.r,b:e.x.b,pos:e.p,s:e.s})).join('')}</div>`:''}
  <label style="margin-top:12px">Cari sampel<input id="lf" value="${esc(V.list.q||'')}" placeholder="nama, jenis, pemilik, kotak…" enterkeyhint="search"></label>
- ${q?`<p class="mut" style="margin-top:6px">${rows.length} cocok</p><div class="wl">${rows.slice(0,60).map(it).join('')||'<p class="mut">Tidak ada yang cocok.</p>'}</div>`:'<p class="mut" style="margin-top:6px">Ketik minimal satu huruf untuk mencari.</p>'}`}
+ ${q?`<p class="mut" style="margin-top:6px">${rows.length} cocok</p><div class="wl">${rows.slice(0,60).map(it).join('')||'<p class="mut">Tidak ada yang cocok. Coba kata lain: nama, jenis, atau pemilik sampel.</p>'}</div>`:'<p class="mut" style="margin-top:6px">Ketik minimal satu huruf untuk mencari.</p>'}`}
 function pList(){
  const L=V.list;const q=(L.q||'').toLowerCase();let rows=allSamples();if(L.f==='exp')rows=rows.filter(x=>isExp(x.s));
  if(q)rows=rows.filter(x=>[x.s.name,x.s.type,x.s.owner,x.s.notes,x.b.name,x.u.name,...Object.values(x.s.x||{})].join(' ').toLowerCase().includes(q));
