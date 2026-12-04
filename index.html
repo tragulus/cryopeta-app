@@ -238,13 +238,13 @@ body.imm #bmap{inset:calc(env(safe-area-inset-top,0px) + 96px) 10px 34px}
 }
 #imhint{display:none}
 #home{position:fixed;inset:0;z-index:40;overflow:auto;color:#fff;background:radial-gradient(120% 70% at 50% 0%,var(--front1) 0%,var(--front2) 55%,var(--front3) 100%);display:flex;justify-content:center}
-#home .hm{width:min(460px,100%);min-height:100%;display:flex;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 22px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(18px,env(safe-area-inset-left,0px))}
+#home .hm{width:min(460px,100%);min-height:100%;display:flex;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 30px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(18px,env(safe-area-inset-left,0px))}
 #home .top{display:flex;align-items:center;gap:8px}
 #home .top b{font:800 18px Inter,system-ui,sans-serif;letter-spacing:-.02em;flex:1;display:flex;align-items:center;gap:8px}
 #home .top b svg{width:28px;height:28px}
 #home .ib{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font:700 12px Inter,sans-serif}
 #home .ib svg{width:19px;height:19px}
-#home .hero{margin:6vh 0 4px}
+#home .hero{margin:18px 0 2px}
 #home .hero small{display:block;font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--frontmut);opacity:.9}
 #home .lab{position:relative;display:block;color:#fff;font:800 clamp(26px,8vw,34px)/1.12 Inter,system-ui,sans-serif;letter-spacing:-.025em;margin-top:6px}
 #home .lab::after{content:" ▾";font-size:16px;color:var(--frontmut)}
@@ -262,7 +262,7 @@ body.imm #bmap{inset:calc(env(safe-area-inset-top,0px) + 96px) 10px 34px}
 #set .ropt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink)!important;flex-direction:row!important}#set .ropt input{margin-top:3px;width:auto;flex:none}#set .ropt b{display:block;font-size:15px}#set .ropt small{color:var(--mut);font-size:13px}#set .dbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}#set .dbtn button{border-radius:12px;padding:12px 16px;font:700 15px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink)}#set .dbtn .dz{background:#b91c1c;color:#fff;border-color:#b91c1c}#set .dbtn .ok{background:var(--acc);color:var(--bg);border-color:var(--acc)}#set .derr{color:#dc2626;font-weight:600;font-size:14px;margin:0}
 #scan{position:fixed;inset:0;z-index:48;background:#000;color:#fff;display:flex;flex-direction:column}#scan video{flex:1;min-height:0;width:100%;object-fit:cover}#scan .sbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:#0b1b33}#scan .sbar b{flex:1;font:700 17px Inter,sans-serif}#scan .sbar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:700 20px Inter,sans-serif;cursor:pointer}#scan .shint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);text-align:center;font:600 15px Inter,sans-serif;text-shadow:0 1px 4px #000;padding:0 20px}#scan .sfr{position:absolute;left:50%;top:55%;width:min(64vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #67e8f9;border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 #home .empty1 p{margin:4px 0 0;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--frontacc) 10%,transparent);border:1px dashed color-mix(in srgb,var(--frontacc) 45%,transparent);color:#d6ecf7;font-size:14.5px;line-height:1.5}
-#home .lcard{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;font:inherit}#home .lcard.on{border-color:var(--frontacc);background:color-mix(in srgb,var(--frontacc) 12%,transparent)}#home .lcard i{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--frontacc) 16%,transparent);color:var(--frontacc);font:800 16px Inter,sans-serif;font-style:normal}#home .lcard b{display:block;font-size:16px}#home .lcard small{display:block;color:#b9c9e0;font-size:13px;margin-top:2px}#home .lcard span{flex:1;min-width:0}#home .lcard em{font-style:normal;color:var(--frontmut);font-size:20px}#home .lacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#home .lacts button{padding:13px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#home .lacts button.p{grid-column:1/-1;background:#fff;color:#0b1b33;border-color:#fff;font-weight:800}#home .lh{font:800 clamp(26px,7.5vw,32px)/1.15 Inter,system-ui,sans-serif;margin:5vh 0 2px}#home .lsub{margin:0 0 4px;color:#c9d7ea}#home .llist{display:flex;flex-direction:column;gap:8px}
+#home .lcard{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;font:inherit}#home .lcard.on{border-color:var(--frontacc);background:color-mix(in srgb,var(--frontacc) 12%,transparent)}#home .lcard i{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--frontacc) 16%,transparent);color:var(--frontacc);font:800 16px Inter,sans-serif;font-style:normal}#home .lcard b{display:block;font-size:16px}#home .lcard small{display:block;color:#b9c9e0;font-size:13px;margin-top:2px}#home .lcard span{flex:1;min-width:0}#home .lcard em{font-style:normal;color:var(--frontmut);font-size:20px}#home .lacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#home .lacts button{padding:13px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#home .lacts button.p{grid-column:1/-1;background:#fff;color:#0b1b33;border-color:#fff;font-weight:800}#home .lh{font:800 clamp(26px,7.5vw,32px)/1.2 Inter,system-ui,sans-serif;margin:18px 0 2px;padding-top:2px}#home .lsub{margin:0 0 4px;color:#c9d7ea}#home .llist{display:flex;flex-direction:column;gap:8px}
 #home .chlab{background:none;border:0;color:var(--frontmut);font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 0;margin-top:4px}#home .scanb{flex:none;width:52px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}#home .srow{display:flex;gap:8px}#home .srow .srch{flex:1}
 #setBtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 10px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}#setBtn:hover{border-color:var(--acc)}
 #set{position:fixed;inset:0;z-index:46;overflow:auto;background:var(--bg);color:var(--ink)}#set .dbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;background:var(--hdr);border-bottom:1px solid var(--line)}#set .dbar b{font:700 18px Inter,sans-serif}#set .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 22px Inter,sans-serif;cursor:pointer;line-height:1}
@@ -384,9 +384,40 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #intro .isw button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
 #intro .isw button.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#0b1b33;font:800 24px/1 Inter,system-ui,sans-serif;text-shadow:0 1px 2px rgba(255,255,255,.7)}
 #intro .iswn{font:600 15px Inter,sans-serif;color:#d6e3f5;margin:0}
+
+/* splash + wizard tambah sampel */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#fff;background:radial-gradient(120% 75% at 50% 0%,var(--front1) 0%,var(--front2) 55%,var(--front3) 100%);transition:opacity .28s ease}
+#splash.done{opacity:0;pointer-events:none}
+#splash .sp{display:grid;justify-items:center;gap:10px;padding:24px;text-align:center;animation:spIn .55s ease both}
+#splash svg{width:92px;height:92px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.28));animation:spFloat 1.8s ease-in-out infinite}
+#splash b{font:700 38px/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.03em}
+#splash small{color:var(--frontmut);font-size:14px}
+#splash .bar{width:148px;height:5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:8px}
+#splash .bar i{display:block;height:100%;width:42%;border-radius:99px;background:var(--frontacc);animation:spBar 1.05s ease-in-out infinite}
+@keyframes spIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spBar{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+.qsteps{display:flex;gap:6px;margin:12px 0 14px}
+.qsteps span{flex:1;text-align:center;font:600 11.5px Inter,sans-serif;color:var(--mut);padding-top:8px;border-top:4px solid var(--line)}
+.qsteps span.on{color:var(--acc);border-color:var(--acc)}
+.qchoice{display:grid;gap:8px;margin:10px 0}
+.qchoice button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.qchoice button:hover:not(:disabled){border-color:var(--acc);background:var(--accbg)}
+.qchoice button:disabled{opacity:.45;cursor:not-allowed}
+.qchoice b{display:block;font-size:15.5px}.qchoice small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.qchoice em{margin-left:auto;font-style:normal;color:var(--mut);white-space:nowrap;font-size:13px}
+.qpath{background:var(--accbg);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.qgrid button:disabled{cursor:not-allowed;opacity:.75}
+#set .tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 61px);z-index:1;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;background:var(--bg);scrollbar-width:none}
+#set .tabs::-webkit-scrollbar{display:none}
+#set .tabs button{flex:1 0 auto;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+#set .tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){#splash .sp,#splash svg,#splash .bar i{animation:none!important}#splash{transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+<script>try{var a=localStorage.getItem('cryopeta.accent');a={green:'mint',purple:'lilac',rose:'pink'}[a]||a;if(a&&a!=='blue')document.documentElement.dataset.accent=a}catch(e){}</script>
+<div id="splash" role="status" aria-label="Memuat CryoPeta"><div class="sp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 26l24-10 28 10 24-10v58l-24 10-28-10-24 10z" fill="var(--frontacc)"/><path d="M36 16v58l28 10V26z" fill="#fff" opacity=".28"/><g transform="translate(50 48)" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(60)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(120)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/></g></svg><b>CryoPeta</b><small>Peta penyimpanan beku lab Anda</small><span class="bar"><i></i></span></div></div>
 <header>
  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 26l24-10 28 10 24-10v58l-24 10-28-10-24 10z" fill="var(--brand1)"/><path d="M36 16v58l28 10V26z" fill="var(--brand2)" opacity=".35"/><g transform="translate(50 48)" stroke="var(--hdr)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(60)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(120)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/></g></svg>CryoPeta</div>
  <select id="labSel" aria-label="Pilih lab"></select>
@@ -13899,7 +13930,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.17.4';
+const KEY='labsampel3d.v1',APP_VERSION='0.17.5';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14308,7 +14339,7 @@ function openLab(){V={view:'lab',lastUnit:V.lastUnit||V.unitId};rebuild(true);re
 let LANG='id',i18nReady=false;try{LANG=localStorage.getItem('cryopeta.lang')||'id'}catch(e){}
 const EN={
 'Lab Anda':'Your lab','Cari sampel, jenis, pemilik…':'Search samples, types, owners…','Cari sampel':'Search samples','Pilih lab':'Choose lab','Ganti tema':'Change theme','Kembali':'Back','Beranda':'Home',
-'Siapkan sampel baru':'Prepare new samples','Catat di meja kerja, simpan ke freezer nanti':'Record at the bench, store in a freezer later',
+'Pilih freezer, rak, kotak, lalu posisi':'Choose a freezer, rack, box, then position','Siapkan sampel baru':'Prepare new samples','Catat di meja kerja, simpan ke freezer nanti':'Record at the bench, store in a freezer later',
 'Kerja dengan sampel':'Work with samples','Ambil dari freezer ke meja, lalu kembalikan':'Take from the freezer to the bench, then return',
 'Lihat penyimpanan':'View storage','Freezer, rak, dan kotak dalam 3D':'Freezers, racks and boxes in 3D','Peta penyimpanan beku lab Anda':'Your lab’s cold-storage map',
 'Prototipe · data di browser ini':'Prototype · data in this browser','Data di Google Sheet':'Data in Google Sheet',
@@ -14503,7 +14534,7 @@ const MAN=[
   ['Ekspor','Export','Ekspor Excel menghasilkan semua sampel dalam format yang sama dengan template, jadi bisa diedit lalu diimpor lagi.','Export Excel writes every sample in the same layout as the template, so you can edit it and import it again.']]],
  ['Cetak','Printing',[['Peta kotak','Box map','Di halaman kotak tekan Cetak peta kotak. Hasilnya peta kotak kecil (sekitar sepertiga lebar kertas) dengan nomor posisi, keterangan lokasi di sampingnya, dan daftar sampel bernomor di bawahnya. Pilih printer atau Simpan sebagai PDF.','On a box page press Print box map: a small box map (about a third of the page width) with position numbers, location details beside it and a numbered sample list below. Choose a printer or Save as PDF.'],
   ['Label Niimbot','Niimbot labels','Tekan Cetak label (satu sampel) atau Cetak label sampel (satu kotak). Ekspor Excel untuk Niimbot lalu hubungkan file itu sebagai sumber data di aplikasi Niimbot, atau cetak langsung lewat Bluetooth dari Chrome di Android atau laptop.','Press Print label (one sample) or Print sample labels (a whole box). Export Excel for Niimbot and link it as the data source in the Niimbot app, or print directly over Bluetooth from Chrome on Android or a laptop.']]],
- ['Cadangan dan perangkat','Backups and devices',[['Cadangkan','Back up','Data tersimpan di perangkat ini. Tekan Cadangkan ke Drive di layar pembuka, lalu pilih Google Drive di menu bagikan. Layar pembuka mengingatkan bila cadangan terakhir lebih dari 7 hari.','Data is stored on this device. Press Back up to Drive on the start screen and choose Google Drive in the share menu. The start screen reminds you when the last backup is over 7 days old.'],
+ ['Cadangan dan perangkat','Backups and devices',[['Cadangkan','Back up','Data tersimpan di perangkat ini. Buka Pengaturan › Data dan cadangan, tekan Cadangkan ke Drive, lalu pilih Google Drive di menu bagikan.','Data is stored on this device. Open Settings › Data and backup, press Back up to Drive, and choose Google Drive in the share menu.'],
   ['Pindah perangkat','Move to another device','Di perangkat baru, buka CryoPeta, pilih Pulihkan cadangan (atau Data › Impor) dan pilih file cadangan (.json atau .txt) dari Drive.','On the new device open CryoPeta, choose Restore a backup (or Data › Import) and pick the backup (.json or .txt) from Drive.'],
   ['Pasang sebagai aplikasi','Install as an app','iPhone: buka di Safari, Bagikan › Tambah ke Layar Utama. Android: buka di Chrome, tekan Pasang. Laptop: ikon pasang di bilah alamat Chrome atau Edge.','iPhone: open in Safari, Share › Add to Home Screen. Android: open in Chrome and tap Install. Laptop: the install icon in the Chrome or Edge address bar.']]],
  ['Pengaturan dan keamanan','Settings and security',[['Pilih lab','Choose a lab','Setiap kali dibuka, CryoPeta menampilkan daftar lab. Ketuk lab untuk membukanya, atau + Lab baru (mulai kosong, dari Excel, atau data contoh). Ganti lab kapan saja lewat Ganti lab di layar pembuka.','Every time it opens, CryoPeta shows your labs. Tap a lab to open it, or + New lab (empty, from Excel, or sample data). Switch labs any time with Switch lab on the start screen.'],
@@ -14533,9 +14564,8 @@ function showLaunch(){const h=$('#home'),gear=$('#imTheme').innerHTML,last=l=>{c
  h.innerHTML=`<div class="hm"><div class="top"><b>${$('.brand svg').outerHTML}CryoPeta</b><button class="ib" data-h="settings" aria-label="Pengaturan">${gear}</button></div>
  <h1 class="lh">Pilih lab</h1><p class="lsub">Sampel dicatat per lab. Pilih lab yang mau dibuka.</p>
  <div class="llist">${DB.labs.map(l=>{const n=l.units.reduce((a,u)=>a+unitN(u),0),nu=l.units.filter(u=>!isBench(u)).length;return `<button class="lcard${l===S?' on':''}" data-h="open" data-v="${l.id}"><i>${esc((l.lab.match(/[A-Za-z0-9]/g)||['L']).filter((c,k,a)=>k===0||/[A-Z0-9]/.test(c)).slice(0,2).join('').toUpperCase())}</i><span><b>${esc(l.lab)}</b><small>${nu} unit · ${n.toLocaleString(LOC())} sampel${last(l)?' · '+last(l):''}</small></span><em>›</em></button>`}).join('')}</div>
- <div class="lacts"><button class="p" data-h="newlab">+ Lab baru</button><button data-h="lexcel">Isi lab baru dari Excel</button><button data-h="lrestore">Pulihkan cadangan</button></div>
- ${homeExtra(1)}
- <div class="foot"><div class="lng" data-notr><button data-h="lang-id" class="${LANG==='id'?'on':''}">Bahasa Indonesia</button><button data-h="lang-en" class="${LANG==='en'?'on':''}">English</button></div><span class="ilinks"><button class="ilink" data-h="settings">Pengaturan</button><button class="ilink" data-h="manual">Panduan</button><button class="ilink" data-h="about">Tentang</button></span><small class="ver" data-notr>CryoPeta ${APP_VERSION}</small></div></div>`;
+ <div class="lacts"><button class="p" data-h="newlab">+ Lab baru</button><button data-h="lexcel">Isi lab baru dari Excel</button></div>
+ <div class="foot"><small class="ver" data-notr>CryoPeta ${APP_VERSION}</small></div></div>`;
  h.hidden=false;h.dataset.mode='launch';document.body.classList.add('homev')}
 function newLabFlow(){LNCH=true;introI=SLIDES.length;introRe=false;introSub='name';introNm='';renderIntro();$('#intro').hidden=false;document.body.classList.add('introv')}
 /* ---------- scan a label QR: "name | box pos | date" -> open that box at that position ---------- */
@@ -14560,7 +14590,7 @@ function openScanned(txt){const parts=String(txt).split('|').map(x=>x.trim()),nm
 function showSet(){renderSet();$('#set').hidden=false;$('#set').scrollTop=0;document.body.classList.add('introv')}
 function closeSet(){$('#set').hidden=true;if($('#home').hidden&&$('#doc').hidden)document.body.classList.remove('introv')}
 const PINK='cryopeta.pin',pinHash=v=>{let h=2166136261;for(const c of 'cryopeta|'+v){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)},pinSet=()=>{try{return !!localStorage.getItem(PINK)}catch(e){return false}},pinOk=v=>{try{return localStorage.getItem(PINK)===pinHash(v)}catch(e){return false}};
-let SDLG=null;
+let SDLG=null,SETTAB='display';
 function setDlg(){if(!SDLG)return '';const en=LANG==='en',L=(a,b)=>esc(en?b:a),has=pinSet(),EE={'PIN salah':'Wrong PIN','PIN lama salah':'Current PIN is wrong','PIN harus 4 sampai 8 angka':'The PIN must be 4 to 8 digits','Ulangan PIN tidak sama':'The repeated PIN does not match'},err=SDLG.err?`<p class="derr">${esc(en?EE[SDLG.err]||SDLG.err:SDLG.err)}</p>`:'';
  const pinIn=(id,lab)=>`<label>${lab}<input type="password" id="${id}" inputmode="numeric" autocomplete="off" maxlength="8"></label>`;
  if(SDLG.k==='reset')return `<div class="sdlg" data-s="dlgBg"><div><h3>${L('Reset data','Reset data')}</h3>
@@ -14575,6 +14605,7 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
  const row=(k,t,sub,more)=>`<button class="sr" data-s="${k}"><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${more||'<em>›</em>'}</button>`;
  const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,t])=>`<button data-s="${k}" data-v="${v}" class="${v===cur?'on':''}">${t}</button>`).join('')}</div>`;
  $('#set').innerHTML=`<div class="dbar"><button class="ib" data-s="close" aria-label="${L('Tutup','Close')}">‹</button><b>${L('Pengaturan','Settings')}</b></div><article>
+ <nav class="tabs" role="tablist">${[['display',L('Tampilan','Display')],['user',L('Pengguna','User')],['data',L('Data','Data')],['sync',L('Sinkron','Sync')],['tools',L('Alat','Tools')]].map(([k,t])=>`<button role="tab" aria-selected="${SETTAB===k}" class="${SETTAB===k?'on':''}" data-s="tab" data-v="${k}">${t}</button>`).join('')}</nav>
  <h2>${L('Tampilan','Display')}</h2><div class="grp">
   <div class="sr wrap"><span><b>${L('Bahasa','Language')}</b></span>${seg('lang',[['id','Indonesia'],['en','English']],LANG)}</div>
   <div class="sr wrap"><span><b>${L('Tema','Theme')}</b></span>${seg('theme',[['auto',L('Otomatis','Auto')],['light',L('Terang','Light')],['dark',L('Gelap','Dark')]],theme)}</div>
@@ -14633,13 +14664,16 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
  <h2>${L('Bantuan','Help')}</h2><div class="grp">
   ${row('intro',L('Pengenalan fitur','Feature tour'))}${row('manual',L('Panduan','Manual'))}${row('about',L('Tentang CryoPeta','About CryoPeta'),'Tragulus Workshop')}</div>
  <p class="ver">CryoPeta ${APP_VERSION}</p>${setDlg()}
- <input id="set-imp" type="file" accept=".xlsx,.xls,.csv,.json,.txt" hidden><input id="set-impT" type="file" accept=".xlsx,.xls,.csv,.txt" hidden></article>`}
+ <input id="set-imp" type="file" accept=".xlsx,.xls,.csv,.json,.txt" hidden><input id="set-impT" type="file" accept=".xlsx,.xls,.csv,.txt" hidden></article>`;applySetTabs()}
+function applySetTabs(){const art=$('#set article');if(!art)return;const map={'Tampilan':'display','Display':'display','Pengguna':'user','User':'user','Lab':'user','Jenis sampel':'data','Sample types':'data','Template Excel':'data','Excel templates':'data','Data dan cadangan':'data','Data and backup':'data','Sinkron Google':'sync','Google sync':'sync','Alat':'tools','Tools':'tools','Keamanan dan reset':'tools','Security and reset':'tools','Bantuan':'tools','Help':'tools'};
+ art.querySelectorAll('h2').forEach(h=>{const tab=map[h.textContent.trim()]||'tools',show=tab===SETTAB;h.hidden=!show;const g=h.nextElementSibling;if(g&&g.classList.contains('grp'))g.hidden=!show});
+ const ver=art.querySelector('.ver');if(ver)ver.hidden=false}
 function downloadTypesTemplate(){const en=LANG==='en',wb=XLSX.utils.book_new();
  const ws=XLSX.utils.aoa_to_sheet([en?['Sample type','Colour (optional)']:['Jenis sampel','Warna (opsional)'],...TY().map(([t,c])=>[t,c])]);ws['!cols']=[{wch:28},{wch:18}];XLSX.utils.book_append_sheet(wb,ws,en?'Sample types':'Jenis sampel');
  const tip=XLSX.utils.aoa_to_sheet((en?['CryoPeta sample type template','','1. One sample type per row in column A, on the first sheet.','2. Column B is optional: a colour code such as #3b82f6. Leave it empty for an automatic colour.','3. Types that already exist are skipped. Renaming or deleting is done in the app.','4. In CryoPeta open Settings › Import sample types and pick this file.']:['Template jenis sampel CryoPeta','','1. Satu jenis sampel per baris di kolom A, pada sheet pertama.','2. Kolom B boleh dikosongkan: kode warna seperti #3b82f6. Kosong = warna otomatis.','3. Jenis yang sudah ada dilewati. Ganti nama atau hapus dilakukan di aplikasi.','4. Di CryoPeta buka Pengaturan › Impor jenis sampel lalu pilih file ini.']).map(x=>[x]));tip['!cols']=[{wch:100}];XLSX.utils.book_append_sheet(wb,tip,en?'Instructions':'Petunjuk');
  XLSX.writeFile(wb,en?'cryopeta-template-sample-types.xlsx':'cryopeta-template-jenis-sampel.xlsx')}
 function setToLab(id,flag){closeSet();closeHome();V.quick=null;V.list=null;V.mode=null;if(flag)V[flag]=true;openLab();renderPanel();if(flag)V[flag]=false;toPanel();setTimeout(()=>{const d=$('#'+id);if(d){if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView({block:'start',behavior:'auto'})}},80)}
-const SETA={close:()=>closeSet(),lang:v=>{setLang(v);renderSet();reHome()},theme:v=>{setTheme(v);renderSet()},
+const SETA={tab:v=>{SETTAB=v;renderSet();$('#set').scrollTop=0},close:()=>closeSet(),lang:v=>{setLang(v);renderSet();reHome()},theme:v=>{setTheme(v);renderSet()},
  labName:()=>{const v=($('#set-lab').value||'').trim();if(!v){toast('Nama lab tidak boleh kosong');return}const f=new FormData();f.set('name',v);FORM.editLab(f);toast('Nama lab disimpan');renderSet()},
  labs:()=>setToLab('d-labs','newLab'),units:()=>{closeSet();closeHome();openWz()},types:()=>setToLab('d-types','openTypes'),fields:()=>setToLab('d-fields','openFields'),reset:()=>{SDLG={k:'reset'};renderSet();const i=$('#pin1');if(i)i.focus()},pin:()=>{SDLG={k:'pin'};renderSet();const i=$('#pin0')||$('#pin1');if(i)i.focus()},
  dlgClose:()=>{SDLG=null;renderSet()},dlgBg:(v,e)=>{if(e&&e.target.classList.contains('sdlg')){SDLG=null;renderSet()}},
@@ -14744,28 +14778,29 @@ async function backupNow(){const data=JSON.stringify(DB),f=new File([data],`cryo
  const sh=navigator.canShare&&(navigator.canShare({files:[f]})?f:navigator.canShare({files:[ft]})?ft:null);
  if(sh){const f=sh;try{await navigator.share({files:[f],title:'Cadangan CryoPeta'});markBk();toast('Cadangan dibuat');reHome();return}catch(e){if(e&&e.name==='AbortError')return}}
  download(f,f.name);markBk();toast('Cadangan disimpan. Simpan file ini ke Google Drive.');reHome()}
-function homeExtra(n){if(REMOTE)return '';const lb=lastBk(),old=n>0&&(!lb||Date.now()-lb>7*864e5);let h=`<div class="bk${old?' w':''}"><span>${lb?`Cadangan terakhir ${dur(Date.now()-lb)} lalu`:'Belum pernah dicadangkan'}</span><button data-h="backup">Cadangkan ke Drive</button></div>`;
- if(window.CRYO_PWA&&!STANDALONE()){if(instEvt)h+=`<div class="bk"><span>Pasang CryoPeta sebagai aplikasi di perangkat ini</span><button data-h="install">Pasang</button></div>`;else if(IOS)h+=`<div class="bk"><span>Pasang di iPhone: ketuk tombol Bagikan di Safari, lalu Tambah ke Layar Utama.</span></div>`}return h}
+function homeExtra(n){if(REMOTE)return '';return window.CRYO_PWA&&!STANDALONE()&&instEvt?`<div class="bk"><span>Pasang CryoPeta sebagai aplikasi</span><button data-h="install">Pasang</button></div>`:''}
 function showHome(){const n=allSamples().length,ex=allSamples().filter(x=>isExp(x.s)).length,out=outList().length,h=$('#home');
  const opts=DB.labs.map(l=>opt(l.id,l.lab,l===S)).join('')+opt('__new','+ Lab baru…');
  h.innerHTML=`<div class="hm"><div class="top"><b>${$('.brand svg').outerHTML}CryoPeta</b><button class="ib" data-h="settings" aria-label="Pengaturan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
  <div class="hero"><small>Lab Anda</small><label class="lab">${esc(S.lab)}<select data-h="lab" aria-label="Pilih lab">${opts}</select></label><p>${n.toLocaleString(LOC())} sampel di ${S.units.length} unit penyimpanan</p><button class="chlab" data-h="labs">Ganti lab</button></div>
  ${S.units.some(u=>!isBench(u))?` <div class="srow"><button class="srch" data-h="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cari sampel, jenis, pemilik…</button><button class="scanb" data-h="scan" aria-label="Scan QR label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></button></div>
- <button class="tile p" data-h="new"><i>${HICN.new}</i><span><b>Siapkan sampel baru</b><small>Catat di meja kerja, simpan ke freezer nanti</small></span><em>›</em></button>
+ <button class="tile p" data-h="add"><i>${ICN2.plus}</i><span><b>Tambah sampel</b><small>Pilih freezer, rak, kotak, lalu posisi</small></span><em>›</em></button>
+ <button class="tile" data-h="new"><i>${HICN.new}</i><span><b>Siapkan sampel baru</b><small>Catat di meja kerja, simpan ke freezer nanti</small></span><em>›</em></button>
  <button class="tile" data-h="work"><i>${HICN.work}</i><span><b>Kerja dengan sampel</b><small>Ambil dari freezer ke meja, lalu kembalikan</small></span><em>›</em></button>
  <button class="tile" data-h="view"><i>${HICN.view}</i><span><b>Lihat penyimpanan</b><small>Freezer, rak, dan kotak dalam 3D</small></span><em>›</em></button>
  `:`<div class="empty1"><p>Lab ini belum punya tempat penyimpanan. Tambahkan freezer, kulkas, atau tangki LN2 dulu, baru sampel bisa dicatat.</p></div>
  <button class="tile p" data-h="addunit"><i>${ICN2.plus}</i><span><b>Tambah penyimpanan pertama</b><small>Freezer, kulkas, tangki LN2, atau meja kerja</small></span><em>›</em></button>
  <button class="tile" data-h="addexcel"><i>${ICN2.sheet}</i><span><b>Isi dari Excel</b><small>Unduh template kotak + sampel, isi, lalu impor</small></span><em>›</em></button>`}
- <div class="chips">${out?`<button class="w" data-h="work">${out} di meja kerja</button>`:''}${ex?`<button class="w" data-h="exp">${ex} kedaluwarsa</button>`:''}<span>${S.units.filter(u=>!isBench(u)).length} unit · ${allBoxes().length} kotak</span></div>
+ <div class="chips">${out?`<button class="w" data-h="work">${out} di meja kerja</button>`:''}${ex?`<button class="w" data-h="exp">${ex} kedaluwarsa</button>`:''}</div>
  ${homeExtra(n)}
- <div class="foot"><div class="lng" data-notr><button data-h="lang-id" class="${LANG==='id'?'on':''}">Bahasa Indonesia</button><button data-h="lang-en" class="${LANG==='en'?'on':''}">English</button></div>Peta penyimpanan beku lab Anda<span class="ilinks"><button class="ilink" data-h="settings">Pengaturan</button><button class="ilink" data-h="intro">Pengenalan fitur</button><button class="ilink" data-h="manual">Panduan</button><button class="ilink" data-h="about">Tentang</button></span><small class="ver" data-notr>CryoPeta ${APP_VERSION}</small></div></div>`;
+ <div class="foot"><small class="ver" data-notr>CryoPeta ${APP_VERSION}</small></div></div>`;
  h.hidden=false;delete h.dataset.mode;document.body.classList.add('homev');const f=h.querySelector('.tile.p');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true})}
 function closeHome(){$('#home').hidden=true;document.body.classList.remove('homev')}
 const toPanel=()=>{if(matchMedia('(max-width:820px)').matches)panel.scrollIntoView({behavior:reduce?'auto':'smooth'});panel.scrollTop=0};
 const HOME={
  view:()=>{closeHome();V.quick=null;V.list=null;openLab()},
- new:()=>{closeHome();const bx=allBoxes().find(x=>isBench(x.u)&&nOf(x.b)<cap(x.b));if(bx)openBox(bx.b.id);else if(V.view!=='lab')openLab();V.list=null;V.quick={boxId:bx?bx.b.id:null,pos:null};renderPanel();toPanel();const n=$('#s-name');if(n)n.focus({preventScroll:true})},
+ add:()=>{closeHome();if(V.view!=='lab')openLab();V.list=null;V.quick={step:1,fromHome:true};renderPanel();toPanel()},
+ new:()=>{closeHome();const bx=allBoxes().find(x=>isBench(x.u)&&nOf(x.b)<cap(x.b));if(bx)openBox(bx.b.id);else if(V.view!=='lab')openLab();V.list=null;V.quick=bx?{step:4,unitId:bx.u.id,rackId:bx.r.id,boxId:bx.b.id,pos:firstEmpty(bx.b.id)}:{step:1,fromHome:true};renderPanel();toPanel();const n=$('#s-name');if(n)n.focus({preventScroll:true})},
  work:()=>{closeHome();V.quick=null;if(V.view!=='lab')openLab();V.list={f:'all',work:true,sort:'name'};renderPanel();toPanel()},
  exp:()=>{closeHome();V.quick=null;if(V.view!=='lab')openLab();V.list={f:'exp'};renderPanel();toPanel()},
  search:()=>{closeHome();if(matchMedia('(max-width:820px)').matches)$('#imSearch').click();else $('#q').focus()},
@@ -14832,7 +14867,7 @@ function renderCrumbs(){const c=$('#crumbs');const parts=[];
  if(V.view==='box'){const x=findBox(V.boxId);parts.push('<b>›</b>',`<span>${esc(x.r.name)} · ${esc(x.b.name)}</span>`)}
  if(V.view==='lab'&&GL)parts.push(`<button class="vt" data-go="vt">${useCards()?'◇ Denah 3D':'▦ Kartu'}</button>`);
  c.innerHTML=parts.join('')}
-$('#fab').addEventListener('click',()=>{V.quick={boxId:V.view==='box'?V.boxId:null,pos:V.view==='box'&&V.pos&&!findBox(V.boxId).b.s[V.pos]?V.pos:null};V.list=null;renderPanel();panel.scrollTop=0;if(matchMedia('(max-width:820px)').matches)panel.scrollIntoView({behavior:reduce?'auto':'smooth'});const n=$('#s-name');if(n)n.focus({preventScroll:true})});
+$('#fab').addEventListener('click',()=>{V.quick=V.view==='box'?{step:V.pos&&!findBox(V.boxId).b.s[V.pos]?4:3,unitId:V.unitId,rackId:findBox(V.boxId).r.id,boxId:V.boxId,pos:V.pos&&!findBox(V.boxId).b.s[V.pos]?V.pos:null}:V.view==='unit'?{step:2,unitId:V.unitId}:{step:1};V.list=null;renderPanel();panel.scrollTop=0;if(matchMedia('(max-width:820px)').matches)panel.scrollIntoView({behavior:reduce?'auto':'smooth'});const n=$('#s-name');if(n)n.focus({preventScroll:true})});
 $('#crumbs').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(g.dataset.go==='vt'){cardMode=!useCards();try{localStorage.setItem('cryopeta.cards',cardMode?'1':'0')}catch(e){}renderCrumbs();renderCards();return}if(g.dataset.go==='lab')openLab();else openUnit(V.unitId)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(V.view==='box')openUnit(V.unitId);else if(V.view==='unit')openLab()});
 
@@ -15054,15 +15089,34 @@ function saveNew(boxId,pos0,f){const {b}=findBox(boxId);const n=Math.max(1,Math.
   mutate(ps.length>1?`${ps.length} tabung ${base.name} disimpan di ${b.name} ${ps[0]}–${ps[ps.length-1]}`:`${base.name} disimpan di ${b.name} ${ps[0]}`,()=>ps.forEach((p,i)=>b.s[p]={...base,x:{...base.x},name:n>1?`${base.name}-${i+1}`:base.name}));return ps}
 function boxOpts(sel){return S.units.map(u=>`<optgroup label="${esc(u.name)}">${u.racks.flatMap(r=>r.boxes.map(b=>`<option value="${b.id}"${b.id===sel?' selected':''}${nOf(b)>=cap(b)?' disabled':''}>${esc(r.name)} · ${esc(b.name)} (${cap(b)-nOf(b)} kosong)</option>`)).join('')}</optgroup>`).join('')}
 function firstEmpty(id){const {b}=findBox(id);for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){const p=posName(r,c);if(!b.s[p])return p}return null}
+function qHead(Q,step,title,sub){
+ const labels=['Freezer','Rak & kotak','Posisi','Data sampel'];
+ const back=step===1?(Q.fromHome?'‹ Beranda':'‹ Tutup'):'‹ Kembali';
+ return `<button class="link" data-act="qBack">${back}</button><h1>Tambah sampel</h1><div class="qsteps">${labels.map((l,i)=>`<span class="${i+1<=step?'on':''}">${i+1}. ${l}</span>`).join('')}</div><h2 style="margin-top:0">${title}</h2><p class="mut">${sub}</p>${Q.last?`<div class="card" style="border-color:var(--acc)"><b>Tersimpan:</b> ${esc(Q.last)}</div>`:''}`}
 function pQuick(){
- const Q=V.quick;if(!Q.boxId||!findBox(Q.boxId)||!firstEmpty(Q.boxId)){const x=allBoxes().find(x=>nOf(x.b)<cap(x.b));Q.boxId=x?x.b.id:null}
- if(!Q.boxId)return `<button class="link" data-act="closeQuick">‹ Tutup</button><h1>Tambah sampel</h1><p class="mut">Semua kotak penuh. Tambahkan kotak baru di salah satu unit dulu.</p>`;
- if(!Q.pos||findBox(Q.boxId).b.s[Q.pos])Q.pos=firstEmpty(Q.boxId);
+ const Q=V.quick;Q.step=Q.step||1;
+ if(Q.step===1){
+  const units=S.units.map(u=>{const boxes=u.racks.flatMap(r=>r.boxes),empty=boxes.reduce((a,b)=>a+cap(b)-nOf(b),0);return {u,boxes:boxes.length,empty}});
+  return qHead(Q,1,'Pilih freezer / unit','Ketuk tempat sampel akan disimpan.')+`<div class="qchoice">${units.map(({u,boxes,empty})=>`<button data-act="qUnit" data-id="${u.id}"${empty?'':' disabled'}><span><b>${esc(u.name)}</b><small>${esc(UTYPES[u.type]||u.type)}${u.temp?' · '+esc(u.temp):''} · ${boxes} kotak</small></span><em>${empty?empty+' posisi kosong':'penuh'}</em><span>›</span></button>`).join('')||'<p class="mut">Belum ada unit penyimpanan.</p>'}</div>`;
+ }
+ const u=findUnit(Q.unitId);
+ if(!u){Q.step=1;return pQuick()}
+ if(Q.step===2){
+  return qHead(Q,2,'Pilih rak & kotak',esc(u.name))+u.racks.map(r=>`<h2>${esc(r.name)}</h2><div class="qchoice">${r.boxes.map(b=>{const e=cap(b)-nOf(b);return `<button data-act="qBox" data-id="${b.id}"${e?'':' disabled'}><i class="sw" style="background:${esc(b.color)}"></i><span><b>${esc(b.name)}</b><small>${esc(kindLabel(b))} · terisi ${nOf(b)}/${cap(b)}</small></span><em>${e?e+' kosong':'penuh'}</em><span>›</span></button>`}).join('')||'<p class="mut">Belum ada kotak di rak ini.</p>'}</div>`).join('');
+ }
  const x=findBox(Q.boxId);
- const head=`<label>Kotak tujuan<select id="q-box" name="box">${boxOpts(Q.boxId)}</select></label><label>Posisi<select id="q-pos" name="pos">${emptyOpts(Q.boxId).replace(`value="${Q.pos}"`,`value="${Q.pos}" selected`)}</select></label>`;
- return `<button class="link" data-act="closeQuick">‹ Tutup</button><h1>Tambah sampel</h1><p class="mut">${esc(x.u.name)} › ${esc(x.r.name)} › ${esc(x.b.name)} · ${cap(x.b)-nOf(x.b)} posisi kosong</p>
- ${Q.last?`<div class="card" style="border-color:var(--acc)"><b>Tersimpan:</b> ${esc(Q.last)}</div>`:''}
- <div class="card">${sampleForm(Q.keep||{},Q.pos,false,head)}</div><p class="mut" style="margin-top:8px">Jenis, pemilik, tanggal, dan kolom tambahan diingat untuk sampel berikutnya.</p>`}
+ if(!x||x.u.id!==u.id){Q.step=2;return pQuick()}
+ if(Q.step===3){
+  const b=x.b,strw=b.kind==='straw';
+  let grid=`<div class="grid qgrid${strw?' strw':''}" style="grid-template-columns:${strw?'':'16px '}repeat(${b.cols},minmax(0,1fr))">${strw?'':'<span></span>'}${Array.from({length:b.cols},(_,c)=>`<span>${c+1}</span>`).join('')}`;
+  for(let i=0;i<b.rows;i++){if(!strw)grid+=`<span>${String.fromCharCode(65+i)}</span>`;for(let j=0;j<b.cols;j++){const pos=posName(i,j),sm=b.s[pos];grid+=`<button data-act="qPos" data-id="${pos}" title="${esc(posLbl(b,pos)+(sm?' · '+sm.name:' · kosong'))}" aria-label="${esc(posLbl(b,pos)+(sm?' terisi '+sm.name:' kosong'))}" class="${sm?'f':''}${sm&&isExp(sm)?' x':''}"${sm?` style="background:${tColor(sm.type)}" disabled`:''}></button>`}}
+  grid+='</div>';
+  return qHead(Q,3,'Pilih posisi kosong',`${esc(u.name)} › ${esc(x.r.name)} › ${esc(b.name)} · ${cap(b)-nOf(b)} posisi kosong`)+`<div class="card">${grid}<div class="btns"><button class="btn p" data-act="qFirst">Pakai posisi kosong pertama (${esc(posLbl(b,firstEmpty(b.id)))})</button></div><p class="mut">Lingkaran berwarna sudah terisi. Ketuk lingkaran kosong untuk memilih posisi.</p></div>`;
+ }
+ if(!Q.pos||x.b.s[Q.pos]){Q.step=3;return pQuick()}
+ const head=`<input type="hidden" name="box" value="${esc(Q.boxId)}"><input type="hidden" name="pos" value="${esc(Q.pos)}"><div class="qpath"><b>${esc(u.name)}</b> › ${esc(x.r.name)} › ${esc(x.b.name)} › <b>${esc(posLbl(x.b,Q.pos))}</b></div>`;
+ return qHead(Q,4,'Isi data sampel','Periksa lokasi, lalu isi nama sampel.')+`<div class="card">${sampleForm(Q.keep||{},Q.pos,false,head)}</div><p class="mut" style="margin-top:8px">Jenis, pemilik, tanggal, dan kolom tambahan diingat untuk sampel berikutnya.</p>`;
+}
 function renderPanel(){const y=panel.scrollTop;$('#fab').hidden=!!V.quick;panel.innerHTML=V.quick?pQuick():V.list?pList():V.view==='lab'?pLab():V.view==='unit'?pUnit():pBox();if(V.keepScroll)panel.scrollTop=y;V.keepScroll=false;if(V.view==='box'){renderBmap();lblPreview()}}
 
 /* ---------- actions ---------- */
@@ -15090,6 +15144,11 @@ const ACT={
  benchSample:v=>{const [id,p]=v?v.split('|'):[V.boxId,V.pos];const x=findBox(id),s=x.b.s[p];const t=allBoxes().find(y=>isBench(y.u)&&nOf(y.b)<cap(y.b));if(!t){toast('Belum ada kotak/plate kosong di meja kerja. Tambahkan dulu lewat unit Meja kerja.');return}const tp=firstEmpty(t.b.id);mutate(`${s.name} dibawa ke meja kerja (${t.b.name} ${tp})`,()=>{t.b.s[tp]=s;delete x.b.s[p];s.home={box:id,pos:p};s.outAt=Date.now();s.ft=(s.ft||0)+1});if(V.list&&V.list.work){V.keepScroll=true;renderPanel()}else openBox(t.b.id,tp)},
  clearPhoto:pre=>{$('#'+pre+'photo').value='__del';$('#'+pre+'prev').innerHTML='<span class="mut">Foto akan dihapus saat disimpan</span>'},
  closeQuick:()=>{V.quick=null;renderPanel()},
+ qBack:()=>{const Q=V.quick;if(!Q)return;if(Q.step<=1){const home=Q.fromHome;V.quick=null;renderPanel();if(home)showHome();return}if(Q.step===4){const f=panel.querySelector('form[data-form=quick]');if(f)Q.keep={name:f.name.value,type:f.type.value,owner:f.owner.value,date:f.date.value,exp:f.exp.value,qty:f.qty.value,notes:f.notes.value,x:readX(new FormData(f))}}Q.step--;Q.last=null;renderPanel();panel.scrollTop=0},
+ qUnit:id=>{Object.assign(V.quick,{step:2,unitId:id,rackId:null,boxId:null,pos:null,last:null});renderPanel();panel.scrollTop=0},
+ qBox:id=>{const x=findBox(id);Object.assign(V.quick,{step:3,unitId:x.u.id,rackId:x.r.id,boxId:id,pos:null,last:null});renderPanel();panel.scrollTop=0},
+ qPos:pos=>{Object.assign(V.quick,{step:4,pos,last:null});renderPanel();panel.scrollTop=0;const n=$('#s-name');if(n)n.focus({preventScroll:true})},
+ qFirst:()=>{const pos=firstEmpty(V.quick.boxId);if(pos)ACT.qPos(pos)},
  delField:id=>{const fd=S.fields.find(x=>x.id===id);V.openFields=true;V.keepScroll=true;mutate(`Kolom ${fd.label} dihapus`,()=>{S.fields=S.fields.filter(x=>x!==fd);for(const {b} of allBoxes())for(const s of Object.values(b.s))if(s.x)delete s.x[id]});V.openFields=false},
  delLab:()=>{if(DB.labs.length<2){toast('Minimal harus ada satu lab');return}const nm=S.lab;DB.labs=DB.labs.filter(l=>l!==S);save();switchLab(DB.labs[0].id);toast(`Lab ${nm} dihapus`)},
  pickImport:()=>$('#imp').click(),openSet:()=>showSet(),exportBoxes:()=>exportBoxes(),exportBox:()=>exportXlsx(V.boxId),wz:()=>openWz(),tplFull:()=>downloadTemplate('full'),tplSample:()=>downloadTemplate('sample'),pickTypes:()=>$('#impT').click(),
@@ -15130,7 +15189,7 @@ const FORM={
  editRack:(f,form)=>{const {r}=findRack(form.dataset.id);const c=clampInt(f.get('cap'),1,CAPMAX);if(c<r.boxes.length){toast(`Rak berisi ${r.boxes.length} kotak; kapasitas minimal ${r.boxes.length}`);return}V.editRack=null;const dp=clampInt(f.get('deep')||r.deep||1,1,4),stk=clampInt(f.get('stack')||r.stack||1,1,6);mutate(`${r.name} diperbarui (${c} kotak${dp>1?`, ${dp} baris`:''}${stk>1?`, ${stk} tumpuk`:''})`,()=>{r.name=f.get('name').trim();r.cap=c;r.deep=dp;r.stack=stk})},
  addSample:f=>{const ps=saveNew(V.boxId,V.pos,f);if(ps.length){V.pos=ps[0];placeRing(selRing,V.pos);renderPanel()}},
  quick:f=>{const id=f.get('box'),pos=f.get('pos');if(!id||!pos){toast('Pilih kotak dan posisi kosong');return}const keep={type:f.get('type'),owner:f.get('owner').trim(),date:f.get('date'),exp:f.get('exp'),qty:f.get('qty').trim(),x:readX(f)};
-  const ps=saveNew(id,pos,f);if(!ps.length)return;const {b}=findBox(id);V.quick={boxId:id,pos:null,keep,last:`${f.get('name').trim()}${ps.length>1?` (${ps.length} tabung)`:''} → ${b.name} ${ps[0]}${ps.length>1?'–'+ps.at(-1):''}`};V.keepScroll=false;renderPanel();const n=$('#s-name');if(n)n.focus()},
+  const ps=saveNew(id,pos,f);if(!ps.length)return;const {b}=findBox(id);const nx=firstEmpty(id);V.quick={step:nx?4:2,unitId:findBox(id).u.id,rackId:findBox(id).r.id,boxId:id,pos:nx,keep,last:`${f.get('name').trim()}${ps.length>1?` (${ps.length} tabung)`:''} → ${b.name} ${ps[0]}${ps.length>1?'–'+ps.at(-1):''}`};V.keepScroll=false;renderPanel();const n=$('#s-name');if(n)n.focus()},
  editSample:f=>{const {b}=findBox(V.boxId),s=b.s[V.pos];mutate(`${s.name} diperbarui`,()=>{Object.assign(s,{name:f.get('name').trim(),type:f.get('type'),owner:f.get('owner').trim(),date:f.get('date'),exp:f.get('exp'),qty:f.get('qty').trim(),notes:f.get('notes').trim(),x:readX(f)});const ft=Math.max(0,Math.round(+f.get('ft')||0));if(ft)s.ft=ft;else delete s.ft});V.mode=null;renderPanel()},
  useQty:f=>{const {b}=findBox(V.boxId),s=b.s[V.pos],r=qtyMinus(s.qty,f.get('used'));if(!r){toast('Isi jumlah yang dipakai, mis. 50');return}mutate(`${s.name}: dipakai ${r.used}, sisa ${r.left}`,()=>{s.qty=r.left});V.mode=null;renderPanel()},
  moveBox:f=>moveBox(V.boxId,f.get('rack')),
@@ -15192,11 +15251,13 @@ function importRows(rows,name,brows){brows=brows||[];
 
 /* ---------- start ---------- */
 let started=false,booted=false;
-const start=()=>{if(started)return;started=true;renderLabSel();renderPanel();try{resize();rebuild(true)}catch(e){console.error(e);renderCrumbs()}requestAnimationFrame(loop);if(FIRST_RUN&&!REMOTE){showHome();showIntro(true)}else showLaunch()};
+const splashT=performance.now();
+function hideSplash(){const sp=$('#splash');if(!sp)return;const wait=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.max(0,450-(performance.now()-splashT));setTimeout(()=>{sp.classList.add('done');setTimeout(()=>sp.remove(),320)},wait)}
+const start=()=>{if(started)return;started=true;renderLabSel();renderPanel();try{resize();rebuild(true)}catch(e){console.error(e);renderCrumbs()}requestAnimationFrame(loop);if(FIRST_RUN&&!REMOTE){showHome();showIntro(true)}else showLaunch();hideSplash()};
 const boot=()=>{if(booted)return;booted=true;$('#mode').textContent=REMOTE?'Data di Google Sheet':'Prototipe · data di browser ini';
  if(!REMOTE)return start();
  panel.innerHTML='<p class="mut">Memuat data dari Google Sheet…</p>';syncStatus('Memuat…','');
- gs('getData').then(t=>{const r=JSON.parse(t);USER=r.user||'';SHEET_URL=/^https:\/\/docs\.google\.com\//.test(r.sheet||'')?r.sheet:'';applyRemote(r.db,r.version);start();syncStatus('Tersinkron','ok')}).catch(e=>{panel.innerHTML='<p><b>Gagal memuat data dari Google Sheet.</b></p><p class="mut">'+esc(e&&e.message||e)+'</p><div class="btns"><button class="btn" onclick="location.reload()">Coba lagi</button></div>';syncStatus('Gagal memuat','err')});
+ gs('getData').then(t=>{const r=JSON.parse(t);USER=r.user||'';SHEET_URL=/^https:\/\/docs\.google\.com\//.test(r.sheet||'')?r.sheet:'';applyRemote(r.db,r.version);start();syncStatus('Tersinkron','ok')}).catch(e=>{panel.innerHTML='<p><b>Gagal memuat data dari Google Sheet.</b></p><p class="mut">'+esc(e&&e.message||e)+'</p><div class="btns"><button class="btn" onclick="location.reload()">Coba lagi</button></div>';syncStatus('Gagal memuat','err');hideSplash()});
  setInterval(async()=>{if(!started||dirty||syncBusy||document.hidden)return;const a=document.activeElement;if(a&&a.closest&&a.closest('form'))return;
   try{const v=await gs('getVersion');if(v>RV&&!dirty){const r=JSON.parse(await gs('getData'));if(!dirty){applyRemote(r.db,r.version);syncStatus('Diperbarui dari Sheet','ok')}}}catch(e){}},30000)};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot,boot);setTimeout(boot,1200);
