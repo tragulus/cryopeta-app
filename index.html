@@ -338,6 +338,10 @@ body.homev main,body.homev header{visibility:hidden}
 
 #stage.cards #nogl{display:none}
 #stage.nogl.cards{height:60vh;min-height:380px;padding:0}
+/* mode ringan / tanpa WebGL: di luar tampilan kartu dan peta kotak, area 3D dikecilkan jadi setinggi header agar panel tidak terdorong ke bawah layar kosong */
+body.imm #stage.nogl:not(.cards):not(.bmapv){height:calc(env(safe-area-inset-top,0px) + 104px);min-height:0;padding:0}
+#stage.nogl canvas{display:none}
+body.imm #stage.nogl #nogl{display:none}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:9px 12px 9px 16px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;z-index:50;max-width:calc(100% - 32px)}
 #toast button{background:none;border:1px solid #4b5d73;color:#7dd3fc;border-radius:6px;padding:4px 10px;font:600 13px Inter,sans-serif;cursor:pointer}
 input[type=file]{font-size:14px}
@@ -477,9 +481,15 @@ input:focus,select:focus,textarea:focus,.search input:focus{outline:none;border-
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #home .lacts button.p{color:#0b0e13}}
 #home .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);box-shadow:var(--shadow)}
 #home .tile:hover{background:var(--surface);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
-#home .tile.p{background:var(--acc);border-color:var(--acc);color:#fff}
-:root[data-theme=dark] #home .tile.p{color:#0b0e13}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #home .tile.p{color:#0b0e13}}
+#home .bk.w{color:#9a3412;background:#fff7ed;border-color:#fb923c}
+#home .chips .w{color:#9a3412;border-color:#fb923c}
+:root[data-theme=dark] #home .bk.w{color:#fed7aa;background:rgba(251,146,60,.12)}:root[data-theme=dark] #home .chips .w{color:#fed7aa}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #home .bk.w{color:#fed7aa;background:rgba(251,146,60,.12)}:root:not([data-theme=light]) #home .chips .w{color:#fed7aa}}
+#home .bk button{color:#fff}:root[data-theme=dark] #home .bk button{color:#0b0e13}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #home .bk button{color:#0b0e13}}
+#home .tile.p,#home .scanb{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme=dark] #home .tile.p,:root[data-theme=dark] #home .scanb{color:#0b0e13}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #home .tile.p,:root:not([data-theme=light]) #home .scanb{color:#0b0e13}}
+#home .scanb{min-height:48px;box-shadow:var(--shadow)}
 #home .tile i{background:var(--accbg);color:var(--acc);border-radius:10px}
 #home .tile.p i{background:rgba(255,255,255,.22);color:inherit}
 #home .tile b{font-size:16px;font-weight:600}
@@ -14068,7 +14078,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.18.5';
+const KEY='labsampel3d.v1',APP_VERSION='0.18.6';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14782,14 +14792,13 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
  const row=(k,t,sub,more)=>`<button class="sr" data-s="${k}"><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${more||'<em>›</em>'}</button>`;
  const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,t])=>`<button data-s="${k}" data-v="${v}" class="${v===cur?'on':''}">${t}</button>`).join('')}</div>`;
  $('#set').innerHTML=`<div class="dbar"><button class="ib" data-s="close" aria-label="${L('Tutup','Close')}">‹</button><b>${L('Pengaturan','Settings')}</b></div><article>
- <nav class="tabs" role="tablist">${[['display',L('Tampilan','Display')],['user',L('Lab','Lab')],['data',L('Data','Data')],['sync',L('Sinkron','Sync')],['tools',L('Alat','Tools')]].map(([k,t])=>`<button role="tab" aria-selected="${SETTAB===k}" class="${SETTAB===k?'on':''}" data-s="tab" data-v="${k}">${t}</button>`).join('')}</nav>
+ <nav class="tabs" role="tablist">${[['display',L('Tampilan','Display')],['user',L('Lab','Lab')],['data',L('Data','Data')],['sync',L('Sinkron','Sync')],['tools',L('Bantuan','Help')]].map(([k,t])=>`<button role="tab" aria-selected="${SETTAB===k}" class="${SETTAB===k?'on':''}" data-s="tab" data-v="${k}">${t}</button>`).join('')}</nav>
  <h2>${L('Tampilan','Display')}</h2><div class="grp">
   <div class="sr wrap"><span><b>${L('Bahasa','Language')}</b></span>${seg('lang',[['id','Indonesia'],['en','English']],LANG)}</div>
   <div class="sr wrap"><span><b>${L('Tema','Theme')}</b></span>${seg('theme',[['auto',L('Otomatis','Auto')],['light',L('Terang','Light')],['dark',L('Gelap','Dark')]],theme)}</div>
   <div class="sr wrap accentrow"><span><b>${L('Warna aplikasi','App colour')}</b></span><div class="sw" role="group" aria-label="${L('Warna aplikasi','App colour')}">${accentSwatches('data-s')}</div></div>
   <div class="sr wrap"><span><b>${L('Peta penyimpanan','Storage map')}</b><small>${L('Mode ringan mematikan peta 3D agar lancar di HP lama. Aplikasi dimuat ulang.','Light mode turns off the 3D map so older phones stay smooth. The app reloads.')}</small></span>${seg('lite',[['0',L('3D','3D')],['1',L('Ringan (2D)','Light (2D)')]],LITE?'1':'0')}</div></div>
  ${REMOTE?'':`<h2>${L('Pengguna','User')}</h2><div class="grp"><div class="sr"><input type="text" id="set-user" value="${esc(USER)}" placeholder="${L('Nama Anda, mis. Rina','Your name, e.g. Rina')}" aria-label="${L('Nama Anda','Your name')}"><button class="sb" data-s="userName">${L('Simpan','Save')}</button></div><div class="sr" style="cursor:default"><span><small>${L('Nama ini dicatat di riwayat setiap perubahan, jadi terlihat siapa yang menyimpan atau mengambil sampel.','This name is recorded in the history of every change, so you can see who stored or took a sample.')}</small></span></div></div>`}
- <h2>${L('Alat','Tools')}</h2><div class="grp">${row('scan',L('Scan QR label','Scan label QR'),L('Arahkan kamera ke label untuk langsung membuka posisi sampel','Point the camera at a label to open the sample position'))}</div>
  <h2>Lab</h2><div class="grp">
   <div class="sr"><input type="text" id="set-lab" value="${esc(S.lab)}" aria-label="${L('Nama lab','Lab name')}"><button class="sb" data-s="labName">${L('Simpan','Save')}</button></div>
   <div class="sr lablogo">${labLogo(S,'')||`<span class="linit">${labInitials(S)}</span>`}<span><b>${L('Logo lab','Lab logo')}</b><small>${L('Tampil di kartu Pilih lab dan header lab. Gambar diperkecil otomatis.','Shown on the Choose lab card and the lab header. The image is resized automatically.')}</small></span><span class="lbtns"><button class="sb" data-s="labLogo">${safeImg(S.logo)?L('Ganti logo','Change logo'):L('Unggah logo','Upload logo')}</button>${safeImg(S.logo)?`<button class="sb" data-s="labLogoDel">${L('Hapus','Remove')}</button>`:''}</span></div>
@@ -14847,7 +14856,7 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
   ${row('intro',L('Pengenalan fitur','Feature tour'))}${row('manual',L('Panduan','Manual'))}${row('about',L('Tentang CryoPeta','About CryoPeta'),'Tragulus Workshop')}</div>
  <p class="ver">CryoPeta ${APP_VERSION}</p>${setDlg()}
  <input id="set-imp" type="file" accept=".xlsx,.xls,.csv,.json,.txt" hidden><input id="set-impT" type="file" accept=".xlsx,.xls,.csv,.txt" hidden></article>`;applySetTabs()}
-function applySetTabs(){const art=$('#set article');if(!art)return;const map={'Tampilan':'display','Display':'display','Pengguna':'user','User':'user','Lab':'user','Jenis sampel':'data','Sample types':'data','Template Excel':'data','Excel templates':'data','Data dan cadangan':'data','Data and backup':'data','Sinkron Google':'sync','Google sync':'sync','Alat':'tools','Tools':'tools','Keamanan dan reset':'tools','Security and reset':'tools','Bantuan':'tools','Help':'tools'};
+function applySetTabs(){const art=$('#set article');if(!art)return;const map={'Tampilan':'display','Display':'display','Pengguna':'user','User':'user','Lab':'user','Jenis sampel':'data','Sample types':'data','Template Excel':'data','Excel templates':'data','Data dan cadangan':'data','Data and backup':'data','Sinkron Google':'sync','Google sync':'sync','Alat':'tools','Tools':'tools','Keamanan dan reset':'data','Security and reset':'data','Bantuan':'tools','Help':'tools'};
  art.querySelectorAll('h2').forEach(h=>{const tab=map[h.textContent.trim()]||'tools',show=tab===SETTAB;h.hidden=!show;const g=h.nextElementSibling;if(g&&g.classList.contains('grp'))g.hidden=!show});
  const ver=art.querySelector('.ver');if(ver)ver.hidden=false}
 function downloadTypesTemplate(){const en=LANG==='en',wb=XLSX.utils.book_new();
@@ -15033,7 +15042,7 @@ function renderImbar(cardsOn){const imm=matchMedia('(max-width:820px)').matches,
  B.classList.toggle('imm',imm);B.classList.toggle('labv',V.view==='lab');B.classList.toggle('cardv',!!cardsOn);if(!imm)B.classList.remove('hdr');
  if([B.classList.contains('imm'),B.classList.contains('labv')].join()!==was)setTimeout(resize,0);if(!imm)return;
  $('#hint').textContent=V.view==='unit'?'Ketuk rak untuk memilih · seret untuk memutar':V.view==='box'?'Ketuk posisi untuk detail':'Seret untuk memutar · ketuk untuk membuka';
- const lab=V.view==='lab',sm=$('#imbar small'),sel=$('#labSel2');$('#imBack').hidden=false;$('#imBack').setAttribute('aria-label',lab?'Beranda':'Kembali');sel.hidden=!lab;$('#imView').hidden=!lab;
+ const lab=V.view==='lab',sm=$('#imbar small'),sel=$('#labSel2');$('#imBack').hidden=false;$('#imBack').setAttribute('aria-label',lab?'Beranda':'Kembali');sel.hidden=!lab;$('#imView').hidden=!lab||!GL;
  if(lab){sm.innerHTML=$('.brand svg').outerHTML+'CryoPeta';$('#imLab').textContent=S.lab;$('#imLab').classList.remove('nd');$('#imView').title=cardsOn?'Denah 3D':'Kartu'}
  else{const u=findUnit(V.unitId);sm.textContent=V.view==='box'?u.name:S.lab;$('#imLab').textContent=V.view==='box'?findBox(V.boxId).b.name:u.name;$('#imLab').classList.add('nd')}}
 addEventListener('resize',()=>{clearTimeout(renderImbar.t);renderImbar.t=setTimeout(()=>renderImbar(V.view==='lab'&&useCards()),150)});
