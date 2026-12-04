@@ -10,4 +10,4 @@ Buka: https://tragulus.github.io/cryopeta-app/
 
 Data tersimpan di perangkat masing-masing. Pakai "Cadangkan ke Drive" di layar pembuka untuk menyimpan cadangan.
 
-Repo ini hanya berisi aplikasi jadi (hasil build). Versi: 0.14.1.
+Repo ini hanya berisi aplikasi jadi (hasil build). Versi: 0.15.0.
