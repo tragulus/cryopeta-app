@@ -183,7 +183,7 @@ td button{border:0;background:none;color:var(--acc);font:inherit;padding:0;curso
 body.imm #bmap{inset:calc(env(safe-area-inset-top,0px) + 96px) 10px 34px}
 #panel .grid.hidebm{display:none}
 
-.uslot{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;height:100%}
+.uslot{flex:0 0 var(--cw);scroll-snap-align:center;display:flex;align-items:center;height:100%}
 .ucard{--c1:#38bdf8;--c2:#0b1f4d;width:100%;max-height:560px;height:100%;border-radius:28px;background:radial-gradient(130% 75% at 50% 18%,var(--c1) 0%,color-mix(in srgb,var(--c1) 35%,var(--c2)) 45%,var(--c2) 100%);border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 50px -18px var(--c2),inset 0 1px 0 rgba(255,255,255,.35);display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:0;cursor:pointer;font:inherit;color:#fff;position:relative;transition:opacity .3s;opacity:.6;will-change:transform;transform-origin:50% 60%}
 .uslot.on .ucard{opacity:1}
 .ucard:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -14199,7 +14199,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.19.0';
+const KEY='labsampel3d.v1',APP_VERSION='0.19.1';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -15339,14 +15339,7 @@ function openStore(){hap(15);document.body.classList.remove('hdr');try{$('#q').b
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;const t=b.dataset.tab;if(t==='find'){if(findOpen()){hap(15);return}openFind();return}closeFind();if(t==='prep'){if(prepOpen()){hap(15);return}openPrep();return}closePrep();if(t==='store')openStore();else{hap(15);showSet()}});
 $('#alerts').addEventListener('click',e=>{const b=e.target.closest('button[data-al]');if(!b)return;hap(15);const k=b.dataset.al;if(k==='exp')openFind({exp:1});else if(k==='bk')backupNow();else if(k==='out'||k==='late')openOut();else if(k==='full'){V.quick=null;V.list={f:'full'};renderPanel();toPanel()}});
 {const mo=new MutationObserver(updateTabs);['home','intro','wz','doc','set'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});addEventListener('resize',()=>{updateTabs();renderAlerts()})}
-/* kibasan cepat melewati beberapa freezer (kecepatan jari saat dilepas) */
-{const box=$('#cards');let t0=null,hist=[];
- box.addEventListener('touchstart',e=>{if(e.touches.length!==1){t0=null;return}const t=e.touches[0];t0={i:cardFocus()};hist=[[t.clientX,performance.now()]]},{passive:true});
- box.addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],n=performance.now();hist.push([t.clientX,n]);while(hist.length>2&&n-hist[0][1]>120)hist.shift()},{passive:true});
- box.addEventListener('touchend',()=>{if(!t0)return;const s=t0;t0=null;if(hist.length<2)return;const a=hist[0],b=hist[hist.length-1],dt=b[1]-a[1];if(dt<8||performance.now()-b[1]>80)return;
-  const v=(a[0]-b[0])/dt,av=Math.abs(v);if(av<.7)return;const n=Math.min(6,Math.max(1,Math.round(av*1.5))),i=Math.max(0,Math.min(box.children.length-1,s.i+(v>0?n:-n))),c=box.children[i];
-  if(c)box.scrollTo({left:c.offsetLeft-(box.clientWidth-c.offsetWidth)/2,behavior:reduce?'auto':'smooth'})},{passive:true});
- box.addEventListener('touchcancel',()=>{t0=null})}
+/* kibasan cepat: pakai momentum bawaan browser (tanpa scroll-snap-stop:always), lebih halus dari scrollTo JS */
 function openUnit(id){V={view:'unit',unitId:id,lastUnit:id};rebuild(true);renderPanel()}
 function openBox(id,pos){const x=findBox(id);V={view:'box',unitId:x.u.id,boxId:id,pos:pos||null};rebuild(true);renderPanel()}
 function selectCell(pos){hap(25);V.pos=pos;V.mode=null;placeRing(selRing,pos);renderPanel();if(matchMedia('(max-width:820px)').matches)(panel.querySelector('.card')||panel).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
