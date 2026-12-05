@@ -553,6 +553,8 @@ button:active,.labcard:active,.tile:active{scale:.97}
 #set .tabs::-webkit-scrollbar{display:none}
 #set .tabs button{flex:1 0 auto;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 #set .tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+/* v0.19.2 audit: tap targets >=40px */
+@media(max-width:820px){#alerts button{min-height:40px}#toast button{min-height:40px}.rack h3 .link,#panel .link{min-height:40px;padding:0 6px;display:inline-flex;align-items:center}.dtabs button{min-height:40px}#panel select,#panel input:not([type=checkbox]):not([type=radio]){min-height:44px}}
 @media(prefers-reduced-motion:reduce){#splash .sp,#splash svg,#splash .bar i{animation:none!important}#splash{transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -691,6 +693,7 @@ input:focus,select:focus,textarea:focus,.search input:focus{outline:none;border-
 
 <script>try{var a=localStorage.getItem('cryopeta.accent');a={green:'mint',purple:'lilac',rose:'pink'}[a]||a;if(a&&a!=='blue')document.documentElement.dataset.accent=a}catch(e){}</script>
 <div id="splash" role="status" aria-label="Memuat CryoPeta"><div class="sp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 26l24-10 28 10 24-10v58l-24 10-28-10-24 10z" fill="var(--frontacc)"/><path d="M36 16v58l28 10V26z" fill="#fff" opacity=".28"/><g transform="translate(50 48)" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(60)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(120)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/></g></svg><b>CryoPeta</b><small>Peta penyimpanan beku lab Anda</small><span class="bar"><i></i></span></div><span class="by" data-notr>Tragulus Workshop</span></div>
+<script>try{if(localStorage.getItem('cryopeta.lang')==='en'){var sp=document.getElementById('splash');sp.setAttribute('aria-label','Loading CryoPeta');sp.querySelector('small').textContent='Your lab\u2019s cold-storage map'}}catch(e){}</script>
 <header>
  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 26l24-10 28 10 24-10v58l-24 10-28-10-24 10z" fill="var(--brand1)"/><path d="M36 16v58l28 10V26z" fill="var(--brand2)" opacity=".35"/><g transform="translate(50 48)" stroke="var(--hdr)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(60)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/><path transform="rotate(120)" d="M0-20V20M-6-14L0-8 6-14M-6 14L0 8 6 14"/></g></svg>CryoPeta</div>
  <select id="labSel" aria-label="Pilih lab"></select>
@@ -14204,7 +14207,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.19.2';
+const KEY='labsampel3d.v1',APP_VERSION='0.19.3';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14397,7 +14400,7 @@ let V={view:'lab'};
 function fixView(){if(V.boxId&&!findBox(V.boxId)){V={view:V.unitId&&findUnit(V.unitId)?'unit':'lab',unitId:V.unitId}}if(V.unitId&&!findUnit(V.unitId))V={view:'lab'};if(V.view==='box'&&V.pos){const x=findBox(V.boxId),p=parsePos(V.pos);if(!x||!p||p[0]>=x.b.rows||p[1]>=x.b.cols)V.pos=null}}
 
 /* ---------- three ---------- */
-const THEMES=[['auto','☀☾ Otomatis','Tampilan mengikuti pengaturan perangkat'],['light','☀ Terang','Mode terang'],['dark','☾ Gelap','Mode gelap']];
+const THEMES=[['auto','Otomatis','Tampilan mengikuti pengaturan perangkat'],['light','Terang','Mode terang'],['dark','Gelap','Mode gelap']];
 let theme='auto';try{theme=localStorage.getItem('cryopeta.theme')||'auto'}catch(e){}
 const ACCENTS=[['blue','#1d4ed8','Biru'],['babyblue','#8ecdf0','Baby blue'],['pink','#f9a8c9','Pink'],['lavender','#a5b4fc','Lavender'],['mint','#6ee7b7','Mint'],['peach','#ffb59e','Peach'],['lilac','#e0aaff','Lilac'],['teal','#2dd4bf','Toska']];let accent='blue';try{accent=localStorage.getItem('cryopeta.accent')||'blue'}catch(e){}
 function accentSwatches(attr){return ACCENTS.map(([k,c,nm])=>`<button type="button" ${attr}="accent" data-v="${k}" class="${k===accent?'on':''}" style="background:${c}" aria-label="${esc(nm)}" aria-pressed="${k===accent}" title="${esc(nm)}"></button>`).join('')}
@@ -14417,7 +14420,7 @@ if(GL)renderer.domElement.addEventListener('webglcontextrestored',()=>{try{rebui
 if(GL)renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('Tampilan 3D berhenti (memori grafis HP penuh). Muat ulang halaman, atau aktifkan Mode ringan di Pengaturan › Tampilan.')});
 const canvas=renderer.domElement;
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(38,1,.02,120);
+const camera=new THREE.PerspectiveCamera(38,1,.06,90);
 camera.position.set(0,4,9);
 const controls=new THREE.OrbitControls(camera,canvas);
 /* camera stays centred on the selected freezer/rack: rotate and zoom only, no panning, never below the floor or upside down */
@@ -14472,6 +14475,8 @@ function stack(g,rk,x,z,rot,bs,maxH,inter){const n=Math.max(rk.cap,rk.boxes.leng
 /* LN2 semen dewar: u.style==='semen' (wizard) or any goblet/straw box; u.style==='cell' forces the cell tank */
 const isSemen=u=>!!u&&u.type==='ln2'&&(u.style==='semen'||(u.style!=='cell'&&(((KINDS[u.boxSize]||[])[3]==='straw')||u.racks.some(r=>r.boxes.some(b=>b.kind==='straw')))));
 const dkey=u=>isSemen(u)?'semen':u.type;
+/* wording: semen dewar = kanister (canister) + goblet; others = rak + kotak */
+const UW=u=>isSemen(u)?{r:'kanister',R:'Kanister',b:'goblet',B:'Goblet'}:{r:'rak',R:'Rak',b:'kotak',B:'Kotak'};
 const uW=u=>DIM[dkey(u)].w||DIM[dkey(u)].r*2;
 const uH=u=>DIM[dkey(u)].h;
 
@@ -14482,9 +14487,9 @@ function boxMesh(b,w,h,d){
   const tab=BOX(w*.2,h*.5,.004,M(tint(b.color,.1)));tab.position.set(0,h+h*.1,-r);g.add(tab);
   g.userData={kind:'box',id:b.id};return g}
  const body=BOX(w,h,d,M(plate?tint(b.color,.55):b.color));body.position.y=h/2;g.add(body);
- const top=BOX(w*1.01,h*.16,d*1.01,M(plate?tint(b.color,.75):tint(b.color,.22)));top.position.y=h*.92;g.add(top);
- if(!plate){const lb=new THREE.Mesh(new THREE.PlaneGeometry(w*.6,h*.38),new THREE.MeshBasicMaterial({color:0xffffff}));lb.position.set(0,h*.45,d/2+.001);g.add(lb)}
- const f=nOf(b)/cap(b);const fb=BOX(w*.6*Math.max(f,.02),h*.06,.002,M('#0a6fa8'));fb.position.set(-w*.3+w*.3*Math.max(f,.02),h*.33,d/2+.003);if(!plate)g.add(fb);
+ const top=BOX(w*1.01,h*.16,d*1.01,M(plate?tint(b.color,.75):tint(b.color,.22)));top.position.y=h*.93;g.add(top);
+ if(!plate){const lb=new THREE.Mesh(new THREE.PlaneGeometry(w*.6,h*.38),new THREE.MeshBasicMaterial({color:0xffffff}));lb.position.set(0,h*.45,d/2+.004);g.add(lb)}
+ const f=nOf(b)/cap(b);const fb=BOX(w*.6*Math.max(f,.02),h*.06,.002,M('#0a6fa8'));fb.position.set(-w*.3+w*.3*Math.max(f,.02),h*.33,d/2+.007);if(!plate)g.add(fb);
  g.userData={kind:'box',id:b.id};return g}
 
 function makeUnit(u,open,interactive){
@@ -14630,7 +14635,7 @@ canvas.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mou
  let t='';
  if(h.kind==='unit'){const u=findUnit(h.id);t=`<b>${esc(u.name)}</b><small>${esc(u.temp)} · ${unitN(u)}/${unitCap(u)} terisi · klik untuk membuka</small>`}
  else if(h.kind==='box'){const x=findBox(h.id);t=`<b>${esc(x.b.name)}</b><small>${esc(x.r.name)} · ${nOf(x.b)}/${cap(x.b)} terisi</small>`}
- else if(h.kind==='rack'){const x=findRack(h.id);t=`<b>${esc(x.r.name)}</b><small>${x.r.boxes.length}/${x.r.cap} kotak · klik untuk melihat rak</small>`}
+ else if(h.kind==='rack'){const x=findRack(h.id);t=`<b>${esc(x.r.name)}</b><small>${x.r.boxes.length}/${x.r.cap} ${UW(x.u).b} · klik untuk melihat ${UW(x.u).r}</small>`}
  else if(h.kind==='slot'){const x=findRack(h.id);t=`<b>Slot kosong</b><small>${esc(x.r.name)} · ${x.r.boxes.length}/${x.r.cap} kotak · klik untuk menambah kotak</small>`}
  else{const x=findBox(V.boxId),s=x.b.s[h.pos];placeRing(hovRing,h.pos);t=s?`<b>${esc(h.pos)} · ${esc(s.name)}</b><small>${esc(s.type)} · ${esc(s.owner||'–')}${isExp(s)?' · kedaluwarsa':''}</small>`:`<b>${esc(h.pos)}</b><small>Kosong · klik untuk mengisi</small>`}
  const r=stage.getBoundingClientRect();tip.innerHTML=t;tip.hidden=false;const x=Math.min(e.clientX-r.left,r.width-250);tip.style.left=x+'px';tip.style.top=(e.clientY-r.top)+'px'})});
@@ -14666,7 +14671,7 @@ const EN={
 'Kerja dengan sampel':'Work with samples','Ambil dari freezer ke meja, lalu kembalikan':'Take from the freezer to the bench, then return',
 'Lihat penyimpanan':'View storage','Freezer, rak, dan kotak dalam 3D':'Freezers, racks and boxes in 3D','Peta penyimpanan beku lab Anda':'Your lab’s cold-storage map',
 'Prototipe · data di browser ini':'Prototype · data in this browser','Data di Google Sheet':'Data in Google Sheet',
-'+ Sampel':'+ Sample','Tambah sampel':'Add sample','+ Lab baru…':'+ New lab…','+ Rak baru':'+ New rack','+ Tambah rak':'+ Add rack','+ kotak':'+ box',
+'+ Sampel':'+ Sample','Tambah sampel':'Add sample','+ Lab baru…':'+ New lab…','+ Rak baru':'+ New rack','+ Tambah rak':'+ Add rack','+ kotak':'+ box','Otomatis':'Auto','2. Kanister & goblet':'2. Canisters & goblets','1. Freezer':'1. Freezer','3. Posisi':'3. Position','2. Rak & kotak':'2. Racks & boxes','4. Data sampel':'4. Sample data','Pilih rak & kotak':'Choose rack & box','Pilih kanister & goblet':'Choose canister & goblet','Terang':'Light','Gelap':'Dark',
 '☀☾ Otomatis':'☀☾ Auto','☀ Terang':'☀ Light','☾ Gelap':'☾ Dark','Mode terang':'Light mode','Mode gelap':'Dark mode','▦ Kartu':'▦ Cards','◇ Denah 3D':'◇ 3D map','Kartu':'Cards','Denah 3D':'3D map','Tampilan denah 3D':'3D map view',
 'Unit sebelumnya':'Previous unit','Unit berikutnya':'Next unit','Tambah sampel baru di sini.':'Add a new sample here.',
 'Seret untuk memutar · gulir untuk zoom · klik untuk membuka':'Drag to rotate · scroll to zoom · click to open','Seret untuk memutar · ketuk untuk membuka':'Drag to rotate · tap to open',
@@ -14676,7 +14681,7 @@ const EN={
 'WebGL tidak tersedia':'WebGL not available','Tampilan 3D tidak bisa dimuat di perangkat ini.':'The 3D view cannot load on this device.','Semua fitur tetap bisa dipakai lewat panel: daftar unit, rak, kotak, dan grid posisi.':'All features still work from the panel: units, racks, boxes and the position grid.',
 'Unit penyimpanan':'Storage units','Belum ada unit.':'No units yet.','Belum ada unit':'No units yet','Klik freezer di tampilan 3D atau pilih dari daftar.':'Click a freezer in the 3D view or pick one from the list.',
 'sampel':'samples','terisi':'filled','kedaluwarsa':'expired','Kedaluwarsa':'Expired','kotak & plate':'boxes & plates','rak':'racks','Rak':'Rack','aktif':'active','atur':'edit','lihat':'view',
-'slot kotak terpakai':'box slots used','posisi kotak terisi':'box positions filled',
+'slot kotak terpakai':'box slots used','kanister':'canisters','Kanister':'Canister','goblet':'goblets','Goblet':'Goblet','slot goblet terpakai':'goblet slots used','posisi straw terisi':'straw positions filled','+ goblet':'+ goblet','+ Tambah kanister':'+ Add canister','Nama kanister':'Canister name','Kapasitas (goblet)':'Capacity (goblets)','Simpan kanister':'Save canister','Hapus kanister':'Delete canister','Klik lagi: hapus kanister':'Click again: delete canister','Belum ada kanister.':'No canisters yet.','Tambah goblet':'Add goblet','+ Kanister baru':'+ New canister','Pengaturan unit: tipe, kapasitas, jumlah kanister':'Unit settings: type, capacity, number of canisters','Jumlah kanister':'Number of canisters','Goblet per kanister':'Goblets per canister','Terapkan kapasitas, baris, dan tumpukan ke semua kanister':'Apply capacity, rows and stacking to all canisters','Ketuk kanister untuk memilih · seret untuk memutar':'Tap a canister to select · drag to rotate','posisi kotak terisi':'box positions filled',
 'Daftar sampel':'Sample list','Buka tabel semua sampel':'Open table of all samples','Data':'Data','Ekspor Excel':'Export Excel','Impor Excel/CSV/JSON':'Import Excel/CSV/JSON','Cadangan (JSON)':'Backup (JSON)',
 'Data tersimpan di Google Sheet dan dipakai bersama semua anggota lab.':'Data is stored in Google Sheets and shared by all lab members.','Buka Google Sheet':'Open Google Sheet','Data tersimpan di browser ini. Ekspor ke Excel secara berkala sebagai cadangan.':'Data is stored in this browser. Export to Excel regularly as a backup.',
 'Kolom impor Excel: Unit, Rak, Kotak, Posisi, Nama, Jenis, Pemilik, Tanggal simpan, Kedaluwarsa, Volume/jumlah, Catatan. Kolom lain otomatis jadi kolom tambahan.':'Excel import columns (Indonesian headers): Unit, Rak, Kotak, Posisi, Nama, Jenis, Pemilik, Tanggal simpan, Kedaluwarsa, Volume/jumlah, Catatan. Other columns become custom fields.',
@@ -14729,9 +14734,9 @@ const RX=[
 [/^([\d.,]+) sampel di (\d+) unit penyimpanan$/,'$1 samples in $2 storage units'],[/^(\d+) cocok$/,'$1 matches'],[/^(\d+) kedaluwarsa$/,'$1 expired'],[/^(\d+) di meja kerja$/,'$1 on the bench'],
 [/^([\d.,]+) sampel$/,'$1 samples'],[/^(\d+) sampel melewati tanggal kedaluwarsa$/,'$1 samples past their expiry date'],[/^(\d+) unit · (\d+) (kotak|sampel)$/,(m,a,b,c)=>`${a} units · ${b} ${c==='kotak'?'boxes':'samples'}`],
 [/^(\d+)\/(\d+) kotak$/,'$1/$2 boxes'],[/^(\d+) baris$/,'$1 rows'],[/^(\d+) tumpuk$/,'$1 stacked'],[/^(.+) \(klik untuk ganti\)$/,(m,a)=>T(a)+' (click to change)'],[/^(.*) · (\d+) baris$/,(m,a,b)=>`${T(a)} · ${b} rows deep`],[/^(.*) · (\d+) tumpuk$/,(m,a,b)=>`${T(a)} · ${b} stacked`],[/^\+ (\d+) slot kosong$/,'+ $1 empty slots'],
-[/^([\d.,]+) \/ ([\d.,]+) posisi terisi$/,'$1 / $2 positions filled'],[/^(\d+) rak$/,'$1 racks'],[/^(\d+) kotak$/,'$1 boxes'],
+[/^([\d.,]+) \/ ([\d.,]+) posisi terisi$/,'$1 / $2 positions filled'],[/^(\d+) rak$/,'$1 racks'],[/^(\d+) kotak$/,'$1 boxes'],[/^(\d+) kanister$/,'$1 canisters'],[/^(\d+) goblet$/,'$1 goblets'],[/^(\d+)\/(\d+) goblet$/,'$1/$2 goblets'],
 [/^Posisi (.+) kosong$/,'Position $1 empty'],[/^Straw (\d+) kosong$/,'Straw $1 empty'],[/^Simpan ke (.+)$/,'Save to $1'],[/^Ubah (.+)$/,'Edit $1'],[/^Pindahkan (.+)$/,'Move $1'],[/^Dari (.+)$/,'From $1'],
-[/^Rak (\d+)$/,'Rack $1'],[/^Kotak (\d+)×(\d+)$/,'Box $1×$2'],[/^Plate (\d+)×(\d+)$/,'Plate $1×$2'],[/^Goblet (\d+) straw$/,'Goblet, $1 straws'],
+[/^Rak (\d+)$/,'Rack $1'],[/^terisi (\d+)\/(\d+)$/,'filled $1/$2'],[/^Kanister (\d+)$/,'Canister $1'],[/^Kotak (\d+)×(\d+)$/,'Box $1×$2'],[/^Plate (\d+)×(\d+)$/,'Plate $1×$2'],[/^Goblet (\d+) straw$/,'Goblet, $1 straws'],
 [/^(.+) \((\d+) posisi\)$/,(m,a,b)=>`${T(a)} (${b} positions)`],[/^(.+) \((\d+) kosong\)$/,(m,a,b)=>`${T(a)} (${b} empty)`],
 [/^(.+) \((\d+)\/(\d+)(, (sekarang|penuh))?\)$/,(m,a,b,c,d,e)=>`${T(a)} (${b}/${c}${e?', '+(e==='penuh'?'full':'current'):''})`],
 [/^(.+) · (\d+) rak × (\d+) kotak$/,(m,a,b,c)=>`${T(a)} · ${b} racks × ${c} boxes`],[/^(.+) · ([−-]?\d+ °C|Suhu ruang)$/,(m,a,b)=>`${T(a)} · ${T(b)}`],
@@ -14747,7 +14752,8 @@ const RX=[
 [/^(.+) ditambahkan ke (.+)$/,'$1 added to $2'],[/^(.+) dihapus dari (.+)$/,'$1 removed from $2'],[/^(.+) dipindah (.+)$/,'$1 moved $2'],[/^(.+) diambil dari (.+)$/,'$1 taken out of $2'],[/^(.+) diperbarui(.*)$/,'$1 updated$2'],[/^(.+) ditambahkan(.*)$/,'$1 added$2'],[/^(.+) dihapus(.*)$/,'$1 deleted$2'],
 [/^Hanya (\d+) posisi kosong tersisa setelah (.+)$/,'Only $1 empty positions left after $2'],[/^(.+) penuh(.*)$/,'$1 is full$2'],[/^Mengunduh (.+)$/,'Downloading $1'],[/^Lab (.+) dibuat$/,'Lab $1 created'],
 ];
-function T(s){if(LANG!=='en'||!s)return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),t=m[2];if(!t)return s;let r=EN[t];if(r===undefined){for(const [re,to] of RX){if(re.test(t)){r=t.replace(re,to);break}}}return r===undefined?s:m[1]+r+m[3]}
+function T(s){if(LANG!=='en'||!s)return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),t=m[2];if(!t)return s;let r=EN[t];if(r===undefined){for(const [re,to] of RX){if(re.test(t)){r=typeof to==='string'?t.replace(re,(...a)=>to.replace(/\$(\d)/g,(_,i)=>{const g=a[+i];return /^[\d.,\s]*$/.test(g||'')?g:T(g)})):t.replace(re,to);break}}}if(r===undefined&&t.includes(' · ')){const q=t.split(' · '),w=q.map(T);if(w.join('|')!==q.join('|'))r=w.join(' · ')}
+ return r===undefined?s:m[1]+r.replace(/(^|[^\d.,])1 (racks|boxes|tubes|samples|positions|rows|canisters|goblets|units|matches|results|min|empty slots)\b/g,(x,a,w)=>a+'1 '+({racks:'rack',boxes:'box',tubes:'tube',samples:'sample',positions:'position',rows:'row',canisters:'canister',goblets:'goblet',units:'unit',matches:'match',results:'result','empty slots':'empty slot'}[w]||w))+m[3]}
 const I18N_ATTR=['placeholder','title','aria-label','data-confirm'];
 function trNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('script,style,textarea,[data-notr]'))return;if(n.__t!==n.nodeValue)n.__o=n.nodeValue;const v=LANG==='en'?(p.dataset.en&&p.childNodes.length===1?p.dataset.en:T(n.__o)):n.__o;if(v!==n.nodeValue){n.__t=v;n.nodeValue=v}else n.__t=v;return}
  if(n.nodeType!==1||n.closest('script,style,[data-notr]'))return;for(const a of I18N_ATTR){const v=n.getAttribute(a);if(v==null)continue;const k='__o_'+a;if(n[k+'t']!==v)n[k]=v;const w=LANG==='en'?T(n[k]):n[k];n[k+'t']=w;if(w!==v)n.setAttribute(a,w)}
@@ -15235,7 +15241,7 @@ function thumb(u){const key=[dkey(u),u.temp,u.racks.length,isDark()].join('|');i
 function renderImbar(cardsOn){const imm=matchMedia('(max-width:820px)').matches,B=document.body,was=[B.classList.contains('imm'),B.classList.contains('labv')].join();
  B.classList.toggle('imm',imm);B.classList.toggle('labv',V.view==='lab');B.classList.toggle('cardv',!!cardsOn);if(!imm)B.classList.remove('hdr');
  if([B.classList.contains('imm'),B.classList.contains('labv')].join()!==was)setTimeout(resize,0);if(!imm)return;
- $('#hint').textContent=V.view==='unit'?'Ketuk rak untuk memilih · seret untuk memutar':V.view==='box'?'Ketuk posisi untuk detail':'Seret untuk memutar · ketuk untuk membuka';
+ $('#hint').textContent=V.view==='unit'?(isSemen(findUnit(V.unitId))?'Ketuk kanister untuk memilih · seret untuk memutar':'Ketuk rak untuk memilih · seret untuk memutar'):V.view==='box'?'Ketuk posisi untuk detail':'Seret untuk memutar · ketuk untuk membuka';
  const lab=V.view==='lab',sm=$('#imbar small'),sel=$('#labSel2');$('#imBack').hidden=false;$('#imBack').setAttribute('aria-label',lab?'Beranda':'Kembali');sel.hidden=!lab;$('#imView').hidden=!lab||!GL||PHONE();
  if(lab){sm.innerHTML=$('.brand svg').outerHTML+'CryoPeta';$('#imLab').textContent=S.lab;$('#imLab').classList.remove('nd');$('#imView').title=cardsOn?'Denah 3D':'Kartu'}
  else{const u=findUnit(V.unitId);sm.textContent=V.view==='box'?u.name:S.lab;$('#imLab').textContent=V.view==='box'?findBox(V.boxId).b.name:u.name;$('#imLab').classList.add('nd')}}
@@ -15245,7 +15251,7 @@ function renderCards(){const on=V.view==='lab'&&useCards(),box=$('#cards'),dots=
  const ring=p=>`<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(p*97.4/100).toFixed(1)} 97.4"/></svg><b>${p}%</b></div>`;
  box.innerHTML=S.units.map(u=>{const n=unitN(u),c=unitCap(u),e=ex(u),ph=safeImg(u.photo),sub=unitSub(u),[c1,c2]=tPal(u),pc=c?Math.round(n/c*100):0,nb=u.racks.reduce((a,r)=>a+r.boxes.length,0);
   return `<div class="uslot"><div class="ucard" role="button" tabindex="0" data-id="${u.id}" style="--c1:${c1};--c2:${c2}" aria-label="Buka ${esc(u.name)}"><div class="ph">${ph?`<img class="photo" src="${esc(ph)}" alt="" loading="lazy"><span class="shade"></span>`:`<span class="th" data-th="${u.id}">${unitSvg(u)}</span>`}<span class="tmp">${tempTxt(u)}</span>${e?`<span class="xp">${e} kedaluwarsa</span>`:''}${ph?'':`<label class="addph" title="Tambah foto unit"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto<input type="file" accept="image/*" data-uphoto="${u.id}"></label>`}</div>
-  <div class="bd"><h3>${esc(u.name)}</h3><small>${esc(UTYPES[u.type])}${sub?' · '+esc(sub):''}</small><small>${n.toLocaleString(LOC())} / ${c.toLocaleString(LOC())} posisi terisi</small>${ring(pc)}<div class="meta"><span>${u.racks.length} rak</span><span>${nb} kotak</span>${isBench(u)?'':`<span>${esc(u.temp)}</span>`}</div></div></div></div>`}).join('')+`<div class="uslot"><button class="ucard add" data-add="1"><b>+</b>Tambah unit</button></div>`;
+  <div class="bd"><h3>${esc(u.name)}</h3><small>${esc(UTYPES[u.type])}${sub?' · '+esc(sub):''}</small><small>${n.toLocaleString(LOC())} / ${c.toLocaleString(LOC())} posisi terisi</small>${ring(pc)}<div class="meta"><span>${u.racks.length} ${UW(u).r}</span><span>${nb} ${UW(u).b}</span>${isBench(u)?'':`<span>${esc(u.temp)}</span>`}</div></div></div></div>`}).join('')+`<div class="uslot"><button class="ucard add" data-add="1"><b>+</b>Tambah unit</button></div>`;
  dots.innerHTML=S.units.map(()=>'<i></i>').join('')+'<i></i>';
  const want=box.querySelector(`.ucard[data-id="${V.lastUnit}"]`);if(want){box.style.scrollBehavior='auto';box.scrollLeft=want.offsetLeft-(box.clientWidth-want.offsetWidth)/2;box.style.scrollBehavior=''}
  cardFocus();
@@ -15524,28 +15530,28 @@ function pLab(){
 function sizeFields(pre,sel,c){c=c||{rows:9,cols:9,kind:'box'};return `<label>Ukuran kotak<select id="${pre}kind" name="kind" data-size>${Object.entries(KINDS).map(([k,v])=>opt(k,`${v[0]} (${v[1]*v[2]} posisi)`,k===sel)).join('')}${opt('custom','Kustom (baris × kolom)',sel==='custom')}</select></label>
  <div class="three custom-size"${sel==='custom'?'':' hidden'}><label>Baris<input id="${pre}rows" name="rows" type="number" min="1" max="26" value="${c.rows}"></label><label>Kolom<input id="${pre}cols" name="cols" type="number" min="1" max="24" value="${c.cols}"></label><label>Bentuk<select id="${pre}shape" name="shape">${opt('box','Kotak tabung',c.kind!=='plate'&&c.kind!=='straw')}${opt('plate','Plate sumur',c.kind==='plate')}${opt('straw','Goblet straw (1 baris)',c.kind==='straw')}</select></label></div>`}
 function pUnit(){
- const u=findUnit(V.unitId);const slots=u.racks.reduce((a,r)=>a+r.cap,0),used=u.racks.reduce((a,r)=>a+r.boxes.length,0);
+ const u=findUnit(V.unitId),w=UW(u),SM=isSemen(u);const slots=u.racks.reduce((a,r)=>a+r.cap,0),used=u.racks.reduce((a,r)=>a+r.boxes.length,0);
  const firstFree=u.racks.find(r=>r.boxes.length<r.cap);const addTo=V.addTo||(firstFree&&firstFree.id);
  const cs=u.boxSize==='custom'&&u.custom?u.custom:null,pos=cs?cs.rows*cs.cols:(KINDS[u.boxSize]?KINDS[u.boxSize][1]*KINDS[u.boxSize][2]:81);
  return `<button class="link" data-act="lab">‹ Semua unit</button><h1>${esc(u.name)}</h1><p class="mut">${esc(UTYPES[u.type])} · ${esc(u.temp)}${unitSub(u)?' · '+esc(unitSub(u)):''}</p>${safeImg(u.photo)?`<img class="uphoto" src="${esc(safeImg(u.photo))}" alt="Foto ${esc(u.name)}">`:''}
- <div class="stats"><div><b>${u.racks.length}</b><span>rak</span></div><div><b>${used}/${slots}</b><span>slot kotak terpakai</span></div><div><b>${unitN(u)}</b><span>sampel</span></div><div><b>${unitCap(u)?Math.round(unitN(u)/unitCap(u)*100):0}%</b><span>posisi kotak terisi</span></div></div>
- ${u.racks.map(r=>`<div class="rack"><h3><span>${esc(r.name)} <em class="mut">${r.boxes.length}/${r.cap} kotak${(r.deep||1)>1&&HASDEEP(u)?` · ${r.deep} baris`:''}${(r.stack||1)>1&&HASDEEP(u)?` · ${r.stack} tumpuk`:''}</em></span><span class="btns" style="margin:0;gap:12px">${HASDEEP(u)?`<button class="link" data-act="focusRack" data-id="${r.id}">${V.rackId===r.id?'tutup':'lihat'}</button>`:''}<button class="link" data-act="addBoxTo" data-id="${r.id}">+ kotak</button><button class="link" data-act="editRack" data-id="${r.id}">atur</button></span></h3>
-  ${V.editRack===r.id?`<form data-form="editRack" data-id="${r.id}" class="card"><div class="two"><label>Nama rak<input id="er-name" name="name" value="${esc(r.name)}" required></label><label>Kapasitas (kotak)<input id="er-cap" name="cap" type="number" min="${Math.max(1,r.boxes.length)}" max="120" value="${r.cap}"></label></div>${HASDEEP(u)?`<label>Baris ke belakang<select id="er-deep" name="deep">${[1,2,3,4].map(n=>`<option value="${n}"${n===(r.deep||1)?' selected':''}>${n} baris${n>1?` (${Math.ceil(r.cap/n)} kotak per baris)`:''}</option>`).join('')}</select></label><label>Tumpukan kotak<select id="er-stack" name="stack">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===(r.stack||1)?' selected':''}>${n===1?'Tidak ditumpuk':n+' tumpuk'}</option>`).join('')}</select></label>`:''}<div class="btns"><button class="btn p">Simpan rak</button><button type="button" class="btn" data-act="cancelRack">Batal</button><button type="button" class="btn d" data-act="delRackId" data-id="${r.id}" data-confirm="Klik lagi: hapus rak">Hapus rak</button></div></form>`:''}
-  <div class="chips">${r.boxes.map(b=>`<button class="chip" data-act="openBox" data-id="${b.id}"><i class="sw" style="background:${esc(b.color)}"></i>${esc(b.name)} <em>${nOf(b)}/${cap(b)}</em></button>`).join('')}${r.cap>r.boxes.length?`<button class="chip ghost" data-act="addBoxTo" data-id="${r.id}">+ ${r.cap-r.boxes.length} slot kosong</button>`:''}</div></div>`).join('')||'<p class="mut">Belum ada rak.</p>'}
- <div class="btns" style="margin-top:12px"><button class="btn" data-act="addRack">+ Tambah rak</button></div>
- <details id="d-addbox"${V.addTo?' open':''}><summary>Tambah kotak atau plate</summary><form data-form="addBox">
+ <div class="stats"><div><b>${u.racks.length}</b><span>${w.r}</span></div><div><b>${used}/${slots}</b><span>slot ${w.b} terpakai</span></div><div><b>${unitN(u)}</b><span>sampel</span></div><div><b>${unitCap(u)?Math.round(unitN(u)/unitCap(u)*100):0}%</b><span>posisi ${SM?'straw':'kotak'} terisi</span></div></div>
+ ${u.racks.map(r=>`<div class="rack"><h3><span>${esc(r.name)} <em class="mut">${r.boxes.length}/${r.cap} ${w.b}${(r.deep||1)>1&&HASDEEP(u)?` · ${r.deep} baris`:''}${(r.stack||1)>1&&HASDEEP(u)?` · ${r.stack} tumpuk`:''}</em></span><span class="btns" style="margin:0;gap:12px">${HASDEEP(u)?`<button class="link" data-act="focusRack" data-id="${r.id}">${V.rackId===r.id?'tutup':'lihat'}</button>`:''}<button class="link" data-act="addBoxTo" data-id="${r.id}">+ ${w.b}</button><button class="link" data-act="editRack" data-id="${r.id}">atur</button></span></h3>
+  ${V.editRack===r.id?`<form data-form="editRack" data-id="${r.id}" class="card"><div class="two"><label>Nama ${w.r}<input id="er-name" name="name" value="${esc(r.name)}" required></label><label>Kapasitas (${w.b})<input id="er-cap" name="cap" type="number" min="${Math.max(1,r.boxes.length)}" max="120" value="${r.cap}"></label></div>${HASDEEP(u)?`<label>Baris ke belakang<select id="er-deep" name="deep">${[1,2,3,4].map(n=>`<option value="${n}"${n===(r.deep||1)?' selected':''}>${n} baris${n>1?` (${Math.ceil(r.cap/n)} kotak per baris)`:''}</option>`).join('')}</select></label><label>Tumpukan kotak<select id="er-stack" name="stack">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===(r.stack||1)?' selected':''}>${n===1?'Tidak ditumpuk':n+' tumpuk'}</option>`).join('')}</select></label>`:''}<div class="btns"><button class="btn p">Simpan ${w.r}</button><button type="button" class="btn" data-act="cancelRack">Batal</button><button type="button" class="btn d" data-act="delRackId" data-id="${r.id}" data-confirm="Klik lagi: hapus ${w.r}">Hapus ${w.r}</button></div></form>`:''}
+  <div class="chips">${r.boxes.map(b=>`<button class="chip" data-act="openBox" data-id="${b.id}"><i class="sw" style="background:${esc(b.color)}"></i>${esc(b.name)} <em>${nOf(b)}/${cap(b)}</em></button>`).join('')}${r.cap>r.boxes.length?`<button class="chip ghost" data-act="addBoxTo" data-id="${r.id}">+ ${r.cap-r.boxes.length} slot kosong</button>`:''}</div></div>`).join('')||`<p class="mut">Belum ada ${w.r}.</p>`}
+ <div class="btns" style="margin-top:12px"><button class="btn" data-act="addRack">+ Tambah ${w.r}</button></div>
+ <details id="d-addbox"${V.addTo?' open':''}><summary>${SM?'Tambah goblet':'Tambah kotak atau plate'}</summary><form data-form="addBox">
   <label>Nama<input id="nb-name" name="name" required placeholder="mis. Gliserol 05"></label>
-  <label>Rak<select id="nb-rack" name="rack">${u.racks.map(r=>`<option value="${r.id}"${r.id===addTo?' selected':''}${r.boxes.length>=r.cap?' disabled':''}>${esc(r.name)} (${r.boxes.length}/${r.cap}${r.boxes.length>=r.cap?', penuh':''})</option>`).join('')}${opt('__new','+ Rak baru',!addTo)}</select></label>
+  <label>${w.R}<select id="nb-rack" name="rack">${u.racks.map(r=>`<option value="${r.id}"${r.id===addTo?' selected':''}${r.boxes.length>=r.cap?' disabled':''}>${esc(r.name)} (${r.boxes.length}/${r.cap}${r.boxes.length>=r.cap?', penuh':''})</option>`).join('')}${opt('__new',`+ ${w.R} baru`,!addTo)}</select></label>
   ${sizeFields('nb-',u.boxSize,cs)}
   <label>Warna<select id="nb-color" name="color">${BOXCOL.map((c,i)=>opt(c,['Merah muda','Kuning','Biru','Hijau','Ungu','Merah','Abu-abu'][i],i===(allBoxes().length%6))).join('')}</select></label>
   <div class="btns"><button class="btn p">Tambah</button></div></form></details>
- <details id="d-unit"${V.openUnitSet?' open':''}><summary>Pengaturan unit: tipe, kapasitas, jumlah rak</summary><form data-form="editUnit">
+ <details id="d-unit"${V.openUnitSet?' open':''}><summary>Pengaturan unit: tipe, kapasitas, jumlah ${w.r}</summary><form data-form="editUnit">
   <label>Nama<input id="eu-name" name="name" value="${esc(u.name)}" required></label>
   ${unitIdFields('eu-',u)}
   <div class="two"><label>Bentuk unit<select id="eu-type" name="type">${Object.entries(UTYPES).map(([k,v])=>opt(k,v,k===u.type)).join('')}</select></label><label>Suhu<input id="eu-temp" name="temp" value="${esc(u.temp)}"></label></div>
-  <div class="two"><label>Jumlah rak<input id="eu-racks" name="racks" type="number" min="1" max="40" value="${u.racks.length}"></label><label>Kotak per rak<input id="eu-cap" name="cap" type="number" min="1" max="120" value="${u.rackCap}"></label></div>
+  <div class="two"><label>Jumlah ${w.r}<input id="eu-racks" name="racks" type="number" min="1" max="40" value="${u.racks.length}"></label><label>${w.B} per ${w.r}<input id="eu-cap" name="cap" type="number" min="1" max="120" value="${u.rackCap}"></label></div>
   ${HASDEEP(u)?`<label>Baris kotak ke belakang (per rak)<select id="eu-deep" name="deep">${[1,2,3,4].map(n=>`<option value="${n}"${n===((u.racks[0]||{}).deep||1)?' selected':''}>${n} baris</option>`).join('')}</select></label><label>Tumpukan kotak (per rak)<select id="eu-stack" name="stack">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===((u.racks[0]||{}).stack||1)?' selected':''}>${n===1?'Tidak ditumpuk':n+' tumpuk'}</option>`).join('')}</select></label>`:''}
-  <label class="chk"><input id="eu-all" type="checkbox" name="applyAll" checked> Terapkan kapasitas, baris, dan tumpukan ke semua rak</label>
+  <label class="chk"><input id="eu-all" type="checkbox" name="applyAll" checked> Terapkan kapasitas, baris, dan tumpukan ke semua ${w.r}</label>
   ${sizeFields('eu-',u.boxSize,cs)}
   <p class="mut" data-sum>${capSummary(u.racks.length,u.rackCap,pos)}</p>
   <p class="mut">Rak hanya bisa dikurangi kalau rak terakhir kosong. Ukuran kotak di sini berlaku untuk kotak baru.</p>
@@ -15610,7 +15616,7 @@ function saveNew(boxId,pos0,f){const {b}=findBox(boxId);const n=Math.max(1,Math.
 function boxOpts(sel){return S.units.map(u=>`<optgroup label="${esc(u.name)}">${u.racks.flatMap(r=>r.boxes.map(b=>`<option value="${b.id}"${b.id===sel?' selected':''}${nOf(b)>=cap(b)?' disabled':''}>${esc(r.name)} · ${esc(b.name)} (${cap(b)-nOf(b)} kosong)</option>`)).join('')}</optgroup>`).join('')}
 function firstEmpty(id){const {b}=findBox(id);for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){const p=posName(r,c);if(!b.s[p])return p}return null}
 function qHead(Q,step,title,sub){
- const labels=['Freezer','Rak & kotak','Posisi','Data sampel'];
+ const qu=Q.unitId&&findUnit(Q.unitId),labels=['Freezer',isSemen(qu)?'Kanister & goblet':'Rak & kotak','Posisi','Data sampel'];
  const back=step===1?(Q.fromHome?'‹ Beranda':'‹ Tutup'):'‹ Kembali';
  return `<button class="link" data-act="qBack">${back}</button><h1>Tambah sampel</h1><div class="qsteps">${labels.map((l,i)=>`<span class="${i+1<=step?'on':''}">${i+1}. ${l}</span>`).join('')}</div><h2 style="margin-top:0">${title}</h2><p class="mut">${sub}</p>${Q.last?`<div class="card" style="border-color:var(--acc)"><b>Tersimpan:</b> ${esc(Q.last)}</div>`:''}`}
 function pQuick(){
@@ -15623,7 +15629,7 @@ function pQuick(){
  if(!u){Q.step=1;return pQuick()}
  if(Q.step===2){
   const rk=Q.rackId&&u.racks.find(r=>r.id===Q.rackId);
-  return qHead(Q,2,'Pilih rak & kotak',esc(u.name))+(rk&&u.racks.length>1?`<div class="btns" style="margin:0 0 6px"><button type="button" class="btn" data-act="qAllRacks">Lihat semua rak</button></div>`:'')+(rk?[rk]:u.racks).map(r=>`<h2>${esc(r.name)}</h2><div class="qchoice">${r.boxes.map(b=>{const e=cap(b)-nOf(b);return `<button data-act="qBox" data-id="${b.id}"${e?'':' disabled'}><i class="sw" style="background:${esc(b.color)}"></i><span><b>${esc(b.name)}</b><small>${esc(kindLabel(b))} · terisi ${nOf(b)}/${cap(b)}</small></span><em>${e?e+' kosong':'penuh'}</em><span>›</span></button>`}).join('')||'<p class="mut">Belum ada kotak di rak ini.</p>'}</div>`).join('');
+  return qHead(Q,2,isSemen(u)?'Pilih kanister & goblet':'Pilih rak & kotak',esc(u.name))+(rk&&u.racks.length>1?`<div class="btns" style="margin:0 0 6px"><button type="button" class="btn" data-act="qAllRacks">Lihat semua rak</button></div>`:'')+(rk?[rk]:u.racks).map(r=>`<h2>${esc(r.name)}</h2><div class="qchoice">${r.boxes.map(b=>{const e=cap(b)-nOf(b);return `<button data-act="qBox" data-id="${b.id}"${e?'':' disabled'}><i class="sw" style="background:${esc(b.color)}"></i><span><b>${esc(b.name)}</b><small>${esc(kindLabel(b))} · terisi ${nOf(b)}/${cap(b)}</small></span><em>${e?e+' kosong':'penuh'}</em><span>›</span></button>`}).join('')||'<p class="mut">Belum ada kotak di rak ini.</p>'}</div>`).join('');
  }
  const x=findBox(Q.boxId);
  if(!x||x.u.id!==u.id){Q.step=2;return pQuick()}
