@@ -14228,7 +14228,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.21.2';
+const KEY='labsampel3d.v1',APP_VERSION='0.21.3';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14438,11 +14438,16 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,matchMedia('(max-widt
 renderer.outputEncoding=THREE.sRGBEncoding;
 stage.prepend(renderer.domElement);
 var GLLOST=false;
-let glT=0;function glMsg(){if(!GLLOST||$('#gllost'))return;stage.insertAdjacentHTML('beforeend','<div id="gllost"><b>Tampilan 3D berhenti sementara</b><span>Memori grafis HP sedang penuh. Kartu dan peta kotak tetap bisa dipakai.</span><button type="button" onclick="location.reload()">Muat ulang 3D</button></div>')}
+/* konteks 3D tidak pulih: muat ulang halaman otomatis dan kembali ke lab/unit/rak yang sama (maks. sekali per menit, tidak saat sedang mengetik) */
+function glReload(force){try{const last=+sessionStorage.getItem('cryopeta.glrl')||0;if(!force&&Date.now()-last<60000)return false;const ae=document.activeElement;if(!force&&ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return false;
+ sessionStorage.setItem('cryopeta.glrl',String(Date.now()));sessionStorage.setItem('cryopeta.resume',JSON.stringify({lab:S&&S.id,view:V.view,unit:V.unitId||null,rack:V.rackId||null,box:V.view==='box'?V.boxId:null,launch:!$('#home').hidden&&$('#home').dataset.mode==='launch'}))}catch(e){}location.reload();return true}
+function glResume(){let r=null;try{r=JSON.parse(sessionStorage.getItem('cryopeta.resume')||'null');sessionStorage.removeItem('cryopeta.resume')}catch(e){}if(!r||r.launch||r.lab!==S.id)return;
+ try{enterLab();if(r.unit&&findUnit(r.unit)){if(r.box&&findBox(r.box))openBox(r.box);else{openUnit(r.unit);if(r.rack&&findUnit(r.unit).racks.some(x=>x.id===r.rack))ACT.focusRack(r.rack)}}}catch(e){console.warn('resume',e)}}
+let glT=0;function glMsg(){if(!GLLOST||$('#gllost'))return;if(!document.hidden&&glReload(false))return;stage.insertAdjacentHTML('beforeend','<div id="gllost"><b>Tampilan 3D berhenti sementara</b><span>Memori grafis HP sedang penuh. Kartu dan peta kotak tetap bisa dipakai.</span><button type="button" onclick="glReload(true)">Muat ulang 3D</button></div>')}
 if(GL)renderer.domElement.addEventListener('webglcontextrestored',()=>{GLLOST=false;clearTimeout(glT);stage.classList.remove('gllost');const x=$('#gllost');if(x)x.remove();for(const k in thumbs)delete thumbs[k];SRT=null;try{rebuild(false);renderCards()}catch(e){}kick3D(10)});
 /* konteks hilang: biasanya pulih sendiri dalam beberapa detik (mis. aplikasi kembali dari latar belakang); pesan baru muncul kalau tidak pulih */
-if(GL)renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();GLLOST=true;stage.classList.add('gllost');clearTimeout(glT);if(!document.hidden)glT=setTimeout(glMsg,4000)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!GLLOST)return;clearTimeout(glT);glT=setTimeout(glMsg,4000)});
+if(GL)renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();GLLOST=true;stage.classList.add('gllost');clearTimeout(glT);if(!document.hidden)glT=setTimeout(glMsg,2500)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!GLLOST)return;clearTimeout(glT);glT=setTimeout(glMsg,2500)});
 const canvas=renderer.domElement;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(38,1,.06,90);
@@ -14520,7 +14525,7 @@ function nameTex(nm,kind){const k=kind+'|'+nm;let t=NAMETEX.get(k);if(t)return t
  const fit=()=>{g.font=`700 ${sz}px ${INKF}`;return g.measureText(txt).width};
  while(fit()>W-26&&sz>16)sz-=2;while(fit()>W-26&&txt.length>2)txt=txt.slice(0,-2)+'…';
  g.fillStyle='#1b2433';g.save();g.translate(W/2,H/2);g.rotate(lid?0:-.035);g.fillText(txt,0,2);g.restore();
- t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=2;NAMETEX.set(k,t);return t}
+ t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;NAMETEX.set(k,t);return t}
 function boxMesh(b,w,h,d){
  const g=new THREE.Group();const plate=b.kind==='plate';
  if(b.kind==='straw'){const r=Math.min(w,d)*.42;const cup=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.96,h,22,1,true),M(b.color,{side:THREE.DoubleSide}));cup.position.y=h/2;g.add(cup);const bt=CYL(r*.96,r*.96,.006,M(tint(b.color,.3)),22);bt.position.y=.003;g.add(bt);
@@ -14934,7 +14939,8 @@ function downloadTemplate(kind){const full=kind==='full',fl=S.fields.map(fd=>fd.
  download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),en?(full?'cryopeta-template-boxes-and-samples.xlsx':'cryopeta-template-samples.xlsx'):(full?'template-cryopeta-kotak-dan-sampel.xlsx':'template-cryopeta-sampel.xlsx'))}
 /* ---------- manual + about pages (bilingual content, not run through the translator) ---------- */
 const CL=[
-['0.21.2','5 Des 2026',['Pilih langsung di 3D: ketuk rak atau menara untuk memilihnya, ketuk sebuah kotak untuk memilih kotak itu (yang di atasnya terangkat), ketuk lagi untuk membuka. Ketuk ruang kosong untuk kembali.'],['Pick directly in 3D: tap a rack or tower to select it, tap a box to select that box (the ones above lift away), tap again to open it. Tap empty space to go back.']],
+['0.21.3','5 Des 2026',['Bila 3D berhenti karena memori grafis HP penuh, aplikasi kini memuat ulang sendiri dan kembali ke freezer dan rak yang sama. Label nama kotak 3D juga memakai memori lebih sedikit.'],['If 3D stops because the phone graphics memory is full, the app now reloads by itself and returns to the same freezer and rack. 3D box name labels also use less memory.']],
+ ['0.21.2','5 Des 2026',['Pilih langsung di 3D: ketuk rak atau menara untuk memilihnya, ketuk sebuah kotak untuk memilih kotak itu (yang di atasnya terangkat), ketuk lagi untuk membuka. Ketuk ruang kosong untuk kembali.'],['Pick directly in 3D: tap a rack or tower to select it, tap a box to select that box (the ones above lift away), tap again to open it. Tap empty space to go back.']],
  ['0.21.1','5 Des 2026',['Chest freezer dan tangki LN2: tekan Lihat di 3D pada rak, lalu pilih kotak dari daftar di kanan. Kotak di atasnya terangkat dan transparan, jadi kotak pilihan terlihat jelas.'],['Chest freezers and LN2 tanks: press Show in 3D on a rack, then pick a box from the list on the right. The boxes above it lift and turn see-through, so the chosen box is easy to see.']],
  ['0.21.0','5 Des 2026',['Kotak bertumpuk bisa dipilih per lapisan (Atas, Tengah, Bawah). Lapisan lain jadi transparan dan yang di atas terangkat, jadi kotak yang dipilih terlihat jelas. Di daftar rak, kotak juga dikelompokkan per lapisan.'],['Stacked boxes can be picked by layer (Top, Middle, Bottom). The other layers turn see-through and the ones above lift up, so the chosen boxes are easy to see. In the rack list, boxes are grouped by layer too.']],
  ['0.20.5','5 Des 2026',['Straw dan goblet hanya bisa disimpan di tangki LN2.','Siapkan sampel tidak lagi menawarkan plate PCR atau kotak di meja kerja sebagai tempat tabung.','Desktop: header lebih bersih, nama lab tidak terpotong. Tema dan bahasa diatur di Pengaturan.'],['Straws and goblets can only be stored in LN2 tanks.','Prepare samples no longer offers PCR plates or bench boxes as a place for tubes.','Desktop: a cleaner header and the lab name is no longer cut off. Theme and language are set in Settings.']],
@@ -15933,7 +15939,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{splashPaint=performance.now
 function hideSplash(){const sp=$('#splash');if(!sp||sp.dataset.h)return;sp.dataset.h='1';
  const go=()=>{const wait=Math.min(SPLASH_MIN,Math.max(0,SPLASH_MIN-(performance.now()-splashPaint)));setTimeout(()=>{sp.classList.add('done');setTimeout(()=>sp.remove(),340)},wait)};
  const chk=()=>splashPaint?go():setTimeout(chk,30);chk()}
-const start=()=>{if(started)return;started=true;renderLabSel();renderPanel();try{resize();rebuild(true)}catch(e){console.error(e);renderCrumbs()}requestAnimationFrame(loop);if(FIRST_RUN&&!REMOTE){showHome();showIntro(true)}else showLaunch();hideSplash()};
+const start=()=>{if(started)return;started=true;renderLabSel();renderPanel();try{resize();rebuild(true)}catch(e){console.error(e);renderCrumbs()}requestAnimationFrame(loop);if(FIRST_RUN&&!REMOTE){showHome();showIntro(true)}else{showLaunch();glResume()}hideSplash()};
 const boot=()=>{if(booted)return;booted=true;$('#mode').textContent=REMOTE?'Data di Google Sheet':'Data tersimpan di perangkat ini';
  if(!REMOTE)return start();
  panel.innerHTML='<p class="mut">Memuat data dari Google Sheet…</p>';syncStatus('Memuat…','');
