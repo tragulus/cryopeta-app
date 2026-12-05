@@ -14224,7 +14224,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.20.0';
+const KEY='labsampel3d.v1',APP_VERSION='0.20.1';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14434,8 +14434,11 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,matchMedia('(max-widt
 renderer.outputEncoding=THREE.sRGBEncoding;
 stage.prepend(renderer.domElement);
 var GLLOST=false;
-if(GL)renderer.domElement.addEventListener('webglcontextrestored',()=>{GLLOST=false;stage.classList.remove('gllost');const x=$('#gllost');if(x)x.remove();for(const k in thumbs)delete thumbs[k];try{rebuild(false);renderCards()}catch(e){}kick3D(10)});
-if(GL)renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();GLLOST=true;stage.classList.add('gllost');if(!$('#gllost'))stage.insertAdjacentHTML('beforeend','<div id="gllost"><b>Tampilan 3D berhenti sementara</b><span>Memori grafis HP sedang penuh. Kartu dan peta kotak tetap bisa dipakai.</span><button type="button" onclick="location.reload()">Muat ulang 3D</button></div>')});
+let glT=0;function glMsg(){if(!GLLOST||$('#gllost'))return;stage.insertAdjacentHTML('beforeend','<div id="gllost"><b>Tampilan 3D berhenti sementara</b><span>Memori grafis HP sedang penuh. Kartu dan peta kotak tetap bisa dipakai.</span><button type="button" onclick="location.reload()">Muat ulang 3D</button></div>')}
+if(GL)renderer.domElement.addEventListener('webglcontextrestored',()=>{GLLOST=false;clearTimeout(glT);stage.classList.remove('gllost');const x=$('#gllost');if(x)x.remove();for(const k in thumbs)delete thumbs[k];SRT=null;try{rebuild(false);renderCards()}catch(e){}kick3D(10)});
+/* konteks hilang: biasanya pulih sendiri dalam beberapa detik (mis. aplikasi kembali dari latar belakang); pesan baru muncul kalau tidak pulih */
+if(GL)renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();GLLOST=true;stage.classList.add('gllost');clearTimeout(glT);if(!document.hidden)glT=setTimeout(glMsg,4000)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!GLLOST)return;clearTimeout(glT);glT=setTimeout(glMsg,4000)});
 const canvas=renderer.domElement;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(38,1,.06,90);
@@ -14873,7 +14876,13 @@ function downloadTemplate(kind){const full=kind==='full',fl=S.fields.map(fd=>fd.
  download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),en?(full?'cryopeta-template-boxes-and-samples.xlsx':'cryopeta-template-samples.xlsx'):(full?'template-cryopeta-kotak-dan-sampel.xlsx':'template-cryopeta-sampel.xlsx'))}
 /* ---------- manual + about pages (bilingual content, not run through the translator) ---------- */
 const CL=[
-['0.19.1','5 Des 2026',['Geser kartu freezer di HP kembali halus.'],['Swiping the freezer cards on your phone is smooth again.']],
+['0.20.1','5 Des 2026',['Tampilan 3D tidak lagi berhenti di HP: gambar kartu freezer dibuat tanpa mengganggu layar 3D, dan 3D pulih sendiri saat aplikasi dibuka lagi.','Daftar Apa yang baru kembali lengkap.'],['The 3D view no longer pauses on phones: freezer card pictures are made without disturbing the 3D view, and 3D recovers by itself when you reopen the app.','What\'s new is complete again.']],
+ ['0.20.0','5 Des 2026',['Di detail sampel, tombol ‹ › atau geser untuk pindah ke sampel berikutnya di kotak yang sama.','Halaman kotak bisa dilihat sebagai Peta atau Daftar.','Nama kotak tertulis di depan dan di atas kotak 3D seperti tulisan spidol.','Istilah beku-cair diganti freeze-thawing.'],['In sample details, use ‹ › or swipe to move to the next sample in the same box.','A box can be shown as a Map or a List.','Box names are written on the front and lid of 3D boxes like marker pen.','The term freeze-thaw is used everywhere.']],
+ ['0.19.5','5 Des 2026',['Ekspor Excel menyertakan ukuran kotak, jadi impor ulang menghasilkan kotak yang sama.','Nama lab kosong atau kembar ditolak.','Tombol + Sampel tidak lagi menutupi baris terakhir kotak.','Layar Sampel di luar ikut menampilkan kotak di meja kerja.'],['Excel export includes the box size, so importing it again gives the same boxes.','Empty or duplicate lab names are refused.','The + Sample button no longer covers the last row of a box.','The Samples out screen also shows boxes on the bench.']],
+ ['0.19.4','5 Des 2026',['Gambar 3D di kartu freezer tampil lagi di HP Android, dan layar 3D tidak lagi putih kosong saat memori grafis penuh.'],['3D pictures on freezer cards show again on Android phones, and the 3D view no longer goes blank white when graphics memory is full.']],
+ ['0.19.3','5 Des 2026',['Kotak di peta 3D tidak lagi berkedip bergaris.','Tangki semen memakai istilah kanister dan goblet.','Tombol kecil diperbesar dan teks bahasa Inggris dirapikan.'],['Boxes in the 3D map no longer flicker with stripes.','Semen tanks use the words canister and goblet.','Small buttons are bigger and English text is tidied up.']],
+ ['0.19.2','5 Des 2026',['Tangki LN2 semen/sperma punya bentuk sendiri: dewar bulat dengan kanister berisi goblet.','Pesan Urungkan tidak lagi terpotong.','Splash screen tampil sebentar saat aplikasi dibuka.'],['LN2 semen tanks have their own look: a round dewar with canisters holding goblets.','The Undo message is no longer cut off.','A splash screen shows briefly when the app opens.']],
+ ['0.19.1','5 Des 2026',['Geser kartu freezer di HP kembali halus.'],['Swiping the freezer cards on your phone is smooth again.']],
  ['0.19.0','5 Des 2026',['Menu bawah di HP: Penyimpanan, Cari, Siapkan sampel, Pengaturan. Setelah masuk lab, Anda langsung melihat kartu freezer dan pengingat (kedaluwarsa, cadangan, kotak hampir penuh, sampel di luar).','Halaman Cari baru dengan tombol Scan QR besar dan saringan lab, jenis, pemilik, dan kedaluwarsa.','Detail sampel punya tombol besar Ambil, Kembalikan, dan Habis. Sampel yang diambil tercatat siapa dan sejak kapan.','Siapkan sampel langkah demi langkah: pilih jenis dan tabung, beri nama bernomor otomatis, pilih kotak, simpan ke freezer atau tinggal di meja, lalu cetak label atau peta kotak.'],['Bottom menu on phones: Storage, Search, Prepare samples, Settings. After you enter a lab you see the freezer cards and reminders (expiry, backup, nearly full boxes, samples outside).','New Search page with a big Scan QR button and filters for lab, type, owner and expiry.','Sample details have big Take out, Put back and Used up buttons. A sample taken out shows who took it and since when.','Prepare samples step by step: pick the type and tube, give a name that is numbered automatically, choose a box, store it in a freezer or keep it on the bench, then print labels or the box map.']],
  ['0.18.9','5 Des 2026',['Di HP, freezer dipilih lewat kartu. Nama lab tidak lagi terpotong di header.'],['On phones you pick a freezer from the cards. The lab name is no longer cut off in the header.']],
  ['0.18.8','5 Des 2026',['Peta 3D lebih hemat memori dan pulih sendiri bila HP kehabisan memori grafis.'],['The 3D map uses less memory and recovers by itself if the phone runs out of graphics memory.']],
@@ -15262,9 +15271,17 @@ function tPal(u){const t=tempOf(u);if(u.type==='ln2'||(t!==null&&t<=-120))return
 const tempTxt=u=>{const t=tempOf(u);return t===null?esc(u.temp||''):`${t<0?'−':''}${Math.abs(t)}°<small>C</small>`};
 const thumbs={};let TR=null,trT=0;
 function releaseTR(){clearTimeout(trT);trT=setTimeout(()=>{if(!TR)return;try{TR.dispose();TR.forceContextLoss();TR.domElement.width=TR.domElement.height=1}catch(e){}TR=null},1500)}
-function snapGL(sc,cam,w,h){if(GLLOST)return null;const r=renderer,cv=r.domElement,pr=r.getPixelRatio(),ow=cv.width,oh=cv.height,cc=r.getClearColor(new THREE.Color()),ca=r.getClearAlpha();
- r.setPixelRatio(1);r.setSize(w*2,h*2,false);r.setClearColor(0x000000,0);r.clear();r.render(sc,cam);const o=document.createElement('canvas');o.width=w;o.height=h;const g2=o.getContext('2d');g2.imageSmoothingQuality='high';g2.drawImage(cv,0,0,w*2,h*2,0,0,w,h);
- r.setClearColor(cc,ca);r.setPixelRatio(pr);r.setSize(ow/pr,oh/pr,false);rDirty=true;try{kick3D()}catch(e){}return o.toDataURL('image/png')}
+let SRT=null,srtT=0;
+/* kartu: render ke render target terpisah, ukuran kanvas utama tidak diubah (setSize berulang memicu HP Android mencabut konteks WebGL) */
+function snapGL(sc,cam,w,h){if(GLLOST)return null;const r=renderer,W=w*2,H=h*2;
+ if(!SRT||SRT.width!==W||SRT.height!==H){if(SRT)SRT.dispose();SRT=new THREE.WebGLRenderTarget(W,H,{format:THREE.RGBAFormat,depthBuffer:true});SRT.texture.encoding=THREE.sRGBEncoding}
+ const cc=r.getClearColor(new THREE.Color()),ca=r.getClearAlpha(),px=new Uint8Array(W*H*4);
+ try{r.setRenderTarget(SRT);r.setClearColor(0x000000,0);r.clear();r.render(sc,cam);r.readRenderTargetPixels(SRT,0,0,W,H,px)}finally{r.setRenderTarget(null);r.setClearColor(cc,ca)}
+ clearTimeout(srtT);srtT=setTimeout(()=>{if(SRT){SRT.dispose();SRT=null}},2000);
+ const big=document.createElement('canvas');big.width=W;big.height=H;const bg=big.getContext('2d'),id=bg.createImageData(W,H),row=W*4;
+ for(let y=0;y<H;y++)id.data.set(px.subarray((H-1-y)*row,(H-y)*row),y*row);bg.putImageData(id,0,0);
+ const o=document.createElement('canvas');o.width=w;o.height=h;const g2=o.getContext('2d');g2.imageSmoothingQuality='high';g2.drawImage(big,0,0,W,H,0,0,w,h);
+ try{kick3D()}catch(e){}return o.toDataURL('image/png')}
 function thumb(u){const key=[dkey(u),u.temp,u.racks.length,isDark()].join('|');if(thumbs[key])return thumbs[key];if(!GL)return null;
  try{/* pakai renderer utama (tanpa konteks WebGL kedua: HP Android sering menolak konteks tambahan) */
   const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x6b7d93,.95));const l1=new THREE.DirectionalLight(0xffffff,.9);l1.position.set(3,6,5);sc.add(l1);const l2=new THREE.DirectionalLight(0x9be7ff,.45);l2.position.set(-4,2,-2);sc.add(l2);
