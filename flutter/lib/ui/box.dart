@@ -382,7 +382,7 @@ class _SampleSheetState extends State<SampleSheet> {
                     ? null
                     : () {
                         final r = returnSample(b.id, pos);
-                        if (r != null) setState(() => (boxId, pos) = r);
+                        if (r != null) setState(() { boxId = r.$1; pos = r.$2; });
                       },
                 icon: const Icon(Icons.undo),
                 label: Text(tr('Kembalikan')),
@@ -424,7 +424,7 @@ class _SampleSheetState extends State<SampleSheet> {
             OutlinedButton.icon(
               onPressed: () async {
                 final r = await push<(String, String)>(c, MoveSampleScreen(b.id, pos));
-                if (r != null) setState(() => (boxId, pos) = r);
+                if (r != null) setState(() { boxId = r.$1; pos = r.$2; });
               },
               icon: const Icon(Icons.drive_file_move_outline),
               label: Text(tr('Pindahkan')),
@@ -433,7 +433,7 @@ class _SampleSheetState extends State<SampleSheet> {
               OutlinedButton.icon(
                 onPressed: () {
                   final r = benchSample(b.id, pos);
-                  if (r != null) setState(() => (boxId, pos) = r);
+                  if (r != null) setState(() { boxId = r.$1; pos = r.$2; });
                 },
                 icon: const Icon(Icons.table_restaurant_outlined),
                 label: Text(tr('Ke meja kerja')),
