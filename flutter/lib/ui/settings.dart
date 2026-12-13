@@ -35,6 +35,8 @@ class SettingsPage extends StatelessWidget {
           appBar: AppBar(
             title: Text(tr('Pengaturan')),
             bottom: TabBar(
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
               labelPadding: const EdgeInsets.symmetric(horizontal: 2),
               tabs: [
                 for (final t in ['Tampilan', 'Lab', 'Data', 'Sinkron', 'Bantuan'])

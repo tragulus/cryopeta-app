@@ -33,6 +33,7 @@ sign = '''
             val ks = System.getenv("CRYOPETA_KEYSTORE_FILE")
             if (ks != null && ks.isNotEmpty()) {
                 storeFile = file(ks)
+                storeType = "PKCS12"
                 storePassword = System.getenv("CRYOPETA_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("CRYOPETA_KEY_ALIAS")
                 keyPassword = System.getenv("CRYOPETA_KEYSTORE_PASSWORD")
