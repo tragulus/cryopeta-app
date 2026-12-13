@@ -1,0 +1,37 @@
+pageerror: Cannot read properties of undefined (reading 'update')
+ok  01-pengenalan
+ok  02-mulai
+ok  03-lab-3d
+ok  04-lab-panel
+ok  05-pilih-lab
+kotak contoh: {"unit":"bunok9ps","box":"xc7n9uzq","full":"A3","empty":"B6"}
+ok  06-unit
+ok  07-unit-panel
+ok  08-kotak
+ok  09-kotak-panel
+ok  10-sampel
+ok  11-sampel-ubah
+ok  12-sampel-baru
+ok  13-label-sampel
+ok  14-label-qr-kotak
+ok  15-cari
+ok  16-scan
+ok  17-siapkan
+ok  18-siapkan-2
+ok  19-tambah-unit
+ok  20-tambah-unit-2
+ok  21-set-tampilan
+ok  22-set-lab
+ok  23-set-data
+ok  24-set-sinkron
+ok  25-set-bantuan
+ok  26-panduan
+ok  27-tentang
+ok  28-cetak-qr-kotak
+ok  29-cetak-peta-kotak
+ok  30-gelap-lab
+ok  31-android-panduan
+pageerror: Cannot read properties of undefined (reading 'update')
+ok  32-laptop-beranda
+ok  33-laptop-kotak
+ok  CryoPeta-Manual.pdf 7076 KB
