@@ -248,9 +248,40 @@ public class MainActivity extends Activity {
     }
 
     // ------------------------------------------------------------------ jembatan JS
+    File flutterDb() { return new File(new File(getFilesDir().getParentFile(), "app_flutter"), "cryopeta-data.json"); }
+
     class Bridge {
         @JavascriptInterface
         public String version() { return Updater.versionName(MainActivity.this); }
+
+        /** Data dari CryoPeta 0.23.0 (Flutter) yang terpasang sebelumnya: {db, prefs}, atau "" bila tidak ada. */
+        @JavascriptInterface
+        public String flutterData() {
+            File f = flutterDb();
+            if (!f.isFile()) return "";
+            try {
+                InputStream in = new java.io.FileInputStream(f);
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[65536]; int n;
+                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                in.close();
+                org.json.JSONObject o = new org.json.JSONObject();
+                o.put("db", new String(bo.toByteArray(), "UTF-8"));
+                org.json.JSONObject p = new org.json.JSONObject();
+                for (Map.Entry<String, ?> e : getSharedPreferences("FlutterSharedPreferences", MODE_PRIVATE).getAll().entrySet()) {
+                    if (e.getKey().startsWith("flutter.") && e.getValue() instanceof String) p.put(e.getKey().substring(8), e.getValue());
+                }
+                o.put("prefs", p);
+                return o.toString();
+            } catch (Exception e) { return ""; }
+        }
+
+        /** Tandai data Flutter sudah dipindah, supaya tidak dimuat ulang. */
+        @JavascriptInterface
+        public void flutterDone() {
+            File f = flutterDb();
+            if (f.isFile()) f.renameTo(new File(f.getPath() + ".dipindah"));
+        }
 
         @JavascriptInterface
         public void checkUpdate(final boolean manual) { ui.post(new Runnable() { public void run() { Updater.check(MainActivity.this, manual); } }); }

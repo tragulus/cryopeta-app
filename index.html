@@ -341,7 +341,7 @@ body.prepv{overflow:hidden}
 #prep .pch.on{border-color:var(--acc);background:var(--accbg)}
 #prep .pch:disabled{opacity:.4;cursor:default}
 #prep .pch i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line)}
-#prep .pch b{display:block;font-size:16px;font-weight:700;overflow-wrap:anywhere}
+#prep .pch b{display:block;font-size:16px;font-weight:700;overflow-wrap:break-word;word-break:normal;hyphens:none}
 #prep .pch small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.35}
 #prep .pch span{flex:1;min-width:0}
 #prep .pch em{font-style:normal;color:var(--mut);font-size:12.5px;text-align:right;flex:none;max-width:38%}
@@ -699,6 +699,8 @@ input:focus,select:focus,textarea:focus,.search input:focus{outline:none;border-
 #set .tabs{gap:2px;padding:0 2px;border-bottom:1px solid var(--line);background:var(--bg)}
 #set .tabs button{flex:0 0 auto;min-height:44px;padding:10px 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mut);font-weight:600;margin-bottom:-1px}
 #set .tabs button.on{background:none;border-color:var(--acc);color:var(--ink)}
+#set .lablogo{flex-wrap:wrap}#set .lablogo .lbtns{flex:1 0 100%;padding-left:60px;box-sizing:border-box}
+@media(max-width:560px){#set .tabs{overflow-x:visible}#set .tabs button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;font-size:13px;overflow:hidden;text-overflow:ellipsis}}
 #set .grp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 #set h2{margin:24px 2px 8px;font-size:12px;letter-spacing:.06em}
 #set .sr{min-height:56px}
@@ -14227,11 +14229,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 });
 </script>
 <script>
+// Data dari aplikasi Android 0.23.0 (Flutter): dipindah sekali ke localStorage sebelum aplikasi memuat data.
+try{const A=window.CryoAndroid;if(A&&A.flutterData){const r=A.flutterData();if(r){const o=JSON.parse(r),d=o.db&&JSON.parse(o.db);if(d&&Array.isArray(d.labs)&&d.labs.length){localStorage.setItem('labsampel3d.v2',JSON.stringify(d));const P=o.prefs||{};for(const k in P){if(/^(cryopeta\.(lang|theme|accent|user|pin|intro|lastBackup|label|boxview|gsync\.url|gsync\.ts|gsync\.last)|labsampel3d\.v2\.cur)$/.test(k)&&typeof P[k]==='string')localStorage.setItem(k,P[k])}if(d.cur)localStorage.setItem('labsampel3d.v2.cur',d.cur)}A.flutterDone()}}}catch(e){}
 window.addEventListener('error',e=>{const p=document.getElementById('panel');if(p&&/Memuat/.test(p.textContent))p.innerHTML='<p><b>Aplikasi gagal dimuat.</b></p><p class="mut">'+String(e.message||e).replace(/[<>&]/g,'')+'</p>'});
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.22.1';
+const KEY='labsampel3d.v1',APP_VERSION='0.23.1';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14942,6 +14946,7 @@ function downloadTemplate(kind){const full=kind==='full',fl=S.fields.map(fd=>fd.
  download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),en?(full?'cryopeta-template-boxes-and-samples.xlsx':'cryopeta-template-samples.xlsx'):(full?'template-cryopeta-kotak-dan-sampel.xlsx':'template-cryopeta-sampel.xlsx'))}
 /* ---------- manual + about pages (bilingual content, not run through the translator) ---------- */
 const CL=[
+ ['0.23.1','14 Des 2026',['Tampilan 3D freezer, rak, dan kotak kembali di aplikasi Android, bersama semua fitur versi web.','Data yang diisi di versi 0.23.0 ikut terbawa otomatis.','Tombol Unggah logo tidak lagi terpotong, nama jenis seperti Serum/plasma tidak patah di tengah kata, dan baris tab Pengaturan bisa digeser.'],['The 3D freezer, rack and box view is back in the Android app, with every feature of the web version.','Data entered in version 0.23.0 is carried over automatically.','The Upload logo button is no longer cut off, type names such as Serum/plasma no longer break mid-word, and the Settings tab row scrolls.']],
  ['0.22.1','13 Des 2026',['Tampilan aplikasi Android diperbaiki: di HP dengan WebView lama, warna, kartu, dan tombol kini tampil benar di mode terang maupun gelap.'],['Android app display fixed: on phones with an older WebView, colours, cards and buttons now show correctly in light and dark mode.']],
  ['0.22.0','13 Des 2026',['QR kotak: setiap kotak punya kode unik. Tekan Label QR kotak di halaman kotak untuk mencetak label (Niimbot, gambar, atau Excel), atau Cetak label QR semua kotak di halaman unit dan lab untuk lembar A4 siap potong. Memindai QR itu langsung membuka isi kotak, sama seperti membuka kotak dari dalam freezer.','Peta kotak yang dicetak kini memuat QR dan kode kotak.','Aplikasi Android CryoPeta dengan pembaruan otomatis: aplikasi memeriksa versi baru dan memasangnya setelah Anda setujui. Versi web untuk iPhone tetap jalan seperti biasa.','Manual lengkap dengan tangkapan layar, versi web dan PDF, bisa dibuka dari Panduan.'],['Box QR codes: every box has a unique code. Press Box QR label on a box page to print a label (Niimbot, image or Excel), or Print QR labels for all boxes on the unit and lab pages for an A4 sheet ready to cut. Scanning the QR opens the box contents directly, just like opening the box inside the freezer.','Printed box maps now include the box QR and code.','CryoPeta Android app with automatic updates: it checks for new versions and installs them once you agree. The web version for iPhone keeps working as before.','A full manual with screenshots, on the web and as a PDF, linked from the Manual.']],
 ['0.21.3','5 Des 2026',['Bila 3D berhenti karena memori grafis HP penuh, aplikasi kini memuat ulang sendiri dan kembali ke freezer dan rak yang sama. Label nama kotak 3D juga memakai memori lebih sedikit.'],['If 3D stops because the phone graphics memory is full, the app now reloads by itself and returns to the same freezer and rack. 3D box name labels also use less memory.']],
@@ -15492,7 +15497,7 @@ function renderPrep(){const el=$('#prep');if(!el||!PR||!S)return;const P=PR,st=P
  const bk='<button type="button" data-p="back" aria-label="Kembali"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>';
  const nOut=outList().filter(e=>e.k==='s').length;
  if(!S.units.length)body=`<p class="ps" style="margin-top:14px">Lab ini belum punya tempat penyimpanan. Tambahkan freezer, kulkas, atau tangki LN2 dulu, baru sampel bisa dicatat.</p>`;
- else if(st==='type')body=`<h3 class="pq">Jenis sampel apa?</h3><p class="ps">Ketuk jenis sampel yang akan disimpan.</p><div class="pgrid">${TY().map(([t,c])=>`<button type="button" class="pch${P.type===t?' on':''}" data-p="type" data-v="${esc(t)}"><i style="background:${esc(c)}"></i><span><b>${esc(t)}</b></span></button>`).join('')}</div><button type="button" class="pch pout" data-p="out">Sampel di luar (${nOut})</button>`;
+ else if(st==='type')body=`<h3 class="pq">Jenis sampel apa?</h3><p class="ps">Ketuk jenis sampel yang akan disimpan.</p><div class="pgrid">${TY().map(([t,c])=>`<button type="button" class="pch${P.type===t?' on':''}" data-p="type" data-v="${esc(t)}"><i style="background:${esc(c)}"></i><span><b>${esc(t).replace(/\//g,'/<wbr>')}</b></span></button>`).join('')}</div><button type="button" class="pch pout" data-p="out">Sampel di luar (${nOut})</button>`;
  else if(st==='tube')body=`<h3 class="pq">Ukuran tabung?</h3><p class="ps">${esc(P.type)}</p><div class="pgrid">${PR_TUBES.map(t=>`<button type="button" class="pch${(P.tube||PRD.tube)===t?' on':''}" data-p="tube" data-v="${esc(t)}"><span><b>${esc(t)}</b></span></button>`).join('')}</div>`;
  else if(st==='count'){body=`<h3 class="pq">Berapa tabung?</h3><p class="ps"><span>${esc(P.type)}</span> · ${esc(P.tube)}</p><div class="pnum"><button type="button" data-p="dec" aria-label="Kurangi satu">−</button><input id="pr-n" type="number" inputmode="numeric" min="1" max="100" value="${P.n}" aria-label="Jumlah tabung"><button type="button" data-p="inc" aria-label="Tambah satu">+</button></div><label class="pl" for="pr-name">Nama dasar</label><input id="pr-name" class="pin" value="${esc(P.name)}" maxlength="60" autocomplete="off"><p class="ps" id="pr-prev" style="margin-top:8px"></p>`;foot=`<button type="button" class="pbig" data-p="countNext">Lanjut</button>`}
  else if(st==='box'){const def=prDefKind(),olds=prBoxes().slice(0,30);
