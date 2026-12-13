@@ -1,10 +1,9 @@
-pageerror: Cannot read properties of undefined (reading 'update')
 ok  01-pengenalan
 ok  02-mulai
 ok  03-lab-3d
 ok  04-lab-panel
 ok  05-pilih-lab
-kotak contoh: {"unit":"bunok9ps","box":"xc7n9uzq","full":"A3","empty":"B6"}
+kotak contoh: {"unit":"xvdei1sk","box":"e90oukwf","full":"A3","empty":"B6"}
 ok  06-unit
 ok  07-unit-panel
 ok  08-kotak
@@ -31,7 +30,6 @@ ok  28-cetak-qr-kotak
 ok  29-cetak-peta-kotak
 ok  30-gelap-lab
 ok  31-android-panduan
-pageerror: Cannot read properties of undefined (reading 'update')
 ok  32-laptop-beranda
 ok  33-laptop-kotak
-ok  CryoPeta-Manual.pdf 7076 KB
+ok  CryoPeta-Manual.pdf 4682 KB
