@@ -117,7 +117,7 @@ class UnitScreen extends StatelessWidget {
         body: u.racks.isEmpty
             ? EmptyNote(Icons.view_agenda_outlined, isEn ? 'No ${w.r == 'rak' ? 'racks' : 'canisters'} yet.' : 'Belum ada ${w.r}.',
                 action: FilledButton.icon(onPressed: () => addRack(u), icon: const Icon(Icons.add), label: Text('${tr('Tambah')} ${trData(w.r)}')))
-            : ListView(padding: const EdgeInsets.only(bottom: 32), children: [for (final r in u.racks) _RackBlock(u, r)]),
+            : ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.only(bottom: 120), children: [for (final r in u.racks) _RackBlock(u, r)]),
       );
     });
   }

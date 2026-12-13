@@ -159,7 +159,7 @@ class _BoxScreenState extends State<BoxScreen> {
                 icon: const Icon(Icons.add),
                 label: Text(tr('Tambah sampel')),
               ),
-        body: ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+        body: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.only(bottom: 160), children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
