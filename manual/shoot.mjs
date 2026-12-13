@@ -45,6 +45,7 @@ async function ctxPage({ phone = true, theme = 'light', android = false } = {}) 
 const wait = (p, ms = 900) => p.waitForTimeout(ms);
 async function shot(p, name, opt = {}) {
   try {
+    if (opt.at) { await p.evaluate(sel => { const e = document.querySelector(sel); if (e) e.scrollIntoView({ block: 'start' }); }, opt.at); }
     await wait(p, opt.wait ?? 700);
     const file = path.join(IMG, name + '.jpg');
     if (opt.el) await p.locator(opt.el).first().screenshot({ path: file, type: 'jpeg', quality: 84 });
@@ -77,7 +78,7 @@ const closeAll = p => lab(p, () => { const L = __lab; for (const f of ['closeHom
   await wait(p, 2500);
   await shot(p, '03-lab-3d', { wait: 1500 });
   await step('panel lab', async () => { await p.evaluate(() => { const c = document.querySelector('#panel'); if (c) c.scrollIntoView(); }); });
-  await shot(p, '04-lab-panel', { full: true });
+  await shot(p, '04-lab-panel', { at: '#panel' });
   await step('pilih lab', () => lab(p, () => __lab.showLaunch()));
   await shot(p, '05-pilih-lab');
   await step('tutup pilih lab', () => closeAll(p));
@@ -86,20 +87,20 @@ const closeAll = p => lab(p, () => { const L = __lab; for (const f of ['closeHom
   say('kotak contoh: ' + JSON.stringify(B));
   await step('unit', () => lab(p, id => __lab.openUnit(id), B.unit));
   await shot(p, '06-unit', { wait: 1500 });
-  await shot(p, '07-unit-panel', { full: true });
+  await shot(p, '07-unit-panel', { at: '#panel' });
   await step('kotak', () => lab(p, id => __lab.openBox(id), B.box));
   await shot(p, '08-kotak', { wait: 1500 });
-  await shot(p, '09-kotak-panel', { full: true });
+  await shot(p, '09-kotak-panel', { at: '#panel' });
   await step('sampel', () => lab(p, pos => __lab.selectCell(pos), B.full));
-  await shot(p, '10-sampel', { full: true });
+  await shot(p, '10-sampel', { at: '#panel .card' });
   await step('ubah', async () => { await click(p, '[data-act=edit]'); });
-  await shot(p, '11-sampel-ubah', { full: true });
+  await shot(p, '11-sampel-ubah', { at: '#panel form' });
   await step('posisi kosong', () => lab(p, ([id, pos]) => { __lab.openBox(id); __lab.selectCell(pos); }, [B.box, B.empty]));
-  await shot(p, '12-sampel-baru', { full: true });
+  await shot(p, '12-sampel-baru', { at: '#panel form' });
   await step('label sampel', async () => { await lab(p, ([id, pos]) => { __lab.openBox(id); __lab.selectCell(pos); }, [B.box, B.full]); await click(p, '[data-act=label]'); });
-  await shot(p, '13-label-sampel', { full: true });
+  await shot(p, '13-label-sampel', { at: '.card.lbl' });
   await step('label QR kotak', async () => { await lab(p, id => __lab.openBox(id), B.box); await click(p, '[data-act=labelKotak]'); });
-  await shot(p, '14-label-qr-kotak', { full: true });
+  await shot(p, '14-label-qr-kotak', { at: '.card.lbl' });
 
   await step('cari', async () => { await lab(p, () => __lab.openFind()); await p.locator('#find .fq').fill('Serum'); await p.locator('#find .fq').dispatchEvent('input'); });
   await shot(p, '15-cari');
@@ -122,7 +123,7 @@ const closeAll = p => lab(p, () => { const L = __lab; for (const f of ['closeHom
 
   for (const [k, n] of [['display', '21-set-tampilan'], ['user', '22-set-lab'], ['data', '23-set-data'], ['sync', '24-set-sinkron'], ['tools', '25-set-bantuan']]) {
     await step('set ' + k, () => lab(p, k => __lab.setTab(k), k));
-    await shot(p, n, { full: true });
+    await shot(p, n, k === 'sync' ? { at: '#set .gsteps' } : {});
   }
   await step('tutup set', () => closeAll(p));
   await step('panduan', () => lab(p, () => __lab.showDoc('man')));
