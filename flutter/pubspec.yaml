@@ -1,0 +1,39 @@
+name: cryopeta
+description: CryoPeta, peta penyimpanan beku lab (freezer, rak, kotak, sampel).
+publish_to: 'none'
+version: 0.23.0+2300
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.4
+  http: ^1.2.2
+  qr_flutter: ^4.1.0
+  qr: ^3.0.2
+  mobile_scanner: ^7.0.1
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  excel: ^4.0.6
+  file_picker: ^10.1.9
+  share_plus: ^11.0.0
+  url_launcher: ^6.3.1
+  webview_flutter: ^4.10.0
+  flutter_blue_plus: ^1.35.5
+  permission_handler: ^12.0.0
+  app_links: ^6.4.0
+  image_picker: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/fonts/
