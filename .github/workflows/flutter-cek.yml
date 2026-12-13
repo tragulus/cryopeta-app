@@ -1,0 +1,43 @@
+# Cek aplikasi Flutter di cabang selain main: analisis kode, build web, screenshot layar (terang/gelap, ID/EN).
+name: Flutter cek
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['flutter/**', '.github/workflows/flutter-cek.yml']
+  workflow_dispatch:
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Siapkan proyek
+        run: |
+          flutter --version
+          flutter create --org id.tragulus --project-name cryopeta --platforms android,web .
+          python3 tool/patch_android.py .
+          flutter pub get
+      - name: Analisis
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings | tee "$RUNNER_TEMP/analyze.txt"
+      - name: Build web
+        run: flutter build web --release --no-tree-shake-icons
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Screenshot
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps chromium
+          (cd build/web && python3 -m http.server 8090 >/dev/null 2>&1 &)
+          sleep 2
+          node tool/shots.mjs http://localhost:8090/ "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flutter-shots
+          path: |
+            ${{ runner.temp }}/shots
+            ${{ runner.temp }}/analyze.txt

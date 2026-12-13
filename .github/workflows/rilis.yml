@@ -1,4 +1,4 @@
-# CryoPeta (repo publik cryopeta-app): manual bergambar + PDF, APK Android, rilis GitHub.
+# CryoPeta (repo publik cryopeta-app): manual bergambar + PDF, APK Android (Flutter, folder flutter/), rilis GitHub.
 # - Cabang selain main: ambil screenshot manual (data contoh), cetak PDF, simpan ke cabang; bangun APK uji (artefak).
 # - main: bangun APK. Bila rahasia CRYOPETA_KEYSTORE_BASE64, CRYOPETA_KEYSTORE_PASSWORD, CRYOPETA_KEY_ALIAS ada
 #   dan tag android-v<versi> belum ada, terbitkan rilis "CryoPeta <versi>" berisi APK bertanda tangan + manual PDF.
@@ -24,10 +24,12 @@ jobs:
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
       - name: Versi
         run: |
-          VER=$(grep -oP "APP_VERSION='\K[0-9.]+" index.html | head -1)
-          echo "VER=$VER" >> "$GITHUB_ENV"; echo "CryoPeta $VER"
+          VER=$(grep -oP '^version:\s*\K[0-9.]+' flutter/pubspec.yaml | head -1)
+          echo "VER=$VER" >> "$GITHUB_ENV"; echo "CryoPeta Android $VER"
       - name: Manual (screenshot + PDF)
         if: github.ref != 'refs/heads/main'
         run: |
@@ -44,16 +46,21 @@ jobs:
           git add manual/img manual/CryoPeta-Manual.pdf manual/shoot-log.txt || true
           if ! git diff --cached --quiet; then git commit -m "Manual: screenshot dan PDF ($VER)" && git push; fi
       - name: Bangun APK
+        working-directory: flutter
         run: |
-          OUT="$RUNNER_TEMP/apk/cryopeta-$VER.apk"
+          mkdir -p "$RUNNER_TEMP/apk"
+          flutter create --org id.tragulus --project-name cryopeta --platforms android .
+          python3 tool/patch_android.py .
+          flutter pub get
           if [ "$HAS_KEY" = "true" ]; then
             echo "${{ secrets.CRYOPETA_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/rilis.jks"
-            KEYSTORE="$RUNNER_TEMP/rilis.jks" KS_PASS="${{ secrets.CRYOPETA_KEYSTORE_PASSWORD }}" \
-              KEY_ALIAS="${{ secrets.CRYOPETA_KEY_ALIAS }}" bash android/build.sh . "$OUT"
-            rm -f "$RUNNER_TEMP/rilis.jks"
-          else
-            bash android/build.sh . "$OUT"
+            export CRYOPETA_KEYSTORE_FILE="$RUNNER_TEMP/rilis.jks"
+            export CRYOPETA_KEYSTORE_PASSWORD="${{ secrets.CRYOPETA_KEYSTORE_PASSWORD }}"
+            export CRYOPETA_KEY_ALIAS="${{ secrets.CRYOPETA_KEY_ALIAS }}"
           fi
+          flutter build apk --release
+          rm -f "$RUNNER_TEMP/rilis.jks"
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/apk/cryopeta-$VER.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: cryopeta-${{ env.VER }}-apk
