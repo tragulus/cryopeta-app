@@ -48,6 +48,16 @@ t = re.sub(r'signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)',
            t)
 if 'getByName("rilis")' not in t:
     sys.exit('Gagal memasang tanda tangan rilis di build.gradle.kts:\n' + t)
+# Android Lint crash di CI (LintDriver handleDetectorError) menggagalkan assembleRelease;
+# matikan lint khusus build rilis, pola yang sama seperti Notula.
+lint = '''
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+'''
+if 'checkReleaseBuilds' not in t:
+    t = t.replace('    buildTypes {', lint + '\n    buildTypes {', 1)
 g.write_text(t)
 for w in (root / 'test').glob('widget_test.dart'):
     w.unlink()
