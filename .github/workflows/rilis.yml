@@ -1,0 +1,79 @@
+# CryoPeta (repo publik cryopeta-app): manual bergambar + PDF, APK Android, rilis GitHub.
+# - Cabang selain main: ambil screenshot manual (data contoh), cetak PDF, simpan ke cabang; bangun APK uji (artefak).
+# - main: bangun APK. Bila rahasia CRYOPETA_KEYSTORE_BASE64, CRYOPETA_KEYSTORE_PASSWORD, CRYOPETA_KEY_ALIAS ada
+#   dan tag android-v<versi> belum ada, terbitkan rilis "CryoPeta <versi>" berisi APK bertanda tangan + manual PDF.
+#   Aplikasi Android memeriksa rilis ini untuk pembaruan otomatis.
+name: Rilis
+on:
+  push:
+    paths-ignore: ['manual/img/**', 'manual/CryoPeta-Manual.pdf', 'manual/shoot-log.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rilis-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.CRYOPETA_KEYSTORE_BASE64 != '' && secrets.CRYOPETA_KEYSTORE_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Versi
+        run: |
+          VER=$(grep -oP "APP_VERSION='\K[0-9.]+" index.html | head -1)
+          echo "VER=$VER" >> "$GITHUB_ENV"; echo "CryoPeta $VER"
+      - name: Manual (screenshot + PDF)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          node manual/shoot.mjs http://localhost:8080/ manual || echo "MANUAL_FAIL=1" >> "$GITHUB_ENV"
+      - name: Simpan manual ke cabang
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manual/img manual/CryoPeta-Manual.pdf manual/shoot-log.txt || true
+          if ! git diff --cached --quiet; then git commit -m "Manual: screenshot dan PDF ($VER)" && git push; fi
+      - name: Bangun APK
+        run: |
+          OUT="$RUNNER_TEMP/apk/cryopeta-$VER.apk"
+          if [ "$HAS_KEY" = "true" ]; then
+            echo "${{ secrets.CRYOPETA_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/rilis.jks"
+            KEYSTORE="$RUNNER_TEMP/rilis.jks" KS_PASS="${{ secrets.CRYOPETA_KEYSTORE_PASSWORD }}" \
+              KEY_ALIAS="${{ secrets.CRYOPETA_KEY_ALIAS }}" bash android/build.sh . "$OUT"
+            rm -f "$RUNNER_TEMP/rilis.jks"
+          else
+            bash android/build.sh . "$OUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cryopeta-${{ env.VER }}-apk
+          path: ${{ runner.temp }}/apk/*.apk
+      - name: Terbitkan rilis
+        if: github.ref == 'refs/heads/main' && env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-v$VER"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Rilis $TAG sudah ada"; exit 0; fi
+          FILES="$RUNNER_TEMP/apk/cryopeta-$VER.apk"
+          [ -f manual/CryoPeta-Manual.pdf ] && FILES="$FILES manual/CryoPeta-Manual.pdf"
+          gh release create "$TAG" $FILES --title "CryoPeta $VER" --target "$GITHUB_SHA" --latest --notes \
+            "Aplikasi Android CryoPeta $VER. Pasang berkas cryopeta-$VER.apk di HP Android; aplikasi yang sudah terpasang menawarkan pembaruan ini sendiri. Manual resmi: CryoPeta-Manual.pdf (juga di https://tragulus.github.io/cryopeta-app/manual/). Daftar perubahan ada di aplikasi: Panduan › Tentang."
+      - name: Tanpa kunci rilis
+        if: github.ref == 'refs/heads/main' && env.HAS_KEY != 'true'
+        run: echo "::warning::Rahasia CRYOPETA_KEYSTORE_* belum diisi; APK uji saja (artefak), rilis tidak diterbitkan."
+      - name: Cek manual
+        if: env.MANUAL_FAIL == '1'
+        run: |
+          cat manual/shoot-log.txt || true
+          echo "::error::Ada screenshot manual yang gagal"; exit 1

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual CryoPeta</title>
+<meta name="description" content="Manual resmi CryoPeta: peta freezer, kotak, dan sampel laboratorium.">
+<link rel="icon" href="../favicon-32.png">
+<style>
+:root{--ink:#14213d;--mut:#5b6478;--line:#dfe4ee;--acc:#2563eb;--soft:#eef4ff;--warn:#fff6e6;--warnl:#f3c26b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+main{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .5em}
+h1{font-size:30px;margin-top:0}
+h2{font-size:23px;border-top:2px solid var(--line);padding-top:22px;margin-top:44px;counter-increment:bab;counter-reset:sub}
+h2::before{content:counter(bab) ". ";color:var(--acc)}
+h3{font-size:17px;counter-increment:sub}
+h3::before{content:counter(bab) "." counter(sub) " ";color:var(--mut);font-weight:600}
+.nonum::before,.cover h1::before{content:none}
+body{counter-reset:bab gbr}
+p,li{margin:.35em 0}
+ol,ul{padding-left:1.4em}
+a{color:var(--acc)}
+b.ui{background:#f1f3f8;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+.note,.tip{border-left:4px solid var(--acc);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.note{border-color:var(--warnl);background:var(--warn)}
+.note b:first-child,.tip b:first-child{display:block}
+figure{margin:14px 0;text-align:center;break-inside:avoid;counter-increment:gbr}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,33,61,.08);background:#f6f7fa}
+figure.hp img{width:260px}
+figure.a4 img{width:420px;border-radius:4px}
+figure.lebar img{width:100%;border-radius:8px}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+figcaption::before{content:"Gambar " counter(gbr) ". ";font-weight:600;color:var(--ink)}
+.duo{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start}
+.duo figure{flex:0 1 260px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f6fa}
+.cover{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.cover .logo{width:96px;height:96px;border-radius:22px}
+.cover h1{font-size:44px;margin:12px 0 0}
+.cover .sub{font-size:20px;color:var(--mut);margin:0}
+.cover .meta{margin-top:40px;color:var(--mut);font-size:14px}
+.toc{columns:2;column-gap:32px;padding-left:1.2em}
+.toc li{break-inside:avoid}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.dl a{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+.dl a.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+@media (max-width:600px){.toc{columns:1}figure.hp img,.duo figure{width:100%;max-width:300px}}
+@media print{
+ body{font-size:10.5pt;line-height:1.5}
+ main{max-width:none;padding:0}
+ .noprint{display:none!important}
+ .cover{min-height:250mm;break-after:page}
+ .tocwrap{break-after:page}
+ h2{break-before:page;border-top:0;padding-top:0;margin-top:0}
+ h2,h3{break-after:avoid}
+ figure.hp img,.duo figure img{width:58mm}
+ .duo figure{flex-basis:60mm}
+ figure.a4 img{width:120mm}
+ a{color:var(--ink);text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="cover">
+ <img class="logo" src="../icon-192.png" alt="">
+ <h1>Manual CryoPeta</h1>
+ <p class="sub">Peta freezer, kotak, dan sampel laboratorium</p>
+ <p>Manual resmi untuk versi web (iPhone, Android, laptop) dan aplikasi Android.</p>
+ <p class="meta">Versi aplikasi 0.22.0 · Desember 2026<br>Semua gambar memakai data contoh bawaan aplikasi, bukan data lab sungguhan.</p>
+ <div class="dl noprint"><a href="CryoPeta-Manual.pdf">Unduh manual (PDF)</a><a class="alt" href="../">Buka CryoPeta</a></div>
+</section>
+
+<section class="tocwrap">
+<h2 class="nonum" style="counter-increment:none">Daftar isi</h2>
+<ol class="toc">
+ <li><a href="#tentang">Tentang CryoPeta</a></li>
+ <li><a href="#pasang">Memasang dan membuka</a></li>
+ <li><a href="#mulai">Memulai</a></li>
+ <li><a href="#lab">Halaman lab dan peta 3D</a></li>
+ <li><a href="#unit">Unit penyimpanan</a></li>
+ <li><a href="#kotak">Kotak dan kode kotak</a></li>
+ <li><a href="#sampel">Sampel</a></li>
+ <li><a href="#siapkan">Siapkan sampel</a></li>
+ <li><a href="#cari">Cari dan scan QR</a></li>
+ <li><a href="#qr">QR kotak dan label</a></li>
+ <li><a href="#cetak">Cetak peta kotak</a></li>
+ <li><a href="#jenis">Jenis sampel dan kolom tambahan</a></li>
+ <li><a href="#excel">Excel: template, impor, ekspor</a></li>
+ <li><a href="#cadangan">Cadangan dan pindah perangkat</a></li>
+ <li><a href="#sinkron">Sinkron Google</a></li>
+ <li><a href="#pengaturan">Pengaturan</a></li>
+ <li><a href="#android">Aplikasi Android</a></li>
+ <li><a href="#laptop">CryoPeta di laptop</a></li>
+ <li><a href="#masalah">Pemecahan masalah</a></li>
+ <li><a href="#istilah">Istilah</a></li>
+</ol>
+</section>
+
+<h2 id="tentang">Tentang CryoPeta</h2>
+<p>CryoPeta adalah peta digital penyimpanan sampel laboratorium. Setiap freezer, kulkas, tangki nitrogen cair, dan meja kerja digambar sebagai unit. Di dalamnya ada rak (atau kanister), di rak ada kotak, dan di kotak ada posisi tabung. Dengan begitu Anda tahu letak setiap sampel tanpa membuka freezer terlalu lama.</p>
+<ul>
+ <li><b>Satu peta untuk semua penyimpanan</b>: freezer -80 °C, -20 °C, kulkas 4 °C, tangki LN2 kotak cryo maupun goblet straw, dan meja kerja.</li>
+ <li><b>Catatan sampel lengkap</b>: nama, jenis, pemilik, tanggal, kedaluwarsa, volume, freeze-thawing, catatan, dan kolom tambahan milik lab.</li>
+ <li><b>Riwayat</b>: siapa menyimpan, mengambil, mengembalikan, atau memindahkan sampel, dan kapan.</li>
+ <li><b>QR</b>: label tabung dan label kotak. Memindai QR kotak langsung membuka isi kotak itu.</li>
+ <li><b>Cetak</b>: peta kotak dengan daftar sampel bernomor, lembar label QR kotak, dan label Niimbot.</li>
+ <li><b>Tanpa internet</b>: data tersimpan di perangkat. Cadangan ke Google Drive dan sinkron Google Sheet bisa ditambahkan.</li>
+</ul>
+<div class="note"><b>Di mana data disimpan?</b>Data CryoPeta tersimpan di perangkat dan browser yang Anda pakai. Tidak ada server CryoPeta yang menyimpan data lab. Karena itu buat cadangan secara berkala (bab <a href="#cadangan">Cadangan</a>) atau pakai <a href="#sinkron">Sinkron Google</a>.</div>
+
+<h2 id="pasang">Memasang dan membuka</h2>
+<p>CryoPeta dibuka dari alamat <a href="https://tragulus.github.io/cryopeta-app/">tragulus.github.io/cryopeta-app</a>. Setelah dibuka sekali, aplikasi tetap bisa dipakai tanpa internet.</p>
+<h3>iPhone dan iPad</h3>
+<ol>
+ <li>Buka alamat CryoPeta di <b>Safari</b>.</li>
+ <li>Ketuk tombol <b class="ui">Bagikan</b>, lalu <b class="ui">Tambah ke Layar Utama</b>.</li>
+ <li>Buka CryoPeta dari ikon di layar utama. Tampilannya penuh seperti aplikasi biasa.</li>
+</ol>
+<h3>Android</h3>
+<p>Ada dua cara. Yang dianjurkan adalah <b>aplikasi Android CryoPeta</b> karena memperbarui dirinya sendiri (bab <a href="#android">Aplikasi Android</a>). Cara lain: buka alamat CryoPeta di Chrome lalu tekan <b class="ui">Pasang</b> di layar Pilih lab atau di menu Chrome.</p>
+<h3>Laptop (Windows, Mac, Linux)</h3>
+<p>Buka alamat CryoPeta di Chrome atau Edge. Ikon pasang di bilah alamat menjadikannya aplikasi di laptop. Lihat bab <a href="#laptop">CryoPeta di laptop</a>.</p>
+<h3>Versi baru</h3>
+<p>Versi web memeriksa pembaruan setiap kali dibuka. Bila ada, muncul pesan <i>Versi baru tersedia</i>; versi baru berlaku saat aplikasi dibuka lagi. Aplikasi Android memakai pembaruan otomatisnya sendiri.</p>
+
+<h2 id="mulai">Memulai</h2>
+<p>Saat pertama dibuka, CryoPeta menampilkan pengenalan singkat. Geser atau tekan <b class="ui">Lanjut</b> untuk membaca, atau <b class="ui">Lewati</b>.</p>
+<div class="duo">
+ <figure><img src="img/01-pengenalan.jpg" alt=""><figcaption>Pengenalan fitur saat pertama dibuka.</figcaption></figure>
+ <figure><img src="img/02-mulai.jpg" alt=""><figcaption>Pilihan cara memulai.</figcaption></figure>
+</div>
+<p>Pilih salah satu:</p>
+<table>
+ <tr><th>Pilihan</th><th>Gunanya</th></tr>
+ <tr><td><b>Buat lab baru</b></td><td>Empat langkah: nama lab, nama Anda (dicatat di riwayat), warna aplikasi, lalu tambah freezer pertama atau isi dari Excel.</td></tr>
+ <tr><td><b>Coba dengan data contoh</b></td><td>Membuka lab contoh berisi freezer, tangki LN2, dan sampel palsu untuk mencoba semua fitur. Bisa dihapus kapan saja.</td></tr>
+ <tr><td><b>Pulihkan cadangan</b></td><td>Membuka file cadangan CryoPeta (.json atau .txt) dari Drive atau HP, misalnya saat pindah perangkat.</td></tr>
+</table>
+<h3>Banyak lab</h3>
+<p>Satu perangkat bisa menyimpan beberapa lab. Layar <b>Pilih lab</b> muncul setiap kali CryoPeta dibuka: ketuk lab untuk membukanya, <b class="ui">+ Lab baru</b> untuk menambah, atau <b class="ui">Isi lab baru dari Excel</b>. Kotak pencarian di layar ini mencari sampel di semua lab.</p>
+<figure class="hp"><img src="img/05-pilih-lab.jpg" alt=""><figcaption>Layar Pilih lab.</figcaption></figure>
+
+<h2 id="lab">Halaman lab dan peta 3D</h2>
+<p>Halaman lab menampilkan semua unit penyimpanan dalam peta 3D di bagian atas dan kartu unit di bawahnya. Di HP, bilah bawah berisi tab <b>Lab</b>, tombol bulat <b>Cari</b>, dan <b>Siapkan sampel</b>.</p>
+<div class="duo">
+ <figure><img src="img/03-lab-3d.jpg" alt=""><figcaption>Peta 3D lab.</figcaption></figure>
+ <figure><img src="img/04-lab-panel.jpg" alt=""><figcaption>Kartu unit, ringkasan, dan menu lab.</figcaption></figure>
+</div>
+<ul>
+ <li><b>Memutar dan zoom</b>: geser satu jari untuk memutar, cubit untuk zoom. Kamera selalu mengarah ke tengah sehingga peta tidak bisa hilang dari layar.</li>
+ <li><b>Membuka unit</b>: ketuk freezer di peta 3D atau ketuk kartunya.</li>
+ <li><b>Pengingat</b>: sampel yang di luar lebih dari 4 jam dan sampel kedaluwarsa tampil sebagai pengingat oranye.</li>
+ <li><b>Menu lab</b>: atur jenis sampel, kolom tambahan, ekspor, cetak label QR semua kotak, dan pengaturan lab.</li>
+</ul>
+<div class="tip"><b>HP lama atau lambat?</b>Nyalakan <b>Mode ringan</b> di Pengaturan › Tampilan. Peta 3D dimatikan, semua fitur tetap jalan lewat kartu dan peta kotak 2D.</div>
+
+<h2 id="unit">Unit penyimpanan</h2>
+<h3>Menambah unit</h3>
+<p>Tekan <b class="ui">+ Tambah unit penyimpanan</b> di halaman lab. Panduan bergambar menuntun Anda:</p>
+<ol>
+ <li><b>Jenis unit</b>: Freezer, Kulkas, Nitrogen cair, atau Meja kerja.</li>
+ <li><b>Bentuk</b> (freezer): tegak, chest, atau bawah meja. Tangki LN2: tangki sel (rak kotak) atau tangki semen (kanister goblet).</li>
+ <li><b>Ukuran dan suhu</b>: kecil, sedang, besar (ada perkiraan liter), suhu bisa diganti.</li>
+ <li><b>Isi unit</b>: jumlah rak dan kotak per rak dengan tombol − dan +. Freezer tegak bisa punya beberapa baris kotak ke belakang dan kotak bertumpuk. Gambar ikut berubah.</li>
+ <li><b>Nama dan foto</b> (foto opsional). Kulkas dengan ruang freezer membuat dua unit sekaligus (4 °C dan -20 °C).</li>
+</ol>
+<div class="duo">
+ <figure><img src="img/19-tambah-unit.jpg" alt=""><figcaption>Memilih jenis unit.</figcaption></figure>
+ <figure><img src="img/20-tambah-unit-2.jpg" alt=""><figcaption>Langkah berikutnya dengan gambar.</figcaption></figure>
+</div>
+<h3>Halaman unit</h3>
+<p>Halaman unit menampilkan rak-rak beserta kotaknya dalam 3D dan dalam daftar. Dari sini Anda bisa menambah kotak (<b class="ui">+ kotak</b> pada rak), menambah rak, mengatur rak, dan mencetak label QR semua kotak di unit itu.</p>
+<div class="duo">
+ <figure><img src="img/06-unit.jpg" alt=""><figcaption>Unit freezer tegak dalam 3D.</figcaption></figure>
+ <figure><img src="img/07-unit-panel.jpg" alt=""><figcaption>Daftar rak dan kotak di unit.</figcaption></figure>
+</div>
+<h3>Mengubah dan menghapus</h3>
+<p>Nama, suhu, foto, jumlah rak, kapasitas, baris ke belakang, dan tumpukan bisa diubah lewat menu pengaturan unit dan rak. Menghapus selalu meminta ketukan kedua sebagai konfirmasi. Setiap perubahan tercatat di riwayat dan bisa diurungkan sesaat setelahnya.</p>
+
+<h2 id="kotak">Kotak dan kode kotak</h2>
+<p>Ketuk kotak di peta atau daftar untuk membukanya. Peta kotak menunjukkan setiap posisi: angka abu-abu berarti kosong, lingkaran berwarna berarti ada sampel (warna mengikuti jenis sampel).</p>
+<div class="duo">
+ <figure><img src="img/08-kotak.jpg" alt=""><figcaption>Kotak terbuka dalam 3D.</figcaption></figure>
+ <figure><img src="img/09-kotak-panel.jpg" alt=""><figcaption>Peta kotak, kode kotak, dan tombol-tombolnya.</figcaption></figure>
+</div>
+<h3>Ukuran kotak</h3>
+<p>Tersedia 9×9, 10×10, 5×5, plate 96 sumur, goblet straw, dan ukuran kustom. Posisi ditulis huruf baris + nomor kolom, misalnya A1 atau B12. Untuk goblet, A3 berarti straw 3.</p>
+<h3>Kode kotak</h3>
+<p>Setiap kotak punya <b>kode unik</b> yang tertulis di bawah nama kotak (contoh: <i>Kode kotak 7K2M9QXA</i>). Kode ini tetap sama walau kotak diganti nama atau dipindah ke rak lain, ikut tersimpan di cadangan, dan ikut sinkron Google. Kode inilah yang tersimpan di QR kotak (bab <a href="#qr">QR kotak</a>).</p>
+<h3>Tanda di peta kotak</h3>
+<table>
+ <tr><th>Tanda</th><th>Arti</th></tr>
+ <tr><td>Lingkaran berwarna</td><td>Ada sampel; warna = jenis sampel.</td></tr>
+ <tr><td>Bergaris</td><td>Sampel sedang diambil (di luar freezer).</td></tr>
+ <tr><td>Garis oranye</td><td>Sampel sudah lewat tanggal kedaluwarsa.</td></tr>
+ <tr><td>Cincin pilihan</td><td>Posisi yang sedang dibuka.</td></tr>
+</table>
+
+<h2 id="sampel">Sampel</h2>
+<h3>Menambah sampel</h3>
+<p>Buka kotak, ketuk nomor posisi yang kosong, lalu isi formulir: nama, jenis, pemilik, tanggal, kedaluwarsa, volume, catatan, dan kolom tambahan lab. Isi <b>Jumlah tabung</b> untuk membuat beberapa alikuot sekaligus di posisi berikutnya.</p>
+<div class="duo">
+ <figure><img src="img/12-sampel-baru.jpg" alt=""><figcaption>Formulir sampel baru di posisi kosong.</figcaption></figure>
+ <figure><img src="img/10-sampel.jpg" alt=""><figcaption>Detail sampel dan tombol tindakannya.</figcaption></figure>
+</div>
+<h3>Ambil, Kembalikan, Habis</h3>
+<ul>
+ <li><b class="ui">Ambil</b>: saat sampel dikeluarkan. Tercatat siapa yang memegang dan sejak kapan, hitungan freeze-thawing bertambah satu, posisi tampil bergaris.</li>
+ <li><b class="ui">Kembalikan</b>: saat sampel sudah disimpan lagi.</li>
+ <li><b class="ui">Habis</b> (ketuk dua kali): sampel habis atau dibuang; posisinya kosong lagi.</li>
+</ul>
+<h3>Ubah, pindahkan, catat pemakaian</h3>
+<p><b class="ui">Ubah</b> membuka formulir sampel. <b class="ui">Pindahkan</b> memindahkan sampel ke kotak dan posisi lain. <b class="ui">Catat pemakaian</b> mengurangi volume, misalnya 50 dari 500 µL menjadi 450 µL. Freeze-thawing 3 kali atau lebih ditandai oranye.</p>
+<figure class="hp"><img src="img/11-sampel-ubah.jpg" alt=""><figcaption>Mengubah data sampel.</figcaption></figure>
+<h3>Riwayat dan urungkan</h3>
+<p>Setiap perubahan dicatat di <b>Riwayat</b> beserta nama pengguna. Pesan di bawah layar menyediakan tombol <b class="ui">Urungkan</b> sesaat setelah perubahan.</p>
+
+<h2 id="siapkan">Siapkan sampel</h2>
+<p>Tab <b>Siapkan sampel</b> menuntun pencatatan sampel baru dari meja kerja, langkah demi langkah:</p>
+<ol>
+ <li>Jenis sampel.</li>
+ <li>Ukuran tabung.</li>
+ <li>Jumlah tabung dan nama dasar (diberi nomor otomatis, misalnya Serum-01, Serum-02).</li>
+ <li>Kotak baru, atau kotak yang masih ada tempat.</li>
+ <li>Simpan ke freezer, atau biarkan di meja kerja.</li>
+</ol>
+<p>Setelah selesai Anda bisa langsung <b class="ui">Cetak label</b> atau <b class="ui">Cetak peta kotak</b>. Bagian <b>Sampel di luar (N)</b> menampilkan semua sampel yang sedang diambil.</p>
+<div class="duo">
+ <figure><img src="img/17-siapkan.jpg" alt=""><figcaption>Langkah pertama: jenis sampel.</figcaption></figure>
+ <figure><img src="img/18-siapkan-2.jpg" alt=""><figcaption>Langkah berikutnya.</figcaption></figure>
+</div>
+
+<h2 id="cari">Cari dan scan QR</h2>
+<h3>Cari</h3>
+<p>Di HP, ketuk tombol bulat <b>Cari</b> di tengah bawah. Ketik nama, jenis, pemilik, atau catatan. Saring dengan <b>Lab ini/Semua lab</b>, <b>Jenis</b>, <b>Pemilik</b>, dan <b>Kedaluwarsa</b>. Setiap hasil menunjukkan lokasi lengkap (unit › rak › kotak › posisi); ketuk hasil untuk membuka kotaknya.</p>
+<h3>Scan QR</h3>
+<p>Ketuk ikon scan di sebelah kolom cari, atau Pengaturan › Scan QR label, lalu arahkan kamera ke QR:</p>
+<ul>
+ <li><b>QR label tabung</b>: CryoPeta membuka kotak dan posisi sampel itu.</li>
+ <li><b>QR kotak</b>: CryoPeta langsung membuka isi kotak itu, juga bila kotaknya ada di lab lain di perangkat ini.</li>
+</ul>
+<div class="duo">
+ <figure><img src="img/15-cari.jpg" alt=""><figcaption>Hasil pencarian dengan lokasi lengkap.</figcaption></figure>
+ <figure><img src="img/16-scan.jpg" alt=""><figcaption>Layar scan QR (gambar kamera di sini adalah pola uji).</figcaption></figure>
+</div>
+<div class="note"><b>Izin kamera</b>Saat pertama memindai, browser atau aplikasi meminta izin kamera. Bila ditolak, izinkan kamera untuk CryoPeta di pengaturan browser atau pengaturan aplikasi HP.</div>
+
+<h2 id="qr">QR kotak dan label</h2>
+<p>QR kotak memungkinkan Anda membuka isi kotak tanpa mencarinya di freezer: tempel label QR di sisi kotak, pindai, dan peta kotak langsung terbuka.</p>
+<h3>Isi QR kotak</h3>
+<p>QR kotak berisi tautan <i>tragulus.github.io/cryopeta-app/#k=KODE</i>. Karena berupa tautan, QR ini bisa dipindai dua cara:</p>
+<ol>
+ <li><b>Scan QR di CryoPeta</b>: kotak langsung terbuka di aplikasi.</li>
+ <li><b>Kamera bawaan HP</b>: tautannya membuka CryoPeta, lalu kotaknya terbuka bila data lab ada di perangkat itu. Di HP yang tidak menyimpan data lab tersebut, CryoPeta memberi tahu bahwa kotak tidak ada dan meminta Anda memulihkan cadangan atau menyinkronkan data lab dulu.</li>
+</ol>
+<div class="tip"><b>Data lab tidak ikut di QR</b>QR hanya berisi kode kotak, bukan isi kotak. Orang yang memindai tanpa data lab Anda tidak bisa melihat sampel apa pun.</div>
+<h3>Mencetak label QR satu kotak</h3>
+<p>Buka kotak lalu tekan <b class="ui">Label QR kotak</b>. Label berisi QR, nama kotak, unit › rak, dan kode kotak. Pilih jumlah label, lalu:</p>
+<ul>
+ <li><b class="ui">Cetak label</b> lewat printer Niimbot Bluetooth (Chrome di Android atau laptop),</li>
+ <li><b class="ui">Simpan gambar label</b> untuk dicetak dari aplikasi Niimbot atau printer lain,</li>
+ <li><b class="ui">Ekspor Excel untuk Niimbot</b> (kolom QR berisi tautan kotak).</li>
+</ul>
+<div class="duo">
+ <figure><img src="img/14-label-qr-kotak.jpg" alt=""><figcaption>Label QR kotak.</figcaption></figure>
+ <figure><img src="img/13-label-sampel.jpg" alt=""><figcaption>Label tabung untuk satu sampel.</figcaption></figure>
+</div>
+<h3>Lembar label QR semua kotak</h3>
+<p>Untuk menempel label di banyak kotak sekaligus, tekan <b class="ui">Cetak label QR semua kotak</b> di halaman unit (semua kotak di unit itu) atau di menu lab bagian Data (semua kotak di lab). Hasilnya lembar A4 tiga kolom: QR, nama kotak, lokasi, isi, dan kode. Cetak di printer biasa atau simpan sebagai PDF, lalu potong dan tempel.</p>
+<figure class="a4"><img src="img/28-cetak-qr-kotak.jpg" alt=""><figcaption>Lembar A4 label QR kotak.</figcaption></figure>
+<h3>Label tabung (Niimbot)</h3>
+<p>Tekan <b class="ui">Cetak label</b> (satu sampel) atau <b class="ui">Cetak label sampel</b> (satu kotak). Pilih ukuran label, jumlah per sampel, dan apakah memakai QR. QR label tabung berisi nama sampel, kotak dan posisi, serta tanggal.</p>
+<table>
+ <tr><th>Cara mencetak</th><th>Bisa di</th></tr>
+ <tr><td>Bluetooth langsung ke Niimbot</td><td>Chrome di Android dan laptop. Belum bisa di iPhone/iPad, Firefox, dan aplikasi Android CryoPeta.</td></tr>
+ <tr><td>Simpan gambar label</td><td>Semua perangkat; cetak dari aplikasi Niimbot.</td></tr>
+ <tr><td>Ekspor Excel untuk Niimbot</td><td>Semua perangkat; jadikan sumber data di aplikasi Niimbot.</td></tr>
+</table>
+
+<h2 id="cetak">Cetak peta kotak</h2>
+<p>Di halaman kotak tekan <b class="ui">Cetak peta kotak</b>. Hasilnya peta kotak kecil dengan nomor posisi, keterangan lokasi, QR kotak beserta kodenya, dan daftar sampel bernomor. Pilih printer atau <b>Simpan sebagai PDF</b>. Tempel di pintu freezer atau simpan di map lab.</p>
+<figure class="a4"><img src="img/29-cetak-peta-kotak.jpg" alt=""><figcaption>Peta kotak siap cetak dengan QR kotak.</figcaption></figure>
+
+<h2 id="jenis">Jenis sampel dan kolom tambahan</h2>
+<h3>Jenis sampel</h3>
+<p>Di menu lab, buka <b class="ui">Atur jenis sampel</b> untuk menambah, mengganti nama, mengganti warna, atau menghapus jenis. Mengganti nama juga mengganti jenis pada sampel yang sudah ada. Daftar jenis bisa diimpor dari file teks (satu jenis per baris) atau Excel (kolom pertama nama, kolom kedua boleh kode warna seperti #3b82f6).</p>
+<h3>Kolom tambahan</h3>
+<p>Kolom tambahan (misalnya Proyek, Passage, Tingkat biosafety) berlaku per lab. Tipe kolom: teks, angka, tanggal, atau pilihan. Kolom tambahan muncul di formulir sampel, pencarian, dan Excel.</p>
+
+<h2 id="excel">Excel: template, impor, ekspor</h2>
+<h3>Template</h3>
+<p>Di Pengaturan › Data tersedia:</p>
+<ul>
+ <li><b>Template kotak + sampel</b>: untuk mengisi lab baru (daftar kotak dan sampelnya).</li>
+ <li><b>Template daftar sampel</b>: untuk menambah sampel ke kotak yang sudah ada.</li>
+ <li><b>Template jenis sampel</b>.</li>
+</ul>
+<p>Setiap template punya tab <b>Petunjuk</b> (cara mengisi) dan tab <b>Pilihan</b> (daftar jenis unit, ukuran kotak, dan jenis sampel).</p>
+<h3>Impor</h3>
+<p>Tekan <b class="ui">Impor Excel yang sudah diisi</b> dan pilih file (.xlsx, .csv, atau cadangan .json). Unit, rak, dan kotak yang belum ada dibuat otomatis. Baris yang kolom Unit-nya diawali CONTOH dilewati. Nama kolom bahasa Indonesia maupun Inggris bisa dipakai.</p>
+<h3>Ekspor</h3>
+<p>Ekspor Excel menghasilkan semua sampel dalam format yang sama dengan template, jadi bisa diedit lalu diimpor lagi. Ada juga ekspor per kotak dan daftar kotak.</p>
+
+<h2 id="cadangan">Cadangan dan pindah perangkat</h2>
+<h3>Membuat cadangan</h3>
+<ol>
+ <li>Buka Pengaturan › Data.</li>
+ <li>Tekan <b class="ui">Cadangkan ke Drive</b>.</li>
+ <li>Pilih Google Drive di menu bagikan (atau simpan file di HP).</li>
+</ol>
+<p>Layar lab mengingatkan bila cadangan terakhir sudah lama. Cadangan berisi semua lab di perangkat itu, termasuk kode kotak, logo lab, dan riwayat.</p>
+<h3>Pindah perangkat</h3>
+<p>Di perangkat baru buka CryoPeta, pilih <b class="ui">Pulihkan cadangan</b> (atau Pengaturan › Data › Impor), lalu pilih file cadangan (.json atau .txt) dari Drive. Label QR kotak yang sudah ditempel tetap berlaku karena kodenya ikut tersimpan.</p>
+
+<h2 id="sinkron">Sinkron Google</h2>
+<p>Sinkron Google menyimpan data lab di Google Sheet milik Anda sendiri, sehingga beberapa HP dan laptop bisa memakai data yang sama. Penyiapannya sekali saja:</p>
+<ol>
+ <li>Buka Pengaturan › Sinkron, tekan <b class="ui">1 · Salin kode Google Script</b>.</li>
+ <li>Tekan <b class="ui">2 · Buka script.new</b>, hapus isi editor, tempel kode, lalu simpan.</li>
+ <li>Di Apps Script pilih <b>Terapkan › Deployment baru › Aplikasi web</b>. Jalankan sebagai <b>saya</b>, akses <b>siapa saja</b>. Salin URL yang berakhiran <i>/exec</i>.</li>
+ <li>Tempel URL di CryoPeta, tekan <b class="ui">3 · Uji koneksi</b>, lalu sinkron. Setelah itu sinkron berjalan otomatis.</li>
+</ol>
+<figure class="hp"><img src="img/24-set-sinkron.jpg" alt=""><figcaption>Pengaturan › Sinkron.</figcaption></figure>
+<div class="note"><b>Perlu diketahui</b>Versi yang terakhir disimpan menang utuh; tidak ada penggabungan per sampel bila dua perangkat mengubah data di waktu yang sama. Pada akun Google kantor, pilihan akses "siapa saja" kadang tidak tersedia; bila URL membuka halaman masuk Google, aksesnya belum "siapa saja". Setelah CryoPeta diperbarui ke versi yang mengubah kode Google Script, salin ulang kode dan buat deployment baru.</div>
+
+<h2 id="pengaturan">Pengaturan</h2>
+<p>Ketuk ikon roda gigi. Pengaturan dibagi lima tab:</p>
+<table>
+ <tr><th>Tab</th><th>Isi</th></tr>
+ <tr><td>Tampilan</td><td>Bahasa (Indonesia/English), tema terang/gelap/otomatis, warna aplikasi, Mode ringan.</td></tr>
+ <tr><td>Lab</td><td>Nama Anda untuk riwayat, nama lab, logo lab, lab lain.</td></tr>
+ <tr><td>Data</td><td>Jenis sampel, template Excel, impor/ekspor, cadangan, PIN, reset data.</td></tr>
+ <tr><td>Sinkron</td><td>Sinkron Google (bab <a href="#sinkron">Sinkron Google</a>).</td></tr>
+ <tr><td>Bantuan</td><td>Scan QR label, panduan, pengenalan fitur, tentang aplikasi.</td></tr>
+</table>
+<div class="duo">
+ <figure><img src="img/21-set-tampilan.jpg" alt=""><figcaption>Tampilan.</figcaption></figure>
+ <figure><img src="img/22-set-lab.jpg" alt=""><figcaption>Lab.</figcaption></figure>
+ <figure><img src="img/23-set-data.jpg" alt=""><figcaption>Data.</figcaption></figure>
+ <figure><img src="img/25-set-bantuan.jpg" alt=""><figcaption>Bantuan.</figcaption></figure>
+</div>
+<h3>Reset data dan PIN</h3>
+<p>Reset data (kosongkan lab, isi data contoh, atau hapus semua) hanya bisa dilakukan dengan PIN 4 sampai 8 angka. PIN dibuat saat reset pertama kali atau lewat <b class="ui">Buat PIN</b>, dan hanya tersimpan di perangkat itu.</p>
+<h3>Tema gelap</h3>
+<figure class="hp"><img src="img/30-gelap-lab.jpg" alt=""><figcaption>CryoPeta dengan tema gelap.</figcaption></figure>
+<h3>Panduan di dalam aplikasi</h3>
+<p>Pengaturan › Bantuan › Panduan berisi ringkasan manual ini, tautan ke manual lengkap (web dan PDF), serta daftar perubahan di bagian Tentang.</p>
+<div class="duo">
+ <figure><img src="img/26-panduan.jpg" alt=""><figcaption>Panduan di dalam aplikasi.</figcaption></figure>
+ <figure><img src="img/27-tentang.jpg" alt=""><figcaption>Tentang dan daftar perubahan.</figcaption></figure>
+</div>
+
+<h2 id="android">Aplikasi Android</h2>
+<p>Aplikasi Android CryoPeta berisi aplikasi web yang sama, dipasang sebagai aplikasi biasa, dan memperbarui dirinya sendiri.</p>
+<h3>Memasang</h3>
+<ol>
+ <li>Di HP Android, buka CryoPeta lalu Panduan › <b class="ui">Unduh aplikasi Android</b>, atau buka halaman rilis <a href="https://github.com/tragulus/cryopeta-app/releases/latest">github.com/tragulus/cryopeta-app/releases/latest</a>.</li>
+ <li>Unduh berkas <i>cryopeta-&lt;versi&gt;.apk</i>.</li>
+ <li>Buka berkas itu. Bila Android meminta, izinkan pemasangan dari sumber ini (browser atau pengelola file).</li>
+ <li>Tekan <b class="ui">Pasang</b>, lalu buka CryoPeta.</li>
+</ol>
+<h3>Pembaruan otomatis</h3>
+<p>Aplikasi memeriksa versi baru sekali sehari saat dibuka. Bila ada, muncul pesan <i>CryoPeta X tersedia</i>: tekan <b class="ui">Perbarui</b>, tunggu unduhan selesai, lalu <b class="ui">Pasang</b>. Pertama kali, Android meminta izin "pasang aplikasi tak dikenal" untuk CryoPeta; izinkan sekali, lalu kembali ke CryoPeta. Pemeriksaan manual: Panduan › <b class="ui">Cek pembaruan</b>. Data tetap utuh saat aplikasi diperbarui.</p>
+<figure class="hp"><img src="img/31-android-panduan.jpg" alt=""><figcaption>Panduan di aplikasi Android dengan tombol Cek pembaruan.</figcaption></figure>
+<h3>Yang berbeda di aplikasi Android</h3>
+<ul>
+ <li><b>Data terpisah</b> dari data CryoPeta di Chrome. Pindahkan dengan cadangan (Data › Cadangkan lalu Pulihkan di aplikasi) atau Sinkron Google.</li>
+ <li><b>QR kotak</b>: memindai QR kotak dengan kamera HP bisa langsung membuka aplikasi Android (pilih CryoPeta bila Android menanyakan aplikasi pembuka).</li>
+ <li><b>Simpan berkas</b>: cadangan, Excel, dan gambar label tersimpan di folder Download/CryoPeta.</li>
+ <li><b>Cetak</b>: peta kotak dan lembar QR dicetak lewat layanan cetak Android (printer atau Simpan sebagai PDF).</li>
+ <li><b>Tombol kembali</b> menutup layar yang terbuka satu per satu: kotak › unit › lab.</li>
+ <li>Cetak label lewat Bluetooth belum bisa; pakai Simpan gambar label atau Ekspor Excel untuk Niimbot.</li>
+</ul>
+
+<h2 id="laptop">CryoPeta di laptop</h2>
+<p>Di layar lebar, beranda menampilkan ringkasan lab: jumlah sampel, sampel di luar, kedaluwarsa, dan daftar unit. Peta 3D dan panel tampil berdampingan, dan kolom cari selalu ada di atas.</p>
+<figure class="lebar"><img src="img/32-laptop-beranda.jpg" alt=""><figcaption>Beranda di laptop.</figcaption></figure>
+<figure class="lebar"><img src="img/33-laptop-kotak.jpg" alt=""><figcaption>Kotak dan detail sampel di laptop.</figcaption></figure>
+<p>Laptop paling nyaman untuk mengisi template Excel, mengimpor data lab baru, mencetak lembar label QR, dan mencetak label Niimbot lewat Bluetooth dari Chrome.</p>
+
+<h2 id="masalah">Pemecahan masalah</h2>
+<table>
+ <tr><th>Masalah</th><th>Yang bisa dilakukan</th></tr>
+ <tr><td>Peta 3D berhenti atau HP terasa berat</td><td>Muat ulang halaman, atau nyalakan Mode ringan di Pengaturan › Tampilan.</td></tr>
+ <tr><td>Kamera tidak muncul saat scan</td><td>Izinkan kamera untuk CryoPeta di pengaturan browser/aplikasi. Tutup aplikasi lain yang memakai kamera. Buka CryoPeta lewat https atau aplikasi terpasang.</td></tr>
+ <tr><td>QR kotak: "Kotak tidak ada di perangkat ini"</td><td>Data lab belum ada di perangkat itu. Pulihkan cadangan atau sinkronkan data lab, lalu pindai lagi.</td></tr>
+ <tr><td>Data di Chrome dan aplikasi Android berbeda</td><td>Keduanya menyimpan data terpisah. Pindahkan dengan cadangan atau pakai Sinkron Google.</td></tr>
+ <tr><td>Printer Niimbot tidak tersambung</td><td>Bluetooth hanya jalan di Chrome Android/laptop. Di iPhone dan aplikasi Android pakai Simpan gambar label atau Ekspor Excel.</td></tr>
+ <tr><td>Uji koneksi sinkron gagal</td><td>Pastikan URL berakhiran /exec, deployment "jalankan sebagai saya" dan akses "siapa saja". Buat deployment baru setelah mengubah kode.</td></tr>
+ <tr><td>Pembaruan Android tidak terpasang</td><td>Izinkan "pasang aplikasi tak dikenal" untuk CryoPeta. Bila CryoPeta sebelumnya dipasang dari APK uji, hapus sekali lalu pasang APK rilis (pulihkan cadangan sesudahnya).</td></tr>
+ <tr><td>Lupa PIN reset</td><td>PIN hanya ada di perangkat itu. Buat cadangan, hapus data situs/aplikasi, lalu pulihkan cadangan.</td></tr>
+</table>
+
+<h2 id="istilah">Istilah</h2>
+<table>
+ <tr><th>Istilah</th><th>Arti</th></tr>
+ <tr><td>Unit</td><td>Freezer, kulkas, tangki nitrogen cair, atau meja kerja.</td></tr>
+ <tr><td>Rak / kanister</td><td>Tempat kotak di dalam unit. Tangki LN2 memakai kanister.</td></tr>
+ <tr><td>Kotak</td><td>Kotak cryo, plate, atau goblet straw berisi posisi tabung.</td></tr>
+ <tr><td>Posisi</td><td>Letak tabung di kotak: huruf baris + nomor kolom (A1).</td></tr>
+ <tr><td>Kode kotak</td><td>Kode unik kotak yang tersimpan di QR kotak.</td></tr>
+ <tr><td>Freeze-thawing</td><td>Berapa kali sampel dikeluarkan dari freezer lalu dibekukan lagi.</td></tr>
+ <tr><td>Sampel di luar</td><td>Sampel yang sedang diambil dan belum dikembalikan.</td></tr>
+ <tr><td>Cadangan</td><td>File .json berisi semua data CryoPeta di perangkat.</td></tr>
+ <tr><td>APK</td><td>Berkas pemasang aplikasi Android.</td></tr>
+</table>
+<p style="margin-top:40px;color:var(--mut);font-size:13px">Manual CryoPeta · versi aplikasi 0.22.0. Semua nama sampel, pemilik, dan lab di gambar adalah data contoh bawaan aplikasi.</p>
+</main>
+</body>
+</html>
