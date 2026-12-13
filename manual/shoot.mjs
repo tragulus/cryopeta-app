@@ -45,7 +45,8 @@ async function ctxPage({ phone = true, theme = 'light', android = false } = {}) 
 const wait = (p, ms = 900) => p.waitForTimeout(ms);
 async function shot(p, name, opt = {}) {
   try {
-    if (opt.at) { await p.evaluate(sel => { const e = document.querySelector(sel); if (e) e.scrollIntoView({ block: 'start' }); }, opt.at); }
+    if (opt.top) await p.evaluate(() => { window.scrollTo(0, 0); document.querySelectorAll('*').forEach(e => { if (e.scrollTop) e.scrollTop = 0; }); });
+    if (opt.at) { await p.evaluate(([sel, block]) => { const e = document.querySelector(sel); if (e) e.scrollIntoView({ block }); }, [opt.at, opt.block || 'start']); }
     await wait(p, opt.wait ?? 700);
     const file = path.join(IMG, name + '.jpg');
     if (opt.el) await p.locator(opt.el).first().screenshot({ path: file, type: 'jpeg', quality: 84 });
@@ -86,10 +87,10 @@ const closeAll = p => lab(p, () => { const L = __lab; for (const f of ['closeHom
   const B = await pickBox(p);
   say('kotak contoh: ' + JSON.stringify(B));
   await step('unit', () => lab(p, id => __lab.openUnit(id), B.unit));
-  await shot(p, '06-unit', { wait: 1500 });
+  await shot(p, '06-unit', { wait: 1500, top: true });
   await shot(p, '07-unit-panel', { at: '#panel' });
   await step('kotak', () => lab(p, id => __lab.openBox(id), B.box));
-  await shot(p, '08-kotak', { wait: 1500 });
+  await shot(p, '08-kotak', { wait: 1500, top: true });
   await shot(p, '09-kotak-panel', { at: '#panel' });
   await step('sampel', () => lab(p, pos => __lab.selectCell(pos), B.full));
   await shot(p, '10-sampel', { at: '#panel .card' });
@@ -123,7 +124,7 @@ const closeAll = p => lab(p, () => { const L = __lab; for (const f of ['closeHom
 
   for (const [k, n] of [['display', '21-set-tampilan'], ['user', '22-set-lab'], ['data', '23-set-data'], ['sync', '24-set-sinkron'], ['tools', '25-set-bantuan']]) {
     await step('set ' + k, () => lab(p, k => __lab.setTab(k), k));
-    await shot(p, n, k === 'sync' ? { at: '#set .gsteps' } : {});
+    await shot(p, n, k === 'sync' ? { at: '#set .gsteps', block: 'center' } : { top: true });
   }
   await step('tutup set', () => closeAll(p));
   await step('panduan', () => lab(p, () => __lab.showDoc('man')));
