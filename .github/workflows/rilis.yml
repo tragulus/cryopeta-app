@@ -6,7 +6,7 @@
 name: Rilis
 on:
   push:
-    paths-ignore: ['manual/img/**', 'manual/CryoPeta-Manual.pdf', 'manual/shoot-log.txt', 'situs/img/**', 'situs/shoot-log.txt']
+    paths-ignore: ['manual/img/**', 'manual/CryoPeta-Manual.pdf', 'manual/shoot-log.txt', 'situs/img/**', 'situs/pratinjau/**', 'situs/shoot-log.txt']
   workflow_dispatch:
 permissions:
   contents: write

@@ -201,6 +201,23 @@ await step('periksa situs', async () => {
   say('ok  semua gambar situs ada (' + names.length + ' x 2 bahasa + og)');
 });
 
+// ---------- Pratinjau halaman situs (untuk diperiksa, tidak dipakai situs) ----------
+await step('pratinjau situs', async () => {
+  const PV = path.join(DIR, 'pratinjau'); fs.mkdirSync(PV, { recursive: true });
+  for (const [nm, vp, dsf] of [['hp', { width: 390, height: 844 }, 2], ['laptop', { width: 1280, height: 800 }, 1]]) {
+    for (const q of ['', '?lang=en']) {
+      const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dsf });
+      const p = await ctx.newPage();
+      await p.goto(new URL('situs/' + q, APP).href, { waitUntil: 'networkidle' });
+      await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); });
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: path.join(PV, nm + (q ? '-en' : '') + '.jpg'), type: 'jpeg', quality: 70, fullPage: true });
+      say('ok  pratinjau ' + nm + (q ? '-en' : ''));
+      await ctx.close();
+    }
+  }
+});
+
 await browser.close();
 fs.writeFileSync(path.join(DIR, 'shoot-log.txt'), log.join('\n') + '\n');
 say(`selesai: ${fails.length} masalah`);
