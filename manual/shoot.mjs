@@ -78,6 +78,9 @@ const closeAll = p => lab(p, () => { const L = __lab; for (const f of ['closeHom
   await step('data contoh', () => clickText(p, 'Coba dengan data contoh'));
   await wait(p, 2500);
   await shot(p, '03-lab-3d', { wait: 1500 });
+  await step('laci', () => lab(p, () => __lab.openDrawer()));
+  await shot(p, '03b-laci', { wait: 900 });
+  await step('tutup laci', () => lab(p, () => __lab.closeDrawer()));
   await step('panel lab', async () => { await p.evaluate(() => { const c = document.querySelector('#panel'); if (c) c.scrollIntoView(); }); });
   await shot(p, '04-lab-panel', { at: '#panel' });
   await step('pilih lab', () => lab(p, () => __lab.showLaunch()));

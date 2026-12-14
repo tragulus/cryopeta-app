@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryoPeta · Peta penyimpanan dingin lab</title>
+<meta name="description" content="CryoPeta: peta freezer, rak, kotak, dan sampel lab dalam 3D. QR per kotak, label Niimbot, Excel, cadangan, dan sinkron Google Sheet. Android, iPhone, dan laptop.">
+<meta name="theme-color" content="#0b1b33">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tragulus.github.io/cryopeta-app/situs/">
+<link rel="icon" href="../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CryoPeta">
+<meta property="og:title" content="CryoPeta · Peta penyimpanan dingin lab">
+<meta property="og:description" content="Peta freezer, rak, kotak, dan sampel lab dalam 3D, dengan QR per kotak, label, Excel, dan sinkron Google Sheet.">
+<meta property="og:url" content="https://tragulus.github.io/cryopeta-app/situs/">
+<meta property="og:image" content="https://tragulus.github.io/cryopeta-app/situs/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CryoPeta di layar HP dengan peta 3D freezer lab">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<a class="lompat" href="#isi"><span lang="id">Langsung ke isi</span><span lang="en">Skip to content</span></a>
+
+<header class="top"><div class="wrap">
+  <a class="merek" href="#atas"><img src="../icon-192.png" alt="" width="32" height="32"><span>CryoPeta</span></a>
+  <nav aria-label="Menu">
+    <a href="#fitur"><span lang="id">Fitur</span><span lang="en">Features</span></a>
+    <a href="#mulai"><span lang="id">Cara mulai</span><span lang="en">Get started</span></a>
+    <a href="#manual">Manual</a>
+  </nav>
+  <button id="bahasa" class="bahasa" type="button" aria-label="Switch to English">English</button>
+</div></header>
+
+<main id="isi">
+<div class="hero" id="atas"><div class="wrap">
+  <div>
+    <span class="eyebrow">-80 °C · -20 °C · 4 °C · LN2</span>
+    <h1 lang="id">Peta penyimpanan dingin <em>lab Anda</em>.</h1>
+    <h1 lang="en">Your lab's <em>cold-storage</em> map.</h1>
+    <p class="lead" lang="id">CryoPeta mencatat letak setiap sampel: freezer, rak, kotak, sampai posisi tabung. Cari sampel tanpa membuka freezer lama-lama, pindai QR kotak untuk langsung melihat isinya, dan cetak label dari HP atau laptop.</p>
+    <p class="lead" lang="en">CryoPeta records where every sample is: freezer, rack, box, down to the tube position. Find samples without keeping the freezer door open, scan a box QR to see its contents at once, and print labels from your phone or laptop.</p>
+    <div class="cta">
+      <a class="btn btn-es" href="https://github.com/tragulus/cryopeta-app/releases/latest/download/cryopeta.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        <span lang="id">Unduh untuk Android</span><span lang="en">Download for Android</span>
+      </a>
+      <a class="btn btn-garis" href="https://tragulus.github.io/cryopeta-app/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+        <span lang="id">Buka aplikasi web</span><span lang="en">Open the web app</span>
+      </a>
+    </div>
+    <p class="meta" id="meta">Android 7.0 ke atas · tanpa akun · data tersimpan di perangkat Anda</p>
+    <p class="ios" lang="id">iPhone dan iPad: buka aplikasi web di Safari, lalu Bagikan › Tambah ke Layar Utama. Versi lama ada di <a href="https://github.com/tragulus/cryopeta-app/releases">semua rilis</a>.</p>
+    <p class="ios" lang="en">iPhone and iPad: open the web app in Safari, then Share › Add to Home Screen. Older versions are in <a href="https://github.com/tragulus/cryopeta-app/releases">all releases</a>.</p>
+  </div>
+  <div class="hp"><span class="shot"><img data-shot="hero-3d" src="img/hero-3d.jpg" width="780" height="1688" fetchpriority="high" onerror="shotErr(this)" alt="Peta 3D lab di CryoPeta: freezer, kulkas, dan tangki nitrogen cair dengan kartu unit di bawahnya" data-alt-en="CryoPeta's 3D lab map: freezers, fridges and liquid nitrogen tanks with unit cards below"></span></div>
+</div></div>
+
+<section id="fitur"><div class="wrap">
+  <h2 lang="id">Dari freezer sampai posisi tabung</h2>
+  <h2 lang="en">From freezer down to tube position</h2>
+  <p class="sub" lang="id">Dibuat untuk pekerjaan lab sehari-hari: menyimpan alikuot baru, mengambil sampel untuk percobaan, menempel label, dan berbagi data lab dengan rekan.</p>
+  <p class="sub" lang="en">Made for everyday lab work: storing new aliquots, taking samples out for an experiment, labelling boxes, and sharing lab data with colleagues.</p>
+
+  <div class="daftar-fitur">
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="unit" src="img/unit.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Freezer tegak terbuka dalam 3D dengan rak dan kotak" data-alt-en="An upright freezer opened in 3D with its racks and boxes"></span></div>
+      <div>
+        <span class="label" lang="id">Peta 3D</span><span class="label" lang="en">3D map</span>
+        <h3 lang="id">Lab tampil seperti aslinya</h3>
+        <h3 lang="en">Your lab, as it really is</h3>
+        <p lang="id">Setiap freezer, kulkas, tangki nitrogen cair, dan meja kerja menjadi unit di peta 3D. Ketuk unit untuk membuka pintunya, lihat rak, lalu ketuk kotak.</p>
+        <p lang="en">Every freezer, fridge, liquid nitrogen tank and workbench becomes a unit on the 3D map. Tap a unit to open its door, look at the racks, then tap a box.</p>
+        <ul lang="id"><li>Freezer tegak, chest, dan bawah meja; kulkas; tangki LN2 untuk kotak cryo atau kanister goblet straw.</li><li>Rak bisa punya beberapa baris ke belakang dan kotak bertumpuk.</li><li>HP lama? Mode ringan mematikan 3D; semua fitur tetap jalan lewat kartu dan peta kotak 2D.</li></ul>
+        <ul lang="en"><li>Upright, chest and under-bench freezers; fridges; LN2 tanks for cryo boxes or straw goblet canisters.</li><li>Racks can hold several rows of boxes front to back, and boxes can be stacked.</li><li>Older phone? Light mode turns 3D off; every feature still works through cards and the 2D box map.</li></ul>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="kotak" src="img/kotak.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Peta kotak dengan posisi tabung berwarna dan detail sampel terpilih" data-alt-en="Box map with coloured tube positions and the selected sample's details"></span></div>
+      <div>
+        <span class="label" lang="id">Kotak dan sampel</span><span class="label" lang="en">Boxes and samples</span>
+        <h3 lang="id">Peta kotak dan catatan setiap tabung</h3>
+        <h3 lang="en">Box map and a record for every tube</h3>
+        <p lang="id">Kotak 9×9, 10×10, 5×5, plate 96 sumur, goblet straw, atau ukuran sendiri. Warna posisi mengikuti jenis sampel; tabung yang sedang diambil tampil bergaris, yang kedaluwarsa ditandai oranye.</p>
+        <p lang="en">9×9, 10×10 and 5×5 boxes, 96-well plates, straw goblets or a custom size. Position colours follow the sample type; tubes that are out show striped, expired ones are marked orange.</p>
+        <ul lang="id"><li>Nama, jenis, pemilik, tanggal, kedaluwarsa, volume, hitungan freeze-thawing, catatan, dan kolom tambahan milik lab.</li><li>Ambil, Kembalikan, Pindahkan, dan Catat pemakaian volume.</li><li>Isi beberapa alikuot sekaligus dengan Jumlah tabung.</li></ul>
+        <ul lang="en"><li>Name, type, owner, dates, expiry, volume, freeze-thaw count, notes and the lab's own extra columns.</li><li>Take out, Return, Move and Log usage of volume.</li><li>Add several aliquots at once with Number of tubes.</li></ul>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="siapkan" src="img/siapkan.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Langkah Siapkan sampel: memilih jenis sampel" data-alt-en="Prepare samples step: choosing the sample type"></span></div>
+      <div>
+        <span class="label" lang="id">Siapkan sampel</span><span class="label" lang="en">Prepare samples</span>
+        <h3 lang="id">Sampel baru dicatat langkah demi langkah</h3>
+        <h3 lang="en">New samples recorded step by step</h3>
+        <p lang="id">Dari meja kerja: pilih jenis sampel, ukuran tabung, jumlah tabung dan nama dasar (diberi nomor otomatis, misalnya Serum-01, Serum-02), lalu kotak baru atau kotak yang masih ada tempat.</p>
+        <p lang="en">From the bench: choose the sample type, tube size, number of tubes and a base name (numbered automatically, for example Serum-01, Serum-02), then a new box or a box with free space.</p>
+        <ul lang="id"><li>Simpan ke freezer atau biarkan dulu di meja kerja.</li><li>Langsung cetak label atau peta kotak setelah selesai.</li><li>Daftar Sampel di luar menunjukkan semua sampel yang sedang diambil.</li></ul>
+        <ul lang="en"><li>Store in a freezer or keep them on the bench for now.</li><li>Print labels or the box map right after.</li><li>The Samples out list shows every sample currently taken out.</li></ul>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="qr" src="img/qr.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Label QR kotak berisi nama kotak, lokasi, dan kode kotak" data-alt-en="Box QR label with box name, location and box code"></span></div>
+      <div>
+        <span class="label" lang="id">QR kotak</span><span class="label" lang="en">Box QR</span>
+        <h3 lang="id">Pindai kotak, isinya langsung terbuka</h3>
+        <h3 lang="en">Scan a box and its contents open</h3>
+        <p lang="id">Setiap kotak punya kode unik yang tetap sama walau kotak diganti nama atau dipindah rak. Tempel label QR di sisi kotak, lalu pindai dengan Scan QR di CryoPeta atau dengan kamera HP.</p>
+        <p lang="en">Every box has a unique code that stays the same when the box is renamed or moved to another rack. Stick the QR label on the box, then scan it with Scan QR in CryoPeta or with the phone camera.</p>
+        <ul lang="id"><li>QR label tabung membuka kotak dan posisi sampel itu.</li><li>QR kotak hanya berisi kode kotak, bukan data sampel. Tanpa data lab Anda, orang lain tidak bisa melihat isi kotak.</li></ul>
+        <ul lang="en"><li>A tube label QR opens that sample's box and position.</li><li>A box QR holds only the box code, not sample data. Without your lab's data, nobody else can see what is inside.</li></ul>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="label" src="img/label.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Pratinjau label tabung untuk printer label" data-alt-en="Tube label preview for a label printer"></span></div>
+      <div>
+        <span class="label" lang="id">Label dan cetak</span><span class="label" lang="en">Labels and printing</span>
+        <h3 lang="id">Label tabung, label kotak, dan lembar A4</h3>
+        <h3 lang="en">Tube labels, box labels and A4 sheets</h3>
+        <p lang="id">Pilih ukuran label, jumlah per sampel, dan pakai QR atau tidak. Cetak langsung ke printer Niimbot lewat Bluetooth dari Chrome di Android atau laptop, atau simpan gambar label dan ekspor Excel untuk aplikasi Niimbot.</p>
+        <p lang="en">Pick the label size, how many per sample, and whether to include a QR. Print straight to a Niimbot printer over Bluetooth from Chrome on Android or a laptop, or save label images and export Excel for the Niimbot app.</p>
+        <ul lang="id"><li>Lembar A4 label QR untuk semua kotak di satu unit atau satu lab.</li><li>Peta kotak siap cetak dengan QR kotak dan daftar sampel bernomor, untuk pintu freezer atau map lab.</li></ul>
+        <ul lang="en"><li>A4 sheets of QR labels for every box in a unit or a whole lab.</li><li>Printable box maps with the box QR and a numbered sample list, for the freezer door or the lab binder.</li></ul>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="cari" src="img/cari.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Hasil pencarian sampel dengan lokasi lengkap" data-alt-en="Sample search results with the full location"></span></div>
+      <div>
+        <span class="label" lang="id">Cari dan pengingat</span><span class="label" lang="en">Search and alerts</span>
+        <h3 lang="id">Temukan sampel dalam beberapa detik</h3>
+        <h3 lang="en">Find a sample in seconds</h3>
+        <p lang="id">Ketik nama, jenis, pemilik, atau catatan. Saring per lab, jenis, pemilik, atau kedaluwarsa. Setiap hasil menunjukkan lokasi lengkap: unit › rak › kotak › posisi.</p>
+        <p lang="en">Type a name, type, owner or note. Filter by lab, type, owner or expiry. Every result shows the full location: unit › rack › box › position.</p>
+        <ul lang="id"><li>Pengingat untuk sampel kedaluwarsa dan sampel yang sudah lebih dari 4 jam di luar freezer.</li><li>Pencarian di layar Pilih lab mencari di semua lab sekaligus.</li></ul>
+        <ul lang="en"><li>Alerts for expired samples and samples out of the freezer for more than 4 hours.</li><li>The search on the Choose lab screen looks through all labs at once.</li></ul>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="data" src="img/data.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Pengaturan Data: template Excel, impor, ekspor, dan cadangan" data-alt-en="Data settings: Excel templates, import, export and backup"></span></div>
+      <div>
+        <span class="label" lang="id">Excel dan cadangan</span><span class="label" lang="en">Excel and backup</span>
+        <h3 lang="id">Isi dari Excel, simpan cadangan di Drive</h3>
+        <h3 lang="en">Fill from Excel, back up to Drive</h3>
+        <p lang="id">Template Excel dengan tab Petunjuk memudahkan memindahkan data lab yang sudah ada. Saat impor, unit, rak, dan kotak yang belum ada dibuat otomatis. Ekspor memakai format yang sama, jadi bisa diedit lalu diimpor lagi.</p>
+        <p lang="en">Excel templates with an Instructions tab make it easy to bring in existing lab records. On import, missing units, racks and boxes are created automatically. Export uses the same layout, so you can edit and import again.</p>
+        <ul lang="id"><li>Cadangan berisi semua lab di perangkat, termasuk kode kotak dan riwayat. Simpan ke Google Drive dari menu bagikan.</li><li>Pindah perangkat: Pulihkan cadangan, dan label QR yang sudah ditempel tetap berlaku.</li></ul>
+        <ul lang="en"><li>A backup holds every lab on the device, including box codes and history. Save it to Google Drive from the share menu.</li><li>Changing devices: Restore a backup, and the QR labels already on your boxes keep working.</li></ul>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="sinkron" src="img/sinkron.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="Pengaturan Sinkron Google dengan tiga langkah penyiapan" data-alt-en="Google sync settings with the three setup steps"></span></div>
+      <div>
+        <span class="label" lang="id">Sinkron Google</span><span class="label" lang="en">Google sync</span>
+        <h3 lang="id">Satu data lab untuk semua HP dan laptop</h3>
+        <h3 lang="en">One set of lab data for every phone and laptop</h3>
+        <p lang="id">Sinkron Google menyimpan data lab di Google Sheet milik lab sendiri lewat Google Apps Script, sehingga beberapa perangkat memakai data yang sama. Penyiapannya sekali, dipandu langkah 1, 2, 3 di Pengaturan › Sinkron.</p>
+        <p lang="en">Google sync keeps the lab's data in the lab's own Google Sheet through Google Apps Script, so several devices share the same data. Setup is done once, guided by steps 1, 2, 3 in Settings › Sync.</p>
+        <p class="catatan" lang="id">Bila dua perangkat mengubah data pada waktu yang sama, versi yang terakhir disimpan yang dipakai; tidak ada penggabungan per sampel.</p>
+        <p class="catatan" lang="en">If two devices change data at the same time, the most recently saved version wins; there is no per-sample merge.</p>
+      </div>
+    </article>
+
+    <article class="fitur muncul">
+      <div class="hp"><span class="shot"><img data-shot="gelap" src="img/gelap.jpg" width="780" height="1688" loading="lazy" decoding="async" onerror="shotErr(this)" alt="CryoPeta dengan tema gelap" data-alt-en="CryoPeta in the dark theme"></span></div>
+      <div>
+        <span class="label" lang="id">Tampilan</span><span class="label" lang="en">Appearance</span>
+        <h3 lang="id">Terang, gelap, dua bahasa</h3>
+        <h3 lang="en">Light, dark, two languages</h3>
+        <p lang="id">Tema terang, gelap, atau otomatis mengikuti perangkat, dengan beberapa pilihan warna aplikasi. Antarmuka tersedia dalam Bahasa Indonesia dan English; nama yang Anda ketik tidak ikut diterjemahkan.</p>
+        <p lang="en">Light, dark or automatic theme following the device, with a choice of app colours. The interface comes in Bahasa Indonesia and English; names you type are never translated.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="alt" aria-labelledby="juga-id"><div class="wrap">
+  <h2 id="juga-id"><span lang="id">Juga ada</span><span lang="en">Also included</span></h2>
+  <p class="sub" lang="id">Hal-hal kecil yang menjaga data lab tetap rapi.</p>
+  <p class="sub" lang="en">Small things that keep lab records tidy.</p>
+  <div class="grid">
+    <div class="card muncul"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3 lang="id">Riwayat dan urungkan</h3><h3 lang="en">History and undo</h3>
+      <p lang="id">Siapa menyimpan, mengambil, mengembalikan, atau memindahkan sampel, dan kapan. Setiap perubahan bisa diurungkan sesaat setelahnya.</p>
+      <p lang="en">Who stored, took out, returned or moved a sample, and when. Every change can be undone right after.</p></div>
+    <div class="card muncul"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3 lang="id">PIN untuk reset data</h3><h3 lang="en">PIN for data reset</h3>
+      <p lang="id">Mengosongkan lab atau menghapus data hanya bisa dengan PIN 4 sampai 8 angka yang tersimpan di perangkat itu.</p>
+      <p lang="en">Clearing a lab or deleting data needs a 4 to 8 digit PIN kept on that device.</p></div>
+    <div class="card muncul"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></div>
+      <h3 lang="id">Jalan tanpa internet</h3><h3 lang="en">Works offline</h3>
+      <p lang="id">Setelah dibuka sekali, CryoPeta tetap bisa dipakai tanpa sinyal, misalnya di ruang freezer yang sinyalnya lemah.</p>
+      <p lang="en">Once opened, CryoPeta keeps working without a connection, for example in a freezer room with poor signal.</p></div>
+    <div class="card muncul"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg></div>
+      <h3 lang="id">Banyak lab, satu perangkat</h3><h3 lang="en">Many labs, one device</h3>
+      <p lang="id">Simpan beberapa lab di satu HP atau laptop, masing-masing dengan nama dan logonya.</p>
+      <p lang="en">Keep several labs on one phone or laptop, each with its own name and logo.</p></div>
+    <div class="card muncul"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+      <h3 lang="id">Jenis sampel dan kolom sendiri</h3><h3 lang="en">Your own types and columns</h3>
+      <p lang="id">Atur jenis sampel dan warnanya, lalu tambah kolom seperti Proyek atau Passage (teks, angka, tanggal, atau pilihan).</p>
+      <p lang="en">Set up sample types and colours, then add columns such as Project or Passage (text, number, date or choice).</p></div>
+    <div class="card muncul"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <h3 lang="id">HP, tablet, laptop</h3><h3 lang="en">Phone, tablet, laptop</h3>
+      <p lang="id">Aplikasi Android yang memperbarui dirinya sendiri, atau aplikasi web di iPhone, iPad, Windows, Mac, dan Linux.</p>
+      <p lang="en">An Android app that updates itself, or the web app on iPhone, iPad, Windows, Mac and Linux.</p></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="laptop-judul"><div class="wrap">
+  <div class="laptop-teks">
+    <h2 id="laptop-judul"><span lang="id">Di laptop, berdampingan</span><span lang="en">On a laptop, side by side</span></h2>
+    <p class="sub" lang="id">Di layar lebar, peta dan panel detail tampil berdampingan dan kolom cari selalu ada di bilah atas. Paling nyaman untuk mengisi template Excel, mencetak lembar label QR, dan mencetak label Niimbot dari Chrome.</p>
+    <p class="sub" lang="en">On a wide screen the map and the detail panel sit side by side, with search always in the top bar. Best for filling Excel templates, printing QR label sheets and printing Niimbot labels from Chrome.</p>
+  </div>
+  <div class="laptop muncul">
+    <div class="layar"><span class="shot"><img data-shot="laptop" src="img/laptop.jpg" width="1440" height="900" loading="lazy" decoding="async" onerror="shotErr(this)" alt="CryoPeta di laptop: peta kotak dan detail sampel berdampingan" data-alt-en="CryoPeta on a laptop: box map and sample details side by side"></span></div>
+    <div class="alas"></div>
+  </div>
+</div></section>
+
+<section id="mulai" class="gelap"><div class="wrap">
+  <h2 lang="id">Cara mulai</h2><h2 lang="en">Get started</h2>
+  <p class="sub" lang="id">Tiga langkah, tanpa membuat akun.</p>
+  <p class="sub" lang="en">Three steps, no account needed.</p>
+  <ol class="langkah">
+    <li lang="id"><b>Pasang</b><span>Android: <a href="https://github.com/tragulus/cryopeta-app/releases/latest/download/cryopeta.apk">unduh APK</a>, buka, lalu Pasang (izinkan pemasangan dari sumber ini bila diminta). iPhone/iPad: Safari › Bagikan › Tambah ke Layar Utama. Laptop: buka di Chrome atau Edge.</span></li>
+    <li lang="en"><b>Install</b><span>Android: <a href="https://github.com/tragulus/cryopeta-app/releases/latest/download/cryopeta.apk">download the APK</a>, open it, then Install (allow installs from this source if asked). iPhone/iPad: Safari › Share › Add to Home Screen. Laptop: open it in Chrome or Edge.</span></li>
+    <li lang="id"><b>Buat lab</b><span>Isi nama lab, nama Anda, dan warna, lalu tambah freezer pertama atau isi dari Excel. Ingin melihat dulu? Pilih Coba dengan data contoh.</span></li>
+    <li lang="en"><b>Create a lab</b><span>Enter the lab name, your name and a colour, then add the first freezer or fill it from Excel. Want a look first? Choose Try with sample data.</span></li>
+    <li lang="id"><b>Tempel label, jaga cadangan</b><span>Cetak label QR kotak dan tempelkan. Buat cadangan ke Drive secara berkala, atau pasang Sinkron Google untuk seluruh lab.</span></li>
+    <li lang="en"><b>Label boxes, keep backups</b><span>Print box QR labels and stick them on. Back up to Drive regularly, or set up Google sync for the whole lab.</span></li>
+  </ol>
+</div></section>
+
+<section id="manual"><div class="wrap">
+  <div class="manual muncul">
+    <div>
+      <h2 lang="id">Manual lengkap</h2><h2 lang="en">Full manual</h2>
+      <p lang="id">Semua bab, dari memasang sampai pemecahan masalah, dengan gambar. Tersedia di web dan sebagai PDF untuk dicetak.</p>
+      <p lang="en">Every chapter, from installing to troubleshooting, with pictures. Available on the web and as a printable PDF (in Indonesian).</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-es" href="https://tragulus.github.io/cryopeta-app/manual/"><span lang="id">Baca manual</span><span lang="en">Read the manual</span></a>
+      <a class="btn btn-garis" href="https://tragulus.github.io/cryopeta-app/manual/CryoPeta-Manual.pdf"><span lang="id">Unduh PDF</span><span lang="en">Download PDF</span></a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>CryoPeta</b> · <span lang="id">oleh</span><span lang="en">by</span> Tragulus</span>
+  <span id="versi" hidden></span>
+  <a href="https://github.com/tragulus/cryopeta-app/releases"><span lang="id">Semua rilis</span><span lang="en">All releases</span></a>
+  <a href="https://tragulus.github.io/cryopeta-app/manual/">Manual</a>
+  <a href="https://tragulus.github.io/cryopeta-app/"><span lang="id">Aplikasi web</span><span lang="en">Web app</span></a>
+</div></footer>
+</body>
+</html>
