@@ -209,8 +209,14 @@ await step('pratinjau situs', async () => {
       const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dsf });
       const p = await ctx.newPage();
       await p.goto(new URL('situs/' + q, APP).href, { waitUntil: 'networkidle' });
-      await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); });
-      await p.waitForTimeout(600);
+      await p.evaluate(async () => {
+        document.querySelectorAll('.muncul').forEach(e => e.classList.add('tampak'));
+        document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; });
+        const h = document.querySelector('header.top'); if (h) h.style.position = 'relative';
+        const st = document.createElement('style'); st.textContent = '*{transition:none!important;animation:none!important}'; document.head.appendChild(st);
+        await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+      });
+      await p.waitForTimeout(800);
       await p.screenshot({ path: path.join(PV, nm + (q ? '-en' : '') + '.jpg'), type: 'jpeg', quality: 70, fullPage: true });
       say('ok  pratinjau ' + nm + (q ? '-en' : ''));
       await ctx.close();
