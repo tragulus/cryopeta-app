@@ -1,0 +1,32 @@
+ok  hero-3d
+ok  laci
+id kotak contoh: {"unit":"svyv2n5k","box":"7jevtct4","full":"A3","empty":"B6"}
+ok  unit
+ok  kotak
+ok  label
+ok  qr
+ok  siapkan
+ok  cari
+ok  data
+ok  sinkron
+ok  gelap
+ok  laptop
+ok  hero-3d-en
+ok  laci-en
+en kotak contoh: {"unit":"ohf75ayp","box":"yap7gfbg","full":"A3","empty":"B6"}
+ok  unit-en
+ok  kotak-en
+ok  label-en
+ok  qr-en
+ok  siapkan-en
+ok  cari-en
+ok  data-en
+ok  sinkron-en
+ok  gelap-en
+ok  laptop-en
+ok  og
+ok  semua gambar situs ada (11 x 2 bahasa + og)
+ok  pratinjau hp
+ok  pratinjau hp-en
+ok  pratinjau laptop
+ok  pratinjau laptop-en
