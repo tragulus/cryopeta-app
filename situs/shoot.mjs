@@ -203,7 +203,7 @@ await step('periksa situs', async () => {
 
 // ---------- Pratinjau halaman situs (untuk diperiksa, tidak dipakai situs) ----------
 await step('pratinjau situs', async () => {
-  const PV = path.join(DIR, 'pratinjau'); fs.mkdirSync(PV, { recursive: true });
+  const PV = path.join(DIR, 'pratinjau'); fs.rmSync(PV, { recursive: true, force: true }); fs.mkdirSync(PV, { recursive: true });
   for (const [nm, vp, dsf] of [['hp', { width: 390, height: 844 }, 2], ['laptop', { width: 1280, height: 800 }, 1]]) {
     for (const q of ['', '?lang=en']) {
       const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dsf });
@@ -217,7 +217,13 @@ await step('pratinjau situs', async () => {
         await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
       });
       await p.waitForTimeout(800);
-      await p.screenshot({ path: path.join(PV, nm + (q ? '-en' : '') + '.jpg'), type: 'jpeg', quality: 70, fullPage: true });
+      const H = await p.evaluate(() => document.documentElement.scrollHeight);
+      let k = 0;
+      for (let y = 0; y < H && k < 30; y += vp.height, k++) {
+        await p.evaluate(yy => window.scrollTo(0, yy), y);
+        await p.waitForTimeout(250);
+        await p.screenshot({ path: path.join(PV, nm + (q ? '-en' : '') + '-' + String(k + 1).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 70 });
+      }
       say('ok  pratinjau ' + nm + (q ? '-en' : ''));
       await ctx.close();
     }
