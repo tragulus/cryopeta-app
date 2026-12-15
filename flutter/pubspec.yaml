@@ -1,7 +1,7 @@
 name: cryopeta
 description: CryoPeta, peta penyimpanan beku lab (freezer, rak, kotak, sampel).
 publish_to: 'none'
-version: 0.23.0+2300
+version: 0.24.2+2402
 
 environment:
   sdk: ^3.6.0

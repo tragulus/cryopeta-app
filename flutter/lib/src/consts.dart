@@ -123,7 +123,7 @@ const List<List<String>> labelSizes = [
   ['50x15', '50 × 15 mm'],
 ];
 
-const String appVersion = '0.23.0';
+const String appVersion = '0.24.2';
 
 class ChangeEntry {
   final String ver, date;
@@ -132,6 +132,15 @@ class ChangeEntry {
 }
 
 const List<ChangeEntry> changelog = [
+  ChangeEntry('0.24.2', '15 Des 2026', [
+    'Sinkron Google sekarang per item: banyak pengguna bisa bekerja bersamaan di kotak berbeda tanpa saling menimpa.',
+    'Riwayat perubahan tercatat siapa dan kapan; server menyimpan backup harian 30 hari yang bisa dipulihkan dari Pengaturan › Sinkron.',
+    'Sesudah memperbarui, salin ulang kode Google Script dan terapkan deployment baru agar sinkron per item aktif.',
+  ], [
+    'Google sync is now per item: many users can work at the same time in different boxes without overwriting each other.',
+    'Changes are recorded with who and when; the server keeps 30 daily backups restorable from Settings › Sync.',
+    'After updating, copy the Google Script code again and deploy a new version to activate per-item sync.',
+  ]),
   ChangeEntry('0.23.0', '13 Des 2026', [
     'Aplikasi Android dibuat ulang sebagai aplikasi asli: lebih cepat, tampilan rapi di terang dan gelap, menu bawah Penyimpanan, Cari, Sampel, Pengaturan.',
     'Data, cadangan, dan sinkron Google tetap sama dengan versi web, jadi bisa dipakai bergantian dengan iPhone.',

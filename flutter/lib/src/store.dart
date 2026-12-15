@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'i18n.dart';
+import 'item_sync.dart';
 import 'model.dart';
 import 'normalize.dart';
 import 'platform.dart' as plat;
@@ -153,9 +154,11 @@ class Store extends ChangeNotifier {
 
   /// Ubah data lab aktif, catat di riwayat, simpan, dan tawarkan urungkan.
   void mutate(String msg, void Function() fn, {bool toast = true}) {
-    _undo.add(jsonEncode(lab.m));
+    final before = jsonEncode(lab.m);
+    _undo.add(before);
     if (_undo.length > 30) _undo.removeAt(0);
     fn();
+    stampChanges({'labs': [jsonDecode(before)]}, db, DateTime.now().millisecondsSinceEpoch, user);
     final log = lab.log;
     log.insert(0, <String, dynamic>{
       't': DateTime.now().millisecondsSinceEpoch,
@@ -176,7 +179,9 @@ class Store extends ChangeNotifier {
     final l = (db['labs'] as List);
     final i = l.indexWhere((x) => x['id'] == p['id']);
     if (i < 0) return;
+    final beforeUndo = jsonEncode(db);
     l[i] = p;
+    stampChanges(jsonDecode(beforeUndo) as J, db, DateTime.now().millisecondsSinceEpoch, user);
     (p['log'] as List).insert(0, <String, dynamic>{'t': DateTime.now().millisecondsSinceEpoch, 'm': 'Perubahan terakhir dibatalkan'});
     save();
     notifyListeners();
