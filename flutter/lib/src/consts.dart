@@ -123,7 +123,7 @@ const List<List<String>> labelSizes = [
   ['50x15', '50 × 15 mm'],
 ];
 
-const String appVersion = '0.24.2';
+const String appVersion = '0.24.3';
 
 class ChangeEntry {
   final String ver, date;
@@ -132,7 +132,7 @@ class ChangeEntry {
 }
 
 const List<ChangeEntry> changelog = [
-  ChangeEntry('0.24.2', '15 Des 2026', [
+  ChangeEntry('0.24.3', '15 Des 2026', [
     'Sinkron Google sekarang per item: banyak pengguna bisa bekerja bersamaan di kotak berbeda tanpa saling menimpa.',
     'Riwayat perubahan tercatat siapa dan kapan; server menyimpan backup harian 30 hari yang bisa dipulihkan dari Pengaturan › Sinkron.',
     'Sesudah memperbarui, salin ulang kode Google Script dan terapkan deployment baru agar sinkron per item aktif.',
