@@ -749,10 +749,43 @@ class _SyncTabState extends State<_SyncTab> {
             ),
             if (busy) const LinearProgressIndicator(),
             Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 8), child: Text(gsync.statusText(), style: const TextStyle(fontWeight: FontWeight.w600))),
+            if (gsync.url.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Wrap(spacing: 8, runSpacing: 8, children: [
+                  OutlinedButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () => _run(() async {
+                              final dates = await gsync.backups();
+                              if (!context.mounted) return;
+                              if (dates.isEmpty) {
+                                showToast(tr('Belum ada backup di server. Backup dibuat otomatis saat sinkron.'));
+                                return;
+                              }
+                              final pick = await showDialog<String>(
+                                context: context,
+                                builder: (c) => SimpleDialog(
+                                  title: Text(tr('Pulihkan backup')),
+                                  children: [
+                                    for (final d in dates)
+                                      SimpleDialogOption(onPressed: () => Navigator.pop(c, d), child: Text(d)),
+                                  ],
+                                ),
+                              );
+                              if (pick == null) return;
+                              await gsync.restoreBackup(pick);
+                              showToast(tr('Dipulihkan dari backup {d}.', {'d': pick}));
+                            }),
+                    icon: const Icon(Icons.restore),
+                    label: Text(tr('Pulihkan backup server')),
+                  ),
+                ]),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
               child: Text(
-                tr('Data disimpan di Google Sheet milik Anda. Bila dua perangkat mengubah data, versi yang terakhir diubah yang dipakai.'),
+                tr('Data disimpan di Google Sheet milik Anda dan digabung per item: banyak pengguna bisa bekerja bersamaan di kotak berbeda. Riwayat perubahan tercatat, dan server menyimpan backup harian (30 hari) yang bisa dipulihkan di bawah. Sesudah memperbarui aplikasi, salin ulang kode Google Script (langkah 1) dan terapkan deployment baru agar sinkron per item aktif.'),
                 style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
               ),
             ),

@@ -1,11 +1,13 @@
-// Sinkron Google: aplikasi <-> web app Apps Script milik pengguna. Versi terakhir menang (timestamp).
-// Protokol sama dengan versi web: POST text/plain {action:'sync',ts,db:{v:2,labs}}.
+// Sinkron Google per item: tiap lab/unit/rak/kotak/sampel digabung sendiri di
+// server (terbaru menang per item), jadi banyak pengguna bisa bekerja bersamaan
+// di kotak berbeda. Protokol: POST text/plain {action:'sync2',user,items}.
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
 import 'i18n.dart';
+import 'item_sync.dart';
 import 'model.dart';
 import 'store.dart';
 import 'util.dart';
@@ -51,6 +53,56 @@ class GSync {
     store.touch();
   }
 
+
+  Future<dynamic> _post(Map<String, dynamic> payload) async {
+    final req = http.Request('POST', Uri.parse(url))
+      ..headers['Content-Type'] = 'text/plain;charset=utf-8'
+      ..body = jsonEncode(payload)
+      ..followRedirects = false;
+    final c = http.Client();
+    try {
+      var sr = await c.send(req).timeout(const Duration(seconds: 60));
+      var hops = 0;
+      while (sr.isRedirect && sr.headers['location'] != null && hops < 5) {
+        sr = await c.send(http.Request('GET', Uri.parse(sr.headers['location']!)))
+            .timeout(const Duration(seconds: 60));
+        hops++;
+      }
+      final r = await _json(await http.Response.fromStream(sr));
+      if (r is! Map || r['ok'] != true) {
+        throw Exception((r is Map ? r['error'] : null) ?? 'jawaban tidak dikenali');
+      }
+      return r;
+    } finally {
+      c.close();
+    }
+  }
+
+  /// Daftar tanggal snapshot backup harian di server.
+  Future<List<String>> backups() async {
+    final r = await _post({'action': 'backups'});
+    return ((r['dates'] as List?) ?? []).map((e) => '$e').toList();
+  }
+
+  /// Pulihkan snapshot backup tanggal tertentu (yyyy-MM-dd) dari server.
+  Future<void> restoreBackup(String date) async {
+    final r = await _post({'action': 'restore', 'date': date, 'user': store.user});
+    _applyItems(r);
+  }
+
+  void _applyItems(dynamic r) {
+    final items = ((r['items'] as List?) ?? [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+    if (items.isEmpty) return;
+    final merged = mergeItems(flattenDb(store.db), items);
+    final d = rebuildDb(merged, cur: '${store.db['cur'] ?? ''}');
+    if ((d['labs'] as List).isEmpty) return;
+    mergeLogs(d, store.db);
+    store.replaceDb(d, sync: false);
+  }
+
   void queue() {
     if (url.isEmpty) return;
     _t?.cancel();
@@ -65,48 +117,16 @@ class GSync {
     status = tr('Menyinkronkan ke Google…');
     store.touch();
     try {
-      final body = jsonEncode({
-        'action': 'sync',
-        'ts': ts,
-        'db': {'v': 2, 'labs': store.db['labs']},
+      final r = await _post({
+        'action': 'sync2',
+        'user': store.user,
+        'items': flattenDb(store.db),
       });
-      final req = http.Request('POST', Uri.parse(u))
-        ..headers['Content-Type'] = 'text/plain;charset=utf-8'
-        ..body = body
-        ..followRedirects = false;
-      // Apps Script menjawab POST dengan pengalihan 302 ke googleusercontent; ikuti dengan GET.
-      final c = http.Client();
-      http.Response res;
-      try {
-        var sr = await c.send(req).timeout(const Duration(seconds: 60));
-        var hops = 0;
-        while (sr.isRedirect && sr.headers['location'] != null && hops < 5) {
-          final loc = Uri.parse(sr.headers['location']!);
-          sr = await c.send(http.Request('GET', loc)).timeout(const Duration(seconds: 60));
-          hops++;
-        }
-        res = await http.Response.fromStream(sr);
-      } finally {
-        c.close();
-      }
-      final r = await _json(res);
-      if (r is! Map || r['ok'] != true) throw Exception((r is Map ? r['error'] : null) ?? 'jawaban tidak dikenali');
-      String? msg;
-      final rdb = r['db'];
-      if (r['newer'] == true && rdb is Map && rdb['labs'] is List && (rdb['labs'] as List).isNotEmpty) {
-        final d = Store.parseDb(rdb);
-        if (d != null) {
-          final cur = store.db['cur'];
-          if ((d['labs'] as List).any((l) => l['id'] == cur)) d['cur'] = cur;
-          if ((d['cur'] as String).isEmpty) d['cur'] = (d['labs'] as List).first['id'];
-          store.replaceDb(d, sync: false);
-          await store.prefs.setString(K.gsTs, '${r['ts'] ?? DateTime.now().millisecondsSinceEpoch}');
-          msg = tr('Data yang lebih baru dari Google dimuat.');
-        }
-      }
+      _applyItems(r);
+      await store.prefs.setString(K.gsTs, '${r['ts'] ?? DateTime.now().millisecondsSinceEpoch}');
       await store.prefs.setString(K.gsLast, '${DateTime.now().millisecondsSinceEpoch}');
       status = tr('Tersinkron ke Google');
-      return manual ? (msg ?? tr('Sudah tersinkron ke Google.')) : msg;
+      return manual ? tr('Sudah tersinkron ke Google.') : null;
     } catch (e) {
       status = tr('Sinkron Google gagal');
       return manual ? tr('Sinkron gagal: {e}', {'e': '$e'.replaceFirst('Exception: ', '')}) : null;
