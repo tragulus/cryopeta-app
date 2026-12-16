@@ -36,15 +36,15 @@ expect(await p.evaluate(() => window.__updH.includes(24)), 'jam cek pembaruan di
 await p.reload({ waitUntil: 'load' }); await sleep(5000);
 expect(posts === 1 && pings === 1, `buka lagi tanpa perubahan: hanya ping (post ${posts}, ping ${pings})`);
 
-await p.evaluate(() => mutate('uji 1', () => { S.lab = S.lab + ' a' }));
+await p.evaluate(() => mutate('uji 1', () => {}));
 await sleep(2000);
 expect(posts === 1, `perubahan: belum dikirim sebelum jeda (post ${posts})`);
-await p.evaluate(() => mutate('uji 2', () => { S.lab = S.lab + ' b' }));
+await p.evaluate(() => mutate('uji 2', () => {}));
 await sleep(7000);
 expect(posts === 2, `perubahan beruntun: satu kiriman sesudah jeda 5 dtk (post ${posts})`);
 expect(await p.evaluate(() => localStorage.getItem('cryopeta.gsync.dirty')) === null, 'tanda perubahan dihapus sesudah sinkron');
 
-await p.evaluate(() => mutate('uji 3', () => { S.lab = S.lab + ' c' }));
+await p.evaluate(() => mutate('uji 3', () => {}));
 await p.evaluate(() => cryoLife(0)); await sleep(2500);
 expect(posts === 3, `tutup aplikasi: perubahan langsung dikirim (post ${posts})`);
 const pb = pings;
@@ -59,7 +59,7 @@ const g1 = pings, p1 = posts;
 await sleep(65000);
 expect(posts === p1 && pings === g1 + 1, `berkala tanpa perubahan: hanya ping (ping +${pings - g1}, post +${posts - p1})`);
 
-await p.evaluate(() => { SETTAB = 'sync'; showSet(); });
+await p.evaluate(() => window.__lab.setTab('sync'));
 await sleep(800);
 const vals = await p.evaluate(() => ['deb', 'per', 'upd'].map(k => { const e = document.querySelector(`#set [data-auto="${k}"]`); return e && !e.closest('[hidden]') ? e.value : null }));
 expect(vals[0] === '5' && vals[1] === '1' && vals[2] === '24', 'Pengaturan › Sinkron menampilkan tiga angka: ' + vals.join(','));
