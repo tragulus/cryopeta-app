@@ -1,0 +1,19 @@
+name: Uji gulir
+on:
+  push:
+    branches: ['claude/project-thread-lotzw1']
+    paths: ['uji/**', 'index.html', '.github/workflows/uji-gulir.yml']
+  workflow_dispatch:
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          npm i --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          node uji/gulir.mjs http://localhost:8080/
