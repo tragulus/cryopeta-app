@@ -70,6 +70,17 @@ await L(pos => __lab.selectCell(pos), B.pos); await W(1200);
 await probe('kotak+sel: usap di peta', '#bmap .bm');
 // tap sungguhan pada sel kosong
 try { const c = p.locator('#bmap .pc:not(.f)').first(); await c.tap(); await W(1200); await probe('kotak tap sel kosong: peta', '#bmap .bm'); } catch (e) { say('tap gagal ' + e.message.split('\n')[0]) }
+// alur nyata: kembali ke lab, ketuk kartu unit, ketuk kotak di 3D, lalu usap peta
+try {
+  await p.locator('#tabs [data-tab=store]').first().tap(); await W(1500);
+  await p.locator('#cards .ucard').first().tap(); await W(2500);
+  await probe('unit lewat ketuk kartu: usap di 3D', '#stage');
+  const xy = await L(id => __lab.boxXY(id), B.box); say('boxXY=' + JSON.stringify(xy));
+  if (xy) { await p.touchscreen.tap(xy.x, xy.y); await W(2000); }
+  say('view=' + await L(() => __lab.V.view));
+  await probe('kotak lewat ketuk 3D: usap di peta', '#bmap .bm');
+  await probe('kotak lewat ketuk 3D: usap di caption', '#bmap .bmcap');
+} catch (e) { say('alur nyata gagal ' + e.message.split('\n')[0]) }
 // laci lalu buka kotak
 await L(() => __lab.openDrawer()); await W(900); await L(() => __lab.closeDrawer()); await W(700);
 await L(id => __lab.openBox(id), B.box); await W(1200); await probe('kotak setelah laci', '#bmap .bm');
