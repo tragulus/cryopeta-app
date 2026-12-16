@@ -14,6 +14,20 @@ await p.addInitScript(() => {
 });
 const cdp = await ctx.newCDPSession(p);
 const W = (ms = 800) => p.waitForTimeout(ms);
+async function drag(x, y) {
+  x = Math.round(x); y = Math.round(y);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  for (let i = 1; i <= 12; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - i * 25 }] }); await p.waitForTimeout(16); }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await p.waitForTimeout(700);
+}
+// kontrol: halaman biasa harus bisa diusap
+{ const q = await ctx.newPage(); const c2 = await ctx.newCDPSession(q);
+  await q.setContent('<meta name=viewport content="width=device-width"><div style="height:3000px;background:linear-gradient(red,blue)">x</div>');
+  const sw = async (cd) => { await cd.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 200, y: 500 }] }); for (let i = 1; i <= 12; i++) { await cd.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 200, y: 500 - i * 25 }] }); await q.waitForTimeout(16); } await cd.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await q.waitForTimeout(700); };
+  await sw(c2); say('KONTROL touch drag scrollY=' + await q.evaluate(() => scrollY));
+  await q.evaluate(() => scrollTo(0, 0)); await c2.send('Input.synthesizeScrollGesture', { x: 200, y: 500, yDistance: -300, gestureSourceType: 'touch' }); await q.waitForTimeout(500);
+  say('KONTROL synth scrollY=' + await q.evaluate(() => scrollY)); await q.close(); }
 await p.goto(APP, { waitUntil: 'load' }); await W(2500);
 const tapText = async t => { await p.getByText(t, { exact: true }).filter({ visible: true }).first().click(); await W(900); };
 try { await tapText('Skip'); } catch (e) { try { await tapText('Lewati'); } catch (e2) { say('no skip') } }
@@ -32,9 +46,12 @@ async function probe(name, sel) {
     return { x, y, sh: se.scrollHeight, ih: innerHeight, cls: b.className, bo: getComputedStyle(b).overflowY, ho: getComputedStyle(h).overflowY, bh: getComputedStyle(b).height, hit: hit0, chain };
   }, sel);
   const before = await p.evaluate(() => scrollY);
-  await cdp.send('Input.synthesizeScrollGesture', { x: Math.round(info.x), y: Math.round(info.y), yDistance: -350, gestureSourceType: 'touch', speed: 1200 });
-  await W(700);
+  await drag(info.x, info.y);
   const after = await p.evaluate(() => scrollY);
+  const prog = await p.evaluate(() => { window.scrollTo(0, 200); const y = scrollY; window.scrollTo(0, 0); return y; });
+  await p.mouse.move(info.x, info.y); await p.mouse.wheel(0, 300); await W(600);
+  const wheel = await p.evaluate(() => scrollY); await p.evaluate(() => window.scrollTo(0, 0));
+  info.chain.unshift(`prog=${prog} wheel=${wheel}`);
   // ada scroller dalam yang bergerak?
   const inner = await p.evaluate(() => [...document.querySelectorAll('*')].filter(e => e.scrollTop > 0).map(e => (e.id || e.className) + ':' + e.scrollTop).slice(0, 4).join(' '));
   say(`${after > before || inner ? 'OK   ' : 'BEKU '} ${name}: scrollY ${before}->${after} inner[${inner}] | dok ${info.sh}/${info.ih} body.oy=${info.bo} html.oy=${info.ho} body.h=${info.bh} | kelas="${info.cls}" | sentuh ${info.hit} @${Math.round(info.y)} | ${info.chain.join(' < ')}`);
