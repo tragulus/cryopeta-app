@@ -81,6 +81,20 @@ try {
   await probe('kotak lewat ketuk 3D: usap di peta', '#bmap .bm');
   await probe('kotak lewat ketuk 3D: usap di caption', '#bmap .bmcap');
 } catch (e) { say('alur nyata gagal ' + e.message.split('\n')[0]) }
+// unit 3D: usap samping memutar?
+try {
+  await L(id => __lab.openUnit(id), B.unit); await W(1500);
+  const th = () => L(() => { const c = __lab.controls, o = c.object.position.clone().sub(c.target); return Math.atan2(o.x, o.z).toFixed(3) });
+  const a = await th();
+  const x = 120, y = 300; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  for (let i = 1; i <= 10; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + i * 15, y: y + i }] }); await p.waitForTimeout(16); }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await W(700);
+  say(`PUTAR unit usap samping: azimut ${a} -> ${await th()} scrollY=${await L(() => scrollY)}`);
+  await L(() => scrollTo(0, 0));
+  await L(id => __lab.openBox(id), B.box); await W(1200);
+  say('TINGGI kotak: stage=' + await L(() => document.getElementById('stage').clientHeight) + ' bm=' + await L(() => Math.round(document.querySelector('#bmap .bm').getBoundingClientRect().bottom)) + ' panel.top=' + await L(() => Math.round(document.getElementById('panel').getBoundingClientRect().top)) + ' vh=' + await L(() => innerHeight));
+  await p.screenshot({ path: 'uji/kotak-390.jpg', type: 'jpeg', quality: 80 });
+} catch (e) { say('putar gagal ' + e.message.split('\n')[0]) }
 // laci lalu buka kotak
 await L(() => __lab.openDrawer()); await W(900); await L(() => __lab.closeDrawer()); await W(700);
 await L(id => __lab.openBox(id), B.box); await W(1200); await probe('kotak setelah laci', '#bmap .bm');
