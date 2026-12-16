@@ -40,7 +40,7 @@ import java.util.Map;
 /**
  * CryoPeta untuk Android: WebView yang memuat aplikasi web yang sama (assets/index.html) dari asal
  * https://appassets.androidplatform.net, jadi localStorage, kamera dan fetch ke Google Apps Script berlaku seperti di Chrome.
- * Jembatan JS "CryoAndroid": saveFile, shareFile, print, checkUpdate, version.
+ * Jembatan JS "CryoAndroid": saveFile, shareFile, print, checkUpdate, setUpdateHours, lastUpdateCheck, version.
  */
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
@@ -76,7 +76,6 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new Chrome());
         if (b != null) web.restoreState(b);
         else web.loadUrl(BASE + "index.html" + linkHash(getIntent()));
-        Updater.autoCheck(this);
     }
 
     @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
@@ -103,8 +102,20 @@ public class MainActivity extends Activity {
         });
     }
 
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
-    @Override protected void onPause() { web.onPause(); super.onPause(); }
+    /** Buka/kembali: cek pembaruan (dibatasi jadwal) dan beri tahu aplikasi web agar sinkron Google. */
+    @Override protected void onResume() {
+        super.onResume();
+        web.onResume();
+        web.evaluateJavascript("window.cryoLife&&cryoLife(1)", null);
+        Updater.autoCheck(this);
+    }
+
+    /** Ke latar belakang/tutup: aplikasi web mengirim perubahan yang belum tersinkron. */
+    @Override protected void onPause() {
+        web.evaluateJavascript("window.cryoLife&&cryoLife(0)", null);
+        web.onPause();
+        super.onPause();
+    }
 
     static String jsStr(String s) {
         StringBuilder o = new StringBuilder("\"");
@@ -282,6 +293,12 @@ public class MainActivity extends Activity {
             File f = flutterDb();
             if (f.isFile()) f.renameTo(new File(f.getPath() + ".dipindah"));
         }
+
+        @JavascriptInterface
+        public void setUpdateHours(int h) { Updater.setHours(MainActivity.this, h); }
+
+        @JavascriptInterface
+        public String lastUpdateCheck() { return String.valueOf(Updater.lastCheck(MainActivity.this)); }
 
         @JavascriptInterface
         public void checkUpdate(final boolean manual) { ui.post(new Runnable() { public void run() { Updater.check(MainActivity.this, manual); } }); }

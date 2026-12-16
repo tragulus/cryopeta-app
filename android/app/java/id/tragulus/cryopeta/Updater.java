@@ -51,12 +51,24 @@ final class Updater {
 
     private static int num(String s) { try { return Integer.parseInt(s.replaceAll("\\D.*$", "")); } catch (Exception e) { return 0; } }
 
-    /** Sekali per ~20 jam saat aplikasi dibuka. */
+    /** Jarak cek otomatis dalam jam (Pengaturan › Pembaruan aplikasi); 0 = mati. */
+    static void setHours(Context c, int h) {
+        c.getSharedPreferences("upd", 0).edit().putInt("hours", Math.max(0, Math.min(h, 720))).apply();
+    }
+
+    /** Waktu cek terakhir yang berhasil (ms), 0 bila belum pernah. */
+    static long lastCheck(Context c) { return c.getSharedPreferences("upd", 0).getLong("last", 0); }
+
+    /** Saat aplikasi dibuka atau kembali ke depan: paling sering sekali per <jam> (bawaan 24). Cek yang gagal
+     *  (tanpa internet) tidak dihitung; dicoba lagi paling cepat sejam kemudian. */
     static void autoCheck(Activity a) {
         SharedPreferences p = a.getSharedPreferences("upd", 0);
-        long last = p.getLong("last", 0), now = System.currentTimeMillis();
-        if (now - last < 20L * 3600 * 1000) return;
-        p.edit().putLong("last", now).apply();
+        int h = p.getInt("hours", 24);
+        if (h <= 0) return;
+        long now = System.currentTimeMillis();
+        if (now - p.getLong("last", 0) < h * 3600000L) return;
+        if (now - p.getLong("try", 0) < 3600000L) return;
+        p.edit().putLong("try", now).apply();
         check(a, false);
     }
 
@@ -70,6 +82,7 @@ final class Updater {
             final String v = latest, er = err;
             UI.post(new Runnable() { public void run() {
                 busy = false;
+                if (er == null) a.getSharedPreferences("upd", 0).edit().putLong("last", System.currentTimeMillis()).apply();
                 if (a.isFinishing()) return;
                 String cur = versionName(a);
                 if (v != null && cmp(v, cur) > 0) offer(a, v, cur);

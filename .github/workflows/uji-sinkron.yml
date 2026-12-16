@@ -1,0 +1,21 @@
+# Sementara: uji jadwal sinkron (dihapus sebelum terbit)
+name: Uji sinkron
+on:
+  push:
+    branches-ignore: [main]
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          npm i --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          node uji/sinkron.mjs http://localhost:8080/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: uji-sinkron, path: uji/*.png }

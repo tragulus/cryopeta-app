@@ -329,8 +329,9 @@ th{background:#f4f6fa}
  <li>Di Apps Script pilih <b>Terapkan › Deployment baru › Aplikasi web</b>. Jalankan sebagai <b>saya</b>, akses <b>siapa saja</b>. Salin URL yang berakhiran <i>/exec</i>.</li>
  <li>Tempel URL di CryoPeta, tekan <b class="ui">3 · Uji koneksi</b>, lalu sinkron. Setelah itu sinkron berjalan otomatis.</li>
 </ol>
+<p>Sinkron otomatis berjalan saat aplikasi dibuka dan saat ditutup, sesudah ada perubahan data (bawaan 30 detik; perubahan beruntun digabung jadi satu kiriman), dan berkala selama aplikasi terbuka (bawaan tiap 15 menit). Kedua angka itu bisa diubah di Pengaturan › Sinkron; isi 0 pada sinkron berkala untuk mematikannya. Bila tidak ada yang berubah, CryoPeta hanya melakukan cek ringan ke server, jadi kuota Google Apps Script tetap hemat. Status di bawah tombol menunjukkan kapan terakhir sinkron dan dicek. Tombol <b class="ui">4 · Sinkron sekarang</b> tetap bisa dipakai kapan saja.</p>
 <figure class="hp"><img src="img/24-set-sinkron.jpg" alt=""><figcaption>Pengaturan › Sinkron.</figcaption></figure>
-<div class="note"><b>Perlu diketahui</b>Versi yang terakhir disimpan menang utuh; tidak ada penggabungan per sampel bila dua perangkat mengubah data di waktu yang sama. Pada akun Google kantor, pilihan akses "siapa saja" kadang tidak tersedia; bila URL membuka halaman masuk Google, aksesnya belum "siapa saja". Setelah CryoPeta diperbarui ke versi yang mengubah kode Google Script, salin ulang kode dan buat deployment baru.</div>
+<div class="note"><b>Perlu diketahui</b>Data digabung per item (lab, unit, rak, kotak, sampel): bila dua perangkat mengubah item yang sama, perubahan yang terakhir menang; perubahan di kotak berbeda tetap tersimpan semua. Pada akun Google kantor, pilihan akses "siapa saja" kadang tidak tersedia; bila URL membuka halaman masuk Google, aksesnya belum "siapa saja". Setelah CryoPeta diperbarui ke versi yang mengubah kode Google Script, salin ulang kode dan buat deployment baru.</div>
 
 <h2 id="pengaturan">Pengaturan</h2>
 <p>Ketuk ikon roda gigi. Pengaturan dibagi lima tab:</p>
@@ -339,7 +340,7 @@ th{background:#f4f6fa}
  <tr><td>Tampilan</td><td>Bahasa (Indonesia/English), tema terang/gelap/otomatis, warna aplikasi, Mode ringan.</td></tr>
  <tr><td>Lab</td><td>Nama Anda untuk riwayat, nama lab, logo lab, lab lain.</td></tr>
  <tr><td>Data</td><td>Jenis sampel, template Excel, impor/ekspor, cadangan, PIN, reset data.</td></tr>
- <tr><td>Sinkron</td><td>Sinkron Google (bab <a href="#sinkron">Sinkron Google</a>).</td></tr>
+ <tr><td>Sinkron</td><td>Sinkron Google dan jadwal otomatisnya (bab <a href="#sinkron">Sinkron Google</a>), serta pembaruan aplikasi Android.</td></tr>
  <tr><td>Bantuan</td><td>Scan QR label, panduan, pengenalan fitur, tentang aplikasi.</td></tr>
 </table>
 <div class="duo">
@@ -369,7 +370,7 @@ th{background:#f4f6fa}
  <li>Tekan <b class="ui">Pasang</b>, lalu buka CryoPeta.</li>
 </ol>
 <h3>Pembaruan otomatis</h3>
-<p>Aplikasi memeriksa versi baru sekali sehari saat dibuka. Bila ada, muncul pesan <i>CryoPeta X tersedia</i>: tekan <b class="ui">Perbarui</b>, tunggu unduhan selesai, lalu <b class="ui">Pasang</b>. Pertama kali, Android meminta izin "pasang aplikasi tak dikenal" untuk CryoPeta; izinkan sekali, lalu kembali ke CryoPeta. Pemeriksaan manual: Panduan › <b class="ui">Cek pembaruan</b>. Data tetap utuh saat aplikasi diperbarui.</p>
+<p>Aplikasi memeriksa versi baru saat dibuka atau kembali ke layar, paling sering sekali sehari. Jaraknya diatur di Pengaturan › Sinkron › Pembaruan aplikasi (jam; isi 0 untuk mematikan), lengkap dengan waktu cek terakhir. Bila ada, muncul pesan <i>CryoPeta X tersedia</i>: tekan <b class="ui">Perbarui</b>, tunggu unduhan selesai, lalu <b class="ui">Pasang</b>. Pertama kali, Android meminta izin "pasang aplikasi tak dikenal" untuk CryoPeta; izinkan sekali, lalu kembali ke CryoPeta. Pemeriksaan manual: Panduan › <b class="ui">Cek pembaruan</b> atau Pengaturan › Sinkron › <b class="ui">Cek pembaruan sekarang</b>. Data tetap utuh saat aplikasi diperbarui.</p>
 <figure class="hp"><img src="img/31-android-panduan.jpg" alt=""><figcaption>Panduan di aplikasi Android dengan tombol Cek pembaruan.</figcaption></figure>
 <h3>Yang berbeda di aplikasi Android</h3>
 <ul>

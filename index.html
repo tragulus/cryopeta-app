@@ -400,7 +400,8 @@ body.prepv{overflow:hidden}
 #set .seg{display:flex;gap:3px;background:var(--soft);padding:3px;border-radius:11px;flex:none}#set .seg button{border:0;background:none;color:var(--mut);font:600 13px Inter,sans-serif;padding:7px 11px;border-radius:8px;cursor:pointer}#set .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 #set .sr input[type=text],#set .sr select{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif}#set .sb{border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;flex:none}
 #set .tchips{display:flex;flex-wrap:wrap;gap:6px 12px;padding:12px 14px 2px;font-size:13.5px}#set .tchips i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}#set .ver{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
-@media (max-width:560px){#set .sr.wrap{flex-wrap:wrap}#set .sr.wrap .seg{width:100%}#set .sr.wrap .seg button{flex:1}}
+@media (max-width:560px){#set .sr.numr{cursor:default}#set .sr.numr input{flex:none;width:6.2em;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;text-align:right}
+#set .sr.wrap{flex-wrap:wrap}#set .sr.wrap .seg{width:100%}#set .sr.wrap .seg button{flex:1}}
 #doc{position:fixed;inset:0;z-index:49;overflow:auto;background:var(--bg);color:var(--ink)}#doc .dbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;background:var(--hdr);border-bottom:1px solid var(--line)}#doc .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 22px Inter,sans-serif;cursor:pointer;line-height:1}#doc .dtabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}#doc .dtabs button{border:0;background:none;color:var(--mut);font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}#doc .dtabs button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #doc article{max-width:680px;margin:0 auto;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 40px)}#doc h1{font:800 28px/1.2 Inter,system-ui,sans-serif;margin:6px 0 10px}#doc h2{font:700 19px Inter,sans-serif;margin:26px 0 6px;color:var(--acc)}#doc h3{font:700 15.5px Inter,sans-serif;margin:16px 0 4px}#doc p,#doc li{font-size:15px;line-height:1.6;margin:0 0 8px}#doc ul{padding-left:20px;margin:4px 0 10px}#doc .mut{color:var(--mut)}#doc .abt{text-align:center;padding:16px 0 4px}#doc .alogo svg{width:84px;height:84px;--brand1:#67e8f9;--brand2:#1e3a8a;--hdr:#0b1b33;background:#0b1b33;border-radius:22px;padding:12px}
 #home .ilink{display:block;margin:0;background:none;border:0;color:var(--frontmut);font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
@@ -14396,7 +14397,7 @@ window.addEventListener('error',e=>{const p=document.getElementById('panel');if(
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.24.4';
+const KEY='labsampel3d.v1',APP_VERSION='0.25.0';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14518,7 +14519,18 @@ const GSK='cryopeta.gsync.';
 const gsUrl=()=>{try{return localStorage.getItem(GSK+'url')||''}catch(e){return ''}};
 const gsTs=()=>{try{return +localStorage.getItem(GSK+'ts')||0}catch(e){return 0}};
 const gsSet=(k,v)=>{try{localStorage.setItem(GSK+k,String(v))}catch(e){}};
-let gsBusy=false,gsTimer=0,gsApplying=false;
+const gsGet=k=>{try{return localStorage.getItem(GSK+k)}catch(e){return null}};
+const gsDel=k=>{try{localStorage.removeItem(GSK+k)}catch(e){}};
+let gsBusy=false,gsTimer=0,gsApplying=false,gsAgain=false;
+/* Jadwal otomatis (Pengaturan): cek pembaruan tiap <upd> jam (0 = mati), sinkron <deb> detik sesudah perubahan,
+   sinkron berkala tiap <per> menit selama aplikasi terbuka (0 = mati). Sinkron juga saat dibuka dan saat ditutup. */
+const AUTO={upd:[24,0,720],deb:[30,5,600],per:[15,0,240]};
+function autoCfg(k){const [d,lo,hi]=AUTO[k];let v=null;try{v=localStorage.getItem('cryopeta.auto.'+k)}catch(e){}
+ const n=v===null||v===''?d:Math.round(+v);return isFinite(n)?Math.min(hi,Math.max(lo,n)):d}
+function autoSet(k,v){const [d,lo,hi]=AUTO[k];let n=Math.round(+v);if(!isFinite(n)||String(v).trim()==='')n=d;n=Math.min(hi,Math.max(lo,n));
+ try{localStorage.setItem('cryopeta.auto.'+k,String(n))}catch(e){}if(k==='upd')autoUpd();return n}
+function autoUpd(){try{const w=window.CryoAndroid;if(w&&w.setUpdateHours)w.setUpdateHours(autoCfg('upd'))}catch(e){}}
+function updLast(){try{const w=window.CryoAndroid;return w&&w.lastUpdateCheck?+w.lastUpdateCheck()||0:0}catch(e){return 0}}
 function gsValid(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(String(u||'').trim())}
 /* Kode server Apps Script tertanam di aplikasi; build.py menyuntikkan isi
    sample-tracker-3d/apps-script/Code.gs menggantikan penanda di bawah. */
@@ -14534,8 +14546,13 @@ async function gsCopyCode(){
  gsShowCode();
  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
  toast(ok?'Kode Google Script tersalin. Lanjut buka script.new lalu tempel (Ctrl+V).':'Browser menolak menyalin otomatis. Kode ditampilkan di bawah — salin manual (Ctrl+A lalu Ctrl+C).')}
-function gsStatusText(){const last=+((()=>{try{return localStorage.getItem(GSK+'last')}catch(e){return 0}})())||0;
- return !gsUrl()?'Belum terhubung. Ikuti langkah 1-4 di atas.':last?`Terhubung. Sinkron terakhir ${new Date(last).toLocaleString(LOC())}. Perubahan berikutnya tersinkron otomatis.`:'Terhubung. Tekan "Sinkron sekarang" untuk sinkron pertama.'}
+function gsStatusText(){const en=LANG==='en',last=+gsGet('last')||0,chk=+gsGet('chk')||0,f=t=>new Date(t).toLocaleString(LOC());
+ if(!gsUrl())return en?'Not connected yet. Follow steps 1-4 above.':'Belum terhubung. Ikuti langkah 1-4 di atas.';
+ if(!last)return en?'Connected. Press "Sync now" for the first sync.':'Terhubung. Tekan "Sinkron sekarang" untuk sinkron pertama.';
+ let t=en?`Connected. Last sync ${f(last)}.`:`Terhubung. Sinkron terakhir ${f(last)}.`;
+ if(chk>last+1000)t+=en?` Checked ${f(chk)}, nothing new.`:` Dicek ${f(chk)}, tidak ada yang baru.`;
+ if(gsGet('dirty'))t+=en?' Some changes are waiting to sync.':' Ada perubahan yang menunggu sinkron.';
+ return t}
 async function gsFetch(url,opt){const r=await fetch(url,opt);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function gsTest(url){const r=await gsFetch(url+'?action=ping');if(!r||r.app!=='cryopeta')throw new Error('bukan web app CryoPeta');return r}
 /* Sinkron per item: gabung per lab/unit/rak/kotak/sampel, tombstone hapus. */
@@ -14576,7 +14593,9 @@ function gsStamp(beforeLab){try{const now=Date.now(),user=USER||'';
   lab._del=(lab._del||[]).filter(d=>d.k!==it.k);
   lab._del.push({k:it.k,type:it.type,parent:it.parent,id:it.id,u:now,by:user})});
 }catch(e){}}
-async function gsPost(payload){const r=await gsFetch(gsUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+async function gsPost(payload,keep){const body=JSON.stringify(payload);
+ /* keepalive: kiriman saat aplikasi ditutup tetap jalan; browser membatasinya 64 KB */
+ const r=await gsFetch(gsUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:!!keep&&body.length<60000});
  if(!r||!r.ok)throw new Error((r&&r.error)||'jawaban tidak dikenali');return r}
 function gsApplyItems(items){if(!items||!items.length)return false;
  const merged=gsMerge(gsFlatten(DB),items),d=gsRebuild(merged);
@@ -14592,22 +14611,47 @@ async function gsRestoreBackup(){const r=await gsPost({action:'backups'}),dates=
  const pick=prompt('Pulihkan backup tanggal (yyyy-MM-dd):\n'+dates.join('\n'),dates[0]);
  if(!pick)return;const r2=await gsPost({action:'restore',date:pick.trim(),user:USER||''});
  gsApplyItems(r2.items);gsSet('last',Date.now());toast('Dipulihkan dari backup '+pick.trim());fixView();rebuild(false);renderPanel()}
-async function gsSync(manual){
- const url=gsUrl();if(!url||REMOTE||gsBusy)return;gsBusy=true;syncStatus('Menyinkronkan ke Google…','');
+/* Hemat kuota Apps Script: tanpa perubahan lokal, cek dulu versi server (ping ringan);
+   sinkron penuh hanya bila ada perubahan lokal atau data server berubah sejak sinkron terakhir. */
+async function gsSync(manual,why){
+ const url=gsUrl();if(!url||REMOTE)return;
+ if(gsBusy){if(manual||why==='change'||why==='close')gsAgain=true;return}
+ gsBusy=true;const d0=gsGet('dirty');
  try{
-  const r=await gsPost({action:'sync2',user:USER||'',items:gsFlatten(DB)});
+  if(!manual&&!d0&&gsGet('sv')){
+   const p=await gsTest(url);
+   if(url+'|'+p.version===gsGet('sv')){gsSet('chk',Date.now());return}
+  }
+  syncStatus('Menyinkronkan ke Google…','');
+  const r=await gsPost({action:'sync2',user:USER||'',items:gsFlatten(DB)},why==='close');
   gsApplyItems(r.items);
-  gsSet('ts',r.ts||Date.now());gsSet('last',Date.now());syncStatus('Tersinkron ke Google','ok');
+  const now=Date.now();gsSet('ts',r.ts||now);gsSet('last',now);gsSet('chk',now);
+  if(r.version!=null)gsSet('sv',url+'|'+r.version);else gsDel('sv');
+  if(gsGet('dirty')===d0)gsDel('dirty');
+  syncStatus('Tersinkron ke Google','ok');
   if(manual)toast('Sudah tersinkron ke Google.');
- }catch(e){syncStatus('Sinkron Google gagal','err');if(manual)toast('Sinkron gagal: '+e.message+'. Periksa URL dan izin web app. Sesudah memperbarui aplikasi, salin ulang kode Google Script dan terapkan deployment baru.')}
- finally{gsBusy=false;const el=document.getElementById('gs-stat');if(el)el.textContent=gsStatusText()}}
-function gsQueue(){if(REMOTE||!gsUrl()||gsApplying)return;clearTimeout(gsTimer);gsTimer=setTimeout(()=>gsSync(false),1500)}
-function save(){if(REMOTE){dirty=true;clearTimeout(syncT);syncT=setTimeout(push,600);syncStatus('Belum tersimpan…','');return}try{localStorage.setItem(KEY2,JSON.stringify(DB));if(!gsApplying){gsSet('ts',Date.now());gsQueue()}}catch(e){if(/quota/i.test(e.name+e.message))setTimeout(()=>toast('Penyimpanan browser penuh. Kurangi foto atau ekspor cadangan.'),50)}}
+ }catch(e){gsSet('chk',Date.now());syncStatus('Sinkron Google gagal','err');if(manual)toast('Sinkron gagal: '+e.message+'. Periksa URL dan izin web app. Sesudah memperbarui aplikasi, salin ulang kode Google Script dan terapkan deployment baru.')}
+ finally{gsBusy=false;const el=document.getElementById('gs-stat');if(el)el.textContent=gsStatusText();
+  if(gsAgain){gsAgain=false;if(gsGet('dirty'))gsQueue(1500)}}}
+function gsQueue(ms){if(REMOTE||!gsUrl()||gsApplying)return;clearTimeout(gsTimer);
+ gsTimer=setTimeout(()=>{gsTimer=0;gsSync(false,'change')},ms==null?autoCfg('deb')*1000:ms)}
+/* Buka/tutup: visibilitychange + pagehide di browser; aplikasi Android memanggil cryoLife(1/0) di onResume/onPause. */
+let gsVis=!document.hidden;
+function cryoLife(on){on=!!on;if(on===gsVis)return;gsVis=on;if(REMOTE||!gsUrl())return;
+ if(!on){if(gsGet('dirty')){clearTimeout(gsTimer);gsTimer=0;gsSync(false,'close')}}
+ else if(Date.now()-(+gsGet('chk')||0)>60000)gsSync(false,'open')}
+window.cryoLife=cryoLife;
+document.addEventListener('visibilitychange',()=>cryoLife(!document.hidden));
+addEventListener('pagehide',()=>cryoLife(false));
+setInterval(()=>{const m=autoCfg('per');if(!gsVis||!m||REMOTE||!gsUrl()||gsBusy)return;
+ if(Date.now()-(+gsGet('chk')||0)>=m*60000)gsSync(false,'tick')},30000);
+function save(){if(REMOTE){dirty=true;clearTimeout(syncT);syncT=setTimeout(push,600);syncStatus('Belum tersimpan…','');return}try{localStorage.setItem(KEY2,JSON.stringify(DB));if(!gsApplying){const t=Date.now();gsSet('ts',t);gsSet('dirty',t);gsQueue()}}catch(e){if(/quota/i.test(e.name+e.message))setTimeout(()=>toast('Penyimpanan browser penuh. Kurangi foto atau ekspor cadangan.'),50)}}
 function setS(x){x.id=S.id;DB.labs[DB.labs.indexOf(S)]=x;S=x}
 const FIRST_RUN=(()=>{try{return !localStorage.getItem('labsampel3d.v2')&&!localStorage.getItem('labsampel3d.v1')&&!localStorage.getItem('cryopeta.intro')}catch(e){return false}})();
 DB=loadDB();S=DB.labs.find(l=>l.id===DB.cur)||DB.labs[0];DB.cur=S.id;
 if(!REMOTE&&!FIRST_RUN&&!gsTs())gsSet('ts',Date.now());
-if(!REMOTE&&gsUrl())setTimeout(()=>gsSync(false),2500);
+setTimeout(autoUpd,1500);
+if(!REMOTE&&gsUrl())setTimeout(()=>gsSync(false,'open'),2500);
 
 function allBoxes(){const o=[];for(const u of S.units)for(const r of u.racks)for(const b of r.boxes)o.push({u,r,b});return o}
 const findBox=id=>allBoxes().find(x=>x.b.id===id);
@@ -15121,7 +15165,7 @@ Object.assign(EN,{'Memuat CryoPeta':'Loading CryoPeta','Bukan gambar':'Not an im
 'Kode Google Script tersalin. Lanjut buka script.new lalu tempel (Ctrl+V).':'Google Script code copied. Next, open script.new and paste it (Ctrl+V).',
 'Browser menolak menyalin otomatis. Kode ditampilkan di bawah — salin manual (Ctrl+A lalu Ctrl+C).':'The browser blocked automatic copying. The code is shown below; copy it by hand (Ctrl+A, then Ctrl+C).',
 'Belum terhubung. Ikuti langkah 1-4 di atas.':'Not connected yet. Follow steps 1-4 above.','Terhubung. Tekan "Sinkron sekarang" untuk sinkron pertama.':'Connected. Press "Sync now" for the first sync.',
-'Menyinkronkan ke Google…':'Syncing with Google…','Data yang lebih baru dari Google dimuat.':'Newer data from Google was loaded.','Tersinkron ke Google':'Synced with Google','Sudah tersinkron ke Google.':'Already in sync with Google.','Sinkron Google gagal':'Google sync failed',
+'Menyinkronkan ke Google…':'Syncing with Google…','Data yang lebih baru dari Google dimuat.':'Newer data from Google was loaded.','Tersinkron ke Google':'Synced with Google','Sudah tersinkron ke Google.':'Already in sync with Google.','Sinkron Google gagal':'Google sync failed','Jadwal otomatis disimpan.':'Automatic schedule saved.',
 'Menguji koneksi…':'Testing the connection…','URL belum benar. Harus diawali https://script.google.com/macros/s/ dan berakhiran /exec':'The URL is not right. It must start with https://script.google.com/macros/s/ and end with /exec',
 'Koneksi berhasil. Lanjut tekan Sinkron sekarang.':'Connection works. Next, press Sync now.','Koneksi gagal. Periksa URL dan izin web app.':'Connection failed. Check the URL and the web app access settings.','Tempel dulu URL web app yang berakhiran /exec':'Paste the web app URL ending in /exec first',
 'Cadangan CryoPeta':'CryoPeta backup','Label CryoPeta':'CryoPeta labels','Lab yang sudah ada tidak berubah.':'Your existing labs stay as they are.','buka':'open','penuh':'full',
@@ -15245,6 +15289,7 @@ function downloadTemplate(kind){const full=kind==='full',fl=S.fields.map(fd=>fd.
  download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),en?(full?'cryopeta-template-boxes-and-samples.xlsx':'cryopeta-template-samples.xlsx'):(full?'template-cryopeta-kotak-dan-sampel.xlsx':'template-cryopeta-sampel.xlsx'))}
 /* ---------- manual + about pages (bilingual content, not run through the translator) ---------- */
 const CL=[
+ ['0.25.0','17 Des 2026',['Sinkron Google kini berjalan sendiri: saat aplikasi dibuka dan ditutup, 30 detik sesudah ada perubahan, dan tiap 15 menit selama aplikasi terbuka. Bila tidak ada yang berubah, aplikasi hanya cek ringan ke server, jadi kuota Apps Script tetap hemat. Ketiga angka bisa diubah di Pengaturan, dan status sinkron menunjukkan kapan terakhir sinkron dan dicek.','Aplikasi Android mengecek pembaruan saat dibuka dan saat kembali dari latar belakang, paling sering sekali sehari. Jaraknya bisa diatur di Pengaturan › Sinkron › Pembaruan aplikasi, yang juga punya tombol Cek pembaruan sekarang dan waktu cek terakhir. Bila cek gagal karena tidak ada internet, aplikasi mencoba lagi sejam kemudian.'],['Google sync now runs by itself: when the app opens and closes, 30 seconds after a change, and every 15 minutes while the app is open. When nothing changed, the app only makes a light check with the server, so the Apps Script quota stays low. All three numbers can be changed in Settings, and the sync status shows when the last sync and check happened.','The Android app checks for updates when it opens and when it comes back from the background, at most once a day. Set the gap in Settings › Sync › App updates, which also has Check for updates now and the time of the last check. If a check fails because there is no internet, the app tries again an hour later.']],
  ['0.24.4','16 Des 2026',['Di HP, halaman kotak dan halaman unit kini bisa digulir. Peta kotak tidak lagi memenuhi layar, jadi nama kotak dan tombolnya langsung terlihat. Di tampilan 3D unit, usap ke atas atau ke bawah untuk menggulir halaman dan usap ke samping untuk memutar.'],['On phones, the box and unit pages now scroll. The box map no longer fills the screen, so the box name and its buttons show right away. In the 3D unit view, swipe up or down to scroll the page and sideways to rotate.']],
  ['0.24.1','14 Des 2026',['CryoPeta kini berlisensi Apache 2.0. Teks lisensi dan daftar lisensi pustaka serta font pihak ketiga ada di Panduan › Tentang.'],['CryoPeta is now licensed under the Apache License 2.0. The license text and the third-party library and font licenses are in Manual › About.']],
  ['0.24.0','14 Des 2026',['Tampilan baru di HP: menu samping berisi lab dan freezer, tombol bulat untuk menu dan akun, navigasi bawah melayang dengan tombol + Sampel yang tidak lagi menutupi isi halaman.','Semua tombol diperiksa ulang: ukuran lebih mudah disentuh, satu tombol utama per layar, baris tombol tersusun rapi di HP.','Gambar 2D dan 3D freezer, kulkas, chest freezer, tangki LN2, rak, kotak, plate, goblet, dan straw mengikuti bentuk dan ukuran produk sebenarnya.','Terjemahan bahasa Inggris dilengkapi di semua layar, termasuk Pengaturan, label, dan pesan.'],['New phone layout: a side menu with labs and freezers, round menu and account buttons, and a floating bottom bar whose + Sample button no longer covers the page.','Every button reviewed: easier to tap, one main button per screen, button rows laid out neatly on phones.','2D and 3D drawings of freezers, fridges, chest freezers, LN2 tanks, racks, boxes, plates, goblets and straws now follow the shapes and sizes of real products.','English translation completed on every screen, including Settings, labels and messages.']],
@@ -15317,7 +15362,7 @@ const MAN=[
  ['Cadangan dan perangkat','Backups and devices',[['Cadangkan','Back up','Data tersimpan di perangkat ini. Buka Pengaturan › Data dan cadangan, tekan Cadangkan ke Drive, lalu pilih Google Drive di menu bagikan.','Data is stored on this device. Open Settings › Data and backup, press Back up to Drive, and choose Google Drive in the share menu.'],
   ['Pindah perangkat','Move to another device','Di perangkat baru, buka CryoPeta, pilih Pulihkan cadangan (atau Data › Impor) dan pilih file cadangan (.json atau .txt) dari Drive.','On the new device open CryoPeta, choose Restore a backup (or Data › Import) and pick the backup (.json or .txt) from Drive.'],
   ['Pasang sebagai aplikasi','Install as an app','iPhone: buka di Safari, Bagikan › Tambah ke Layar Utama. Android: pasang aplikasi Android CryoPeta (lihat di bawah), atau buka di Chrome lalu tekan Pasang. Laptop: ikon pasang di bilah alamat Chrome atau Edge.','iPhone: open in Safari, Share › Add to Home Screen. Android: install the CryoPeta Android app (see below), or open it in Chrome and tap Install. Laptop: the install icon in the Chrome or Edge address bar.'],
-  ['Aplikasi Android','Android app','Unduh berkas APK dari Panduan › Unduh aplikasi Android, lalu pasang (izinkan pemasangan dari sumber ini bila diminta). Aplikasi memeriksa versi baru sekali sehari dan menawarkan pembaruan; tekan Perbarui lalu Pasang. Cek manual lewat Panduan › Cek pembaruan. Data aplikasi Android terpisah dari data di Chrome: pindahkan dengan cadangan (Data › Cadangkan lalu Pulihkan) atau Sinkron Google. Cetak label lewat Bluetooth belum bisa di aplikasi Android; pakai Simpan gambar label atau Ekspor Excel untuk Niimbot, atau Chrome.','Download the APK from Manual › Download the Android app and install it (allow installs from this source if asked). The app checks for a new version once a day and offers the update; tap Update then Install. Check by hand with Manual › Check for updates. Android app data is separate from Chrome: move it with a backup (Data › Back up, then Restore) or Google Sync. Bluetooth label printing does not work in the Android app yet; use Save label image or Export Excel for Niimbot, or Chrome.']]],
+  ['Aplikasi Android','Android app','Unduh berkas APK dari Panduan › Unduh aplikasi Android, lalu pasang (izinkan pemasangan dari sumber ini bila diminta). Aplikasi memeriksa versi baru saat dibuka, paling sering sekali sehari (atur di Pengaturan › Sinkron › Pembaruan aplikasi), lalu menawarkan pembaruan; tekan Perbarui lalu Pasang. Cek manual lewat Panduan › Cek pembaruan atau Pengaturan › Sinkron › Cek pembaruan sekarang. Data aplikasi Android terpisah dari data di Chrome: pindahkan dengan cadangan (Data › Cadangkan lalu Pulihkan) atau Sinkron Google. Cetak label lewat Bluetooth belum bisa di aplikasi Android; pakai Simpan gambar label atau Ekspor Excel untuk Niimbot, atau Chrome.','Download the APK from Manual › Download the Android app and install it (allow installs from this source if asked). The app checks for a new version when it opens, at most once a day (set it in Settings › Sync › App updates), and offers the update; tap Update then Install. Check by hand with Manual › Check for updates or Settings › Sync › Check for updates now. Android app data is separate from Chrome: move it with a backup (Data › Back up, then Restore) or Google Sync. Bluetooth label printing does not work in the Android app yet; use Save label image or Export Excel for Niimbot, or Chrome.']]],
  ['Pengaturan dan keamanan','Settings and security',[['Pilih lab','Choose a lab','Setiap kali dibuka, CryoPeta menampilkan daftar lab. Ketuk lab untuk membukanya, atau + Lab baru (mulai kosong, dari Excel, atau data contoh). Ganti lab kapan saja lewat Ganti lab di layar pembuka.','Every time it opens, CryoPeta shows your labs. Tap a lab to open it, or + New lab (empty, from Excel, or sample data). Switch labs any time with Switch lab on the start screen.'],
   ['Pengaturan','Settings','Ketuk ikon roda gigi. Di sana ada bahasa, tema, warna aplikasi, nama Anda untuk riwayat, nama lab, jenis sampel beserta templatenya, template Excel, impor dan ekspor, cadangan, serta panduan.','Tap the gear icon. It holds language, theme, app colour, your name for the history, the lab name, sample types and their template, Excel templates, import and export, backups and this manual.'],
   ['Reset data dan PIN','Reset data and PIN','Reset data (kosongkan lab, isi data contoh, atau hapus semua) hanya bisa dilakukan dengan PIN 4 sampai 8 angka. PIN dibuat saat reset pertama kali, atau lewat Buat PIN. PIN hanya tersimpan di perangkat ini.','Reset data (empty the lab, load sample data, or delete everything) needs a 4 to 8 digit PIN. The PIN is created on the first reset, or with Create PIN. It is stored on this device only.'],
@@ -15421,6 +15466,7 @@ function labsDetailsHtml(){return `<details id="d-labs" data-tr><summary>Lab lai
    <div class="btns"><button class="btn p">Simpan nama</button>${DB.labs.length>1?'<button type="button" class="btn d" data-act="delLab" data-confirm="Klik lagi: hapus lab ini & semua datanya">Hapus lab</button>':''}</div></form></details>`}
 function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=allSamples().length;
  const row=(k,t,sub,more)=>`<button class="sr" data-s="${k}"><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${more||'<em>›</em>'}</button>`;
+ const numRow=(k,t,sub)=>`<label class="sr numr"><span><b>${t}</b><small>${sub}</small></span><input type="number" inputmode="numeric" min="${AUTO[k][1]}" max="${AUTO[k][2]}" step="1" value="${autoCfg(k)}" data-auto="${k}" aria-label="${t}"></label>`;
  const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,t])=>`<button data-s="${k}" data-v="${v}" class="${v===cur?'on':''}">${t}</button>`).join('')}</div>`;
  $('#set').innerHTML=`<div class="dbar"><button class="ib" data-s="close" aria-label="${L('Tutup','Close')}">‹</button><b>${L('Pengaturan','Settings')}</b></div><article>
  <nav class="tabs" role="tablist">${[['display',L('Tampilan','Display')],['user',L('Lab','Lab')],['data',L('Data','Data')],['sync',L('Sinkron','Sync')],['tools',L('Bantuan','Help')]].map(([k,t])=>`<button role="tab" aria-selected="${SETTAB===k}" class="${SETTAB===k?'on':''}" data-s="tab" data-v="${k}">${t}</button>`).join('')}</nav>
@@ -15470,8 +15516,16 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
    <button class="btn" data-s="gsyncRestore">${L('Pulihkan backup server','Restore server backup')}</button>
   </div>
   <div class="gstat" id="gs-stat" data-tr>${esc(gsStatusText())}</div>
-  <div class="sr" style="cursor:default"><span><small>${L('Data disimpan di Google Sheet milik Anda dan digabung per item: banyak pengguna bisa bekerja bersamaan di kotak berbeda. Riwayat perubahan tercatat dan server menyimpan backup harian 30 hari. Sesudah memperbarui aplikasi, salin ulang kode Google Script (langkah 1) dan terapkan deployment baru.','Data is stored in your own Google Sheet. If two devices change data, the most recently changed version wins.')}</small></span></div>
+  ${numRow('deb',L('Sinkron sesudah ada perubahan','Sync after a change'),L('Detik, 5 sampai 600. Perubahan beruntun digabung jadi satu kiriman.','Seconds, 5 to 600. A burst of changes goes out as one sync.'))}
+  ${numRow('per',L('Sinkron berkala selama aplikasi terbuka','Regular sync while the app is open'),L('Menit, 0 untuk mematikan. Bila tidak ada yang berubah, hanya cek ringan ke server.','Minutes, 0 turns it off. When nothing changed, it only makes a light check with the server.'))}
+  <div class="sr" style="cursor:default"><span><small>${L('Sinkron juga berjalan sendiri saat aplikasi dibuka dan saat ditutup.','Sync also runs by itself when the app opens and when it closes.')}</small></span></div>
+  <div class="sr" style="cursor:default"><span><small>${L('Data disimpan di Google Sheet milik Anda dan digabung per item: banyak pengguna bisa bekerja bersamaan di kotak berbeda. Riwayat perubahan tercatat dan server menyimpan backup harian 30 hari. Sesudah memperbarui aplikasi, salin ulang kode Google Script (langkah 1) dan terapkan deployment baru.','Data is stored in your own Google Sheet and merged item by item, so several people can work at the same time in different boxes. Changes are logged and the server keeps a daily backup for 30 days. After updating the app, copy the Google Script code again (step 1) and make a new deployment.')}</small></span></div>
  </div>`}
+ <h2>${L('Pembaruan aplikasi','App updates')}</h2><div class="grp">
+  ${ANDROID?`${numRow('upd',L('Cek pembaruan otomatis','Check for updates automatically'),L('Jam, 0 untuk mematikan. Dicek saat aplikasi dibuka; versi baru ditawarkan untuk dipasang.','Hours, 0 turns it off. Checked when the app opens; a new version is offered for install.'))}
+  ${row('updNow',L('Cek pembaruan sekarang','Check for updates now'),updLast()?L(`Terakhir dicek ${new Date(updLast()).toLocaleString(LOC())}`,`Last checked ${new Date(updLast()).toLocaleString(LOC())}`):L('Belum pernah dicek','Not checked yet'))}`
+  :`<div class="sr" style="cursor:default"><span><small>${L('Versi web memeriksa pembaruan sendiri setiap kali dibuka.','The web version checks for updates by itself every time it opens.')}</small></span></div>`}
+ </div>
  <h2>${L('Data dan cadangan','Data and backup')}</h2><div class="grp">
   ${REMOTE?'':row('backup',L('Cadangkan ke Drive','Back up to Drive'),lb?L(`Terakhir ${dur(Date.now()-lb)} lalu`,`Last backup ${dur(Date.now()-lb)} ago`):L('Belum pernah dicadangkan','Never backed up'),'<em>↑</em>')}
   ${REMOTE?'':row('imp',L('Pulihkan dari cadangan','Restore from a backup'),L('Pilih file cadangan .txt atau .json','Choose a .txt or .json backup file'))}
@@ -15488,7 +15542,7 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
   ${row('intro',L('Pengenalan fitur','Feature tour'))}${row('manual',L('Panduan','Manual'))}${row('about',L('Tentang CryoPeta','About CryoPeta'),'Tragulus Workshop')}</div>
  <p class="ver">CryoPeta ${APP_VERSION}</p>${setDlg()}
  <input id="set-imp" type="file" accept=".xlsx,.xls,.csv,.json,.txt" hidden><input id="set-impT" type="file" accept=".xlsx,.xls,.csv,.txt" hidden></article>`;applySetTabs()}
-function applySetTabs(){const art=$('#set article');if(!art)return;const map={'Tampilan':'display','Display':'display','Pengguna':'user','User':'user','Lab':'user','Jenis sampel':'data','Sample types':'data','Template Excel':'data','Excel templates':'data','Data dan cadangan':'data','Data and backup':'data','Sinkron Google':'sync','Google sync':'sync','Alat':'tools','Tools':'tools','Keamanan dan reset':'data','Security and reset':'data','Bantuan':'tools','Help':'tools'};
+function applySetTabs(){const art=$('#set article');if(!art)return;const map={'Tampilan':'display','Display':'display','Pengguna':'user','User':'user','Lab':'user','Jenis sampel':'data','Sample types':'data','Template Excel':'data','Excel templates':'data','Data dan cadangan':'data','Data and backup':'data','Sinkron Google':'sync','Google sync':'sync','Pembaruan aplikasi':'sync','App updates':'sync','Alat':'tools','Tools':'tools','Keamanan dan reset':'data','Security and reset':'data','Bantuan':'tools','Help':'tools'};
  art.querySelectorAll('h2').forEach(h=>{const tab=map[h.textContent.trim()]||'tools',show=tab===SETTAB;h.hidden=!show;const g=h.nextElementSibling;if(g&&g.classList.contains('grp'))g.hidden=!show});
  const ver=art.querySelector('.ver');if(ver)ver.hidden=false}
 function downloadTypesTemplate(){const en=LANG==='en',wb=XLSX.utils.book_new();
@@ -15516,15 +15570,16 @@ const SETA={tab:v=>{SETTAB=v;renderSet();$('#set').scrollTop=0},close:()=>closeS
  gsyncRestore:async()=>{try{await gsRestoreBackup()}catch(e){toast('Gagal: '+e.message)}},
  gsyncTest:async()=>{const u=(($('#set-gsync-url')||{}).value||'').trim();const el=$('#gs-stat');
   if(!gsValid(u)){toast('URL belum benar. Harus diawali https://script.google.com/macros/s/ dan berakhiran /exec');return}
-  gsSet('url',u);if(el)el.textContent='Menguji koneksi…';
+  if(u!==gsUrl())gsDel('sv');gsSet('url',u);if(el)el.textContent='Menguji koneksi…';
   try{await gsTest(u);toast('Koneksi berhasil. Lanjut tekan Sinkron sekarang.');renderSet()}
   catch(e){hap([45,70,45]);if(el)el.textContent='Koneksi gagal: '+e.message;toast('Koneksi gagal. Periksa URL dan izin web app.')}},
+ updNow:()=>{try{window.CryoAndroid.checkUpdate(true);setTimeout(()=>{if(!$('#set').hidden)renderSet()},8000)}catch(e){toast('Cek pembaruan gagal')}},
  gsyncNow:async()=>{const u=(($('#set-gsync-url')||{}).value||'').trim();
   if(!gsValid(u)){toast('Tempel dulu URL web app yang berakhiran /exec');return}
-  gsSet('url',u);await gsSync(true);renderSet()},
+  if(u!==gsUrl())gsDel('sv');gsSet('url',u);await gsSync(true);renderSet()},
  backup:()=>backupNow().then(()=>{if(!$('#set').hidden)renderSet()}),exportXlsx:()=>exportXlsx(),exportBoxes:()=>exportBoxes(),niimbot:()=>ACT.niimbotAll(),intro:()=>{closeSet();showIntro(false)},manual:()=>showDoc('man'),about:()=>showDoc('about')};
 $('#set').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){if(a.dataset.confirm&&!a.dataset.armed){a.dataset.armed='1';a.dataset.orig=a.textContent;a.textContent=a.dataset.confirm;a.classList.add('armed');setTimeout(()=>{if(a.isConnected){delete a.dataset.armed;a.textContent=a.dataset.orig;a.classList.remove('armed')}},3500);return}ACT[a.dataset.act](a.dataset.id,a);if(a.dataset.act==='switchLab'||a.dataset.act==='delLab'){renderSet();reHome()}return}const b=e.target.closest('[data-s]');if(!b||!SETA[b.dataset.s])return;if(b.dataset.s==='dlgBg'&&e.target!==b)return;SETA[b.dataset.s](b.dataset.v,e)});
-$('#set').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(e.target.id==='set-sw'){switchLab(e.target.value);renderSet();return}if(!f)return;if(e.target.dataset.photo&&f){const pre=e.target.dataset.photo;resizeImg(f).then(d=>{$('#'+pre+'photo').value=d;$('#'+pre+'prev').innerHTML=`<img src="${d}" alt="Pratinjau foto"><span class="mut">${Math.round(d.length*.75/1024)} KB · tersimpan saat formulir disimpan</span>`},()=>toast('Berkas bukan gambar'));e.target.value='';return}
+$('#set').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.auto){const k=e.target.dataset.auto,v=autoSet(k,e.target.value);e.target.value=v;if(k==='deb'&&gsGet('dirty'))gsQueue();toast('Jadwal otomatis disimpan.');return}const f=e.target.files&&e.target.files[0];if(e.target.id==='set-sw'){switchLab(e.target.value);renderSet();return}if(!f)return;if(e.target.dataset.photo&&f){const pre=e.target.dataset.photo;resizeImg(f).then(d=>{$('#'+pre+'photo').value=d;$('#'+pre+'prev').innerHTML=`<img src="${d}" alt="Pratinjau foto"><span class="mut">${Math.round(d.length*.75/1024)} KB · tersimpan saat formulir disimpan</span>`},()=>toast('Berkas bukan gambar'));e.target.value='';return}
  if(e.target.id==='nu-preset'){const P=PRESETS[e.target.value];if(P[1]){$('#nu-name').value=T(P[0]);$('#nu-type').value=P[1];$('#nu-temp').value=P[2];$('#nu-racks').value=P[3];$('#nu-cap').value=P[4];$('#nu-kind').value=P[5];$('#nu-kind').closest('form').querySelector('.custom-size').hidden=true}else $('#nu-name').select();{const dq=$('#nu-deep'),sq=$('#nu-stack');if(dq){dq.value=P[6]||'';sq.value=P[7]||''}};if(e.target.form)updSum(e.target.form);return}
  if(e.target.matches&&e.target.matches('[data-size]')){e.target.closest('form').querySelector('.custom-size').hidden=e.target.value!=='custom';if(e.target.form)updSum(e.target.form);return}
  if(e.target.id==='set-logo-file'){resizeLogo(f).then(d=>{mutate(`Logo ${S.lab} diperbarui`,()=>{S.logo=d});hap([25,50,25]);renderSet();reHome()}).catch(err=>{hap([45,70,45]);toast('Logo tidak bisa dibaca: '+err.message)});e.target.value='';return}if(e.target.id==='set-imp'){closeSet();closeHome();if(V.view!=='lab')openLab();importFile(f)}else if(e.target.id==='set-impT'){importTypes(f);setTimeout(renderSet,400)}e.target.value=''});
