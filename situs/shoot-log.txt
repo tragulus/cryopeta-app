@@ -1,6 +1,6 @@
 ok  hero-3d
 ok  laci
-id kotak contoh: {"unit":"lno7lr6d","box":"ehq4l6eq","full":"A3","empty":"B6"}
+id kotak contoh: {"unit":"cwpvpen5","box":"muemu69e","full":"A3","empty":"B6"}
 ok  unit
 ok  kotak
 ok  label
@@ -13,7 +13,7 @@ ok  gelap
 ok  laptop
 ok  hero-3d-en
 ok  laci-en
-en kotak contoh: {"unit":"vfc9lza2","box":"ac67ijpn","full":"A3","empty":"B6"}
+en kotak contoh: {"unit":"5hq7kga4","box":"s2oy0kho","full":"A3","empty":"B6"}
 ok  unit-en
 ok  kotak-en
 ok  label-en
