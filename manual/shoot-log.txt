@@ -4,7 +4,7 @@ ok  03-lab-3d
 ok  03b-laci
 ok  04-lab-panel
 ok  05-pilih-lab
-kotak contoh: {"unit":"c9zz0yk4","box":"646i7cns","full":"A3","empty":"B6"}
+kotak contoh: {"unit":"b65axiad","box":"qh7fsqok","full":"A3","empty":"B6"}
 ok  06-unit
 ok  07-unit-panel
 ok  08-kotak
@@ -33,4 +33,4 @@ ok  30-gelap-lab
 ok  31-android-panduan
 ok  32-laptop-beranda
 ok  33-laptop-kotak
-ok  CryoPeta-Manual.pdf 4755 KB
+ok  CryoPeta-Manual.pdf 4761 KB
