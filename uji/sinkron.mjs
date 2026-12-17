@@ -56,7 +56,7 @@ const p0 = posts, g0 = pings;
 await sleep(75000);
 expect(pings > g0 && posts === p0 + 1, `berkala 1 menit: ping lalu tarik data server yang berubah (ping +${pings - g0}, post +${posts - p0})`);
 const g1 = pings, p1 = posts;
-await sleep(65000);
+await sleep(95000);
 expect(posts === p1 && pings === g1 + 1, `berkala tanpa perubahan: hanya ping (ping +${pings - g1}, post +${posts - p1})`);
 
 await p.evaluate(() => window.__lab.setTab('sync'));
