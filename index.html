@@ -386,9 +386,9 @@ body.prepv{overflow:hidden}
 #home .ilinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px}
 :root[data-accent=babyblue]{--front1:#155e8a;--front2:#0a2a42;--front3:#051826;--frontacc:#8ecdf0;--frontmut:#bfe3f7;--acc:var(--LD-L,#1479b8) var(--LD-D,#8ecdf0);--accbg:var(--LD-L,#e3f2fc) var(--LD-D,#0a2438)}:root[data-accent=pink]{--front1:#8e2453;--front2:#33101f;--front3:#1d0812;--frontacc:#f9a8c9;--frontmut:#fbcfe0;--acc:var(--LD-L,#c2185b) var(--LD-D,#f9a8c9);--accbg:var(--LD-L,#fde7f1) var(--LD-D,#33101f)}:root[data-accent=lavender]{--front1:#4338ca;--front2:#1e1b4b;--front3:#100e2e;--frontacc:#a5b4fc;--frontmut:#c7d2fe;--acc:var(--LD-L,#4f46e5) var(--LD-D,#a5b4fc);--accbg:var(--LD-L,#e8eafd) var(--LD-D,#171a38)}:root[data-accent=mint]{--front1:#065f46;--front2:#0b2a22;--front3:#051a14;--frontacc:#6ee7b7;--frontmut:#a7f3d0;--acc:var(--LD-L,#047857) var(--LD-D,#6ee7b7);--accbg:var(--LD-L,#e0f7ec) var(--LD-D,#0b2a22)}:root[data-accent=peach]{--front1:#9a4a12;--front2:#2e1c0a;--front3:#1c1005;--frontacc:#fdba74;--frontmut:#fed7aa;--acc:var(--LD-L,#b45309) var(--LD-D,#fdba74);--accbg:var(--LD-L,#fff0e2) var(--LD-D,#2e1c0a)}:root[data-accent=lilac]{--front1:#7e3aa8;--front2:#281238;--front3:#170a21;--frontacc:#e0aaff;--frontmut:#f0d0ff;--acc:var(--LD-L,#8b3fbf) var(--LD-D,#e0aaff);--accbg:var(--LD-L,#f6e8fd) var(--LD-D,#281238)}:root[data-accent=teal]{--front1:#115e59;--front2:#0b2a28;--front3:#051a18;--frontacc:#5eead4;--frontmut:#99f6e4;--acc:var(--LD-L,#0f766e) var(--LD-D,#5eead4);--accbg:var(--LD-L,#e6f7f5) var(--LD-D,#0b2a28)}
 #set .sw{display:flex;gap:10px;flex:none}#set .sw button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--line)}#set .sw button.on{border-color:var(--ink)}
-#set .sdlg{position:fixed;inset:0;z-index:2;background:rgba(3,8,18,.55);display:flex;align-items:flex-end;justify-content:center}#set .sdlg>div{width:min(520px,100%);max-height:92%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;gap:10px}@media (min-width:700px){#set .sdlg{align-items:center}#set .sdlg>div{border-radius:20px}}
-#set .sdlg h3{margin:0;font:800 19px Inter,sans-serif}#set .sdlg label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--mut)}#set .sdlg input[type=password],#set .sdlg input[type=text]{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 18px Inter,sans-serif;letter-spacing:.2em}
-#set .ropt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink)!important;flex-direction:row!important}#set .ropt input{margin-top:3px;width:auto;flex:none}#set .ropt b{display:block;font-size:15px}#set .ropt small{color:var(--mut);font-size:13px}#set .dbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}#set .dbtn button{border-radius:12px;padding:12px 16px;font:700 15px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink)}#set .dbtn .dz{background:#b91c1c;color:#fff;border-color:#b91c1c}#set .dbtn .ok{background:var(--acc);color:var(--bg);border-color:var(--acc)}#set .derr{color:#dc2626;font-weight:600;font-size:14px;margin:0}
+#set .sdlg,#dlg .sdlg{position:fixed;inset:0;z-index:2;background:rgba(3,8,18,.55);display:flex;align-items:flex-end;justify-content:center}#set .sdlg>div,#dlg .sdlg>div{width:min(520px,100%);max-height:92%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;gap:10px}@media (min-width:700px){#set .sdlg,#dlg .sdlg{align-items:center}#set .sdlg>div,#dlg .sdlg>div{border-radius:20px}}
+#set .sdlg h3,#dlg .sdlg h3{margin:0;font:800 19px Inter,sans-serif}#set .sdlg label,#dlg .sdlg label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--mut)}#set .sdlg input[type=password],#set .sdlg input[type=text],#dlg .sdlg input[type=text]{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 18px Inter,sans-serif;letter-spacing:.2em}
+#set .ropt,#dlg .ropt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink)!important;flex-direction:row!important}#set .ropt input,#dlg .ropt input{margin-top:3px;width:auto;flex:none}#set .ropt b,#dlg .ropt b{display:block;font-size:15px}#set .ropt small,#dlg .ropt small{color:var(--mut);font-size:13px}#set .dbtn,#dlg .dbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}#set .dbtn button,#dlg .dbtn button{border-radius:12px;padding:12px 16px;font:700 15px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink)}#set .dbtn .dz,#dlg .dbtn .dz{background:#b91c1c;color:#fff;border-color:#b91c1c}#set .dbtn .ok,#dlg .dbtn .ok{background:var(--acc);color:var(--bg);border-color:var(--acc)}#set .derr,#dlg .derr{color:#dc2626;font-weight:600;font-size:14px;margin:0}
 #scan{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:flex;flex-direction:column}#scan video{flex:1;min-height:0;width:100%;object-fit:cover}#scan .sbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:#0b1b33}#scan .sbar b{flex:1;font:700 17px Inter,sans-serif}#scan .sbar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:700 20px Inter,sans-serif;cursor:pointer}#scan .shint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);text-align:center;font:600 15px Inter,sans-serif;text-shadow:0 1px 4px #000;padding:0 20px}#scan .sfr{position:absolute;left:50%;top:55%;width:min(64vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #67e8f9;border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 #home .empty1 p{margin:4px 0 0;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--frontacc) 10%,transparent);border:1px dashed color-mix(in srgb,var(--frontacc) 45%,transparent);color:#d6ecf7;font-size:14.5px;line-height:1.5}
 #home .lcard{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;font:inherit}#home .lcard.on{border-color:var(--frontacc);background:color-mix(in srgb,var(--frontacc) 12%,transparent)}#home .lcard i{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--frontacc) 16%,transparent);color:var(--frontacc);font:800 16px Inter,sans-serif;font-style:normal}#home .lcard b{display:block;font-size:16px}#home .lcard small{display:block;color:#b9c9e0;font-size:13px;margin-top:2px}#home .lcard span{flex:1;min-width:0}#home .lcard em{font-style:normal;color:var(--frontmut);font-size:20px}#home .lacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#home .lacts button{padding:13px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#home .lacts button.p{grid-column:1/-1;background:#fff;color:#0b1b33;border-color:#fff;font-weight:800}#home .lh{font:800 clamp(26px,7.5vw,32px)/1.2 Inter,system-ui,sans-serif;margin:18px 0 2px;padding-top:2px}#home .lsub{margin:0 0 4px;color:#c9d7ea}#home .llist{display:flex;flex-direction:column;gap:8px}
@@ -758,7 +758,7 @@ a.btn:focus-visible,.drow:focus-visible,#tabs button:focus-visible,#fab:focus-vi
 #set .sb[data-s=labLogoDel]{color:var(--danger);background:transparent}
 #set .seg button{min-height:44px}
 #set .ib,#doc .ib{width:48px;height:48px;background:var(--surface)}
-#set .dbtn button{min-height:48px;border-radius:999px;padding:12px 20px}
+#set .dbtn button,#dlg .dbtn button{min-height:48px;border-radius:999px;padding:12px 20px}
 #doc .dtabs button{min-height:44px}
 #home .ib,#scan .sbar button,#wz .wb{width:48px;height:48px}
 #home .lacts button{min-height:48px;border-radius:999px}
@@ -874,6 +874,22 @@ body.drwv{overflow:hidden}
  .card{padding:18px}
 }
 @media(max-width:350px){#tabs button.on b{display:none}#tabs button.on{flex:0 0 56px;padding:0}}
+/* v0.25 keamanan data: dialog, halaman pemulihan, banner gagal simpan, salinan pengaman */
+#dlg{position:relative;z-index:80;color:var(--ink)}#dlg[hidden],#recover[hidden],#savefail[hidden]{display:none}
+#dlg .sdlg{z-index:80}#dlg .sdlg p{margin:0;overflow-wrap:anywhere}#dlg .sdlg>div{box-sizing:border-box;max-height:calc(92% - var(--failh,0px))}
+#dlg .dbtn,#set .dbtn{flex-wrap:wrap}#dlg .dbtn button{min-height:48px}
+#dlg .warnbox{background:var(--warnbg);color:var(--ink);border:1px solid var(--warn);border-radius:12px;padding:10px 12px;font-weight:600}
+#dlg ul{margin:0;padding:8px 10px 8px 26px;max-height:26vh;overflow:auto;border:1px solid var(--line);border-radius:12px;font-size:13.5px;flex:none;overflow-wrap:anywhere}
+#recover{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--bg);color:var(--ink)}
+#recover .rc{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 28px) 18px calc(env(safe-area-inset-bottom,0px) + 24px)}
+#recover h1{font:800 24px/1.25 Inter,system-ui,sans-serif;margin:0}#recover p{margin:0}#recover .btn{width:100%;min-height:48px}
+.snap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;border-top:1px solid var(--line)}.snap:first-child{border-top:0}
+.snap>span{flex:1 1 180px;min-width:0}.snap b{display:block;font-size:14.5px}.snap small{display:block;color:var(--mut)}.snap .sb2{display:flex;gap:8px}.snap .sb2 button{min-height:48px}
+#savefail{position:fixed;left:0;right:0;top:0;z-index:90;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:#b91c1c;color:#fff;font-size:13.5px;line-height:1.35}
+#savefail .sfb{display:flex;gap:8px}#savefail button{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #fff;background:#fff;color:#7f1d1d;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+body.savefail{padding-top:var(--failh,0px);box-sizing:border-box}
+body.savefail #home,body.savefail #find,body.savefail #prep,body.savefail #intro,body.savefail #set,body.savefail #doc,body.savefail #wz,body.savefail #scan,body.savefail #drw,body.savefail #recover{top:var(--failh,0px)}
+#toast{z-index:96}
 </style>
 
 <script>try{var a=localStorage.getItem('cryopeta.accent');a={green:'mint',purple:'lilac',rose:'pink'}[a]||a;if(a&&a!=='blue')document.documentElement.dataset.accent=a}catch(e){}</script>
@@ -903,6 +919,7 @@ body.drwv{overflow:hidden}
 <div id="home" hidden></div><div id="find" hidden></div><div id="prep" hidden></div><div id="intro" hidden></div><div id="doc" hidden data-notr></div><div id="set" hidden data-notr></div><div id="wz" hidden></div>
 <div id="drw" hidden></div>
 <div id="toast" hidden></div>
+<div id="recover" hidden data-notr></div><div id="dlg" hidden data-notr></div><div id="savefail" hidden data-notr role="alert"></div>
 <button id="fab" type="button" aria-label="Tambah sampel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Sampel</span></button>
 <nav id="tabs" aria-label="Menu utama"><button type="button" data-tab="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14M9 6v1.5M9 13.5V16"/></svg><span>Penyimpanan</span><b aria-hidden="true">Lab</b></button><button type="button" data-tab="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Cari</span><b aria-hidden="true">Cari</b></button><button type="button" data-tab="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>Siapkan sampel</span><b aria-hidden="true">Siapkan</b></button><button type="button" data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Pengaturan</span><b aria-hidden="true">Atur</b></button></nav>
 
@@ -14392,12 +14409,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 </script>
 <script>
 // Data dari aplikasi Android 0.23.0 (Flutter): dipindah sekali ke localStorage sebelum aplikasi memuat data.
-try{const A=window.CryoAndroid;if(A&&A.flutterData){const r=A.flutterData();if(r){const o=JSON.parse(r),d=o.db&&JSON.parse(o.db);if(d&&Array.isArray(d.labs)&&d.labs.length){localStorage.setItem('labsampel3d.v2',JSON.stringify(d));const P=o.prefs||{};for(const k in P){if(/^(cryopeta\.(lang|theme|accent|user|pin|intro|lastBackup|label|boxview|gsync\.url|gsync\.ts|gsync\.last)|labsampel3d\.v2\.cur)$/.test(k)&&typeof P[k]==='string')localStorage.setItem(k,P[k])}if(d.cur)localStorage.setItem('labsampel3d.v2.cur',d.cur)}A.flutterDone()}}}catch(e){}
+try{const A=window.CryoAndroid;if(A&&A.flutterData){const r=A.flutterData();if(r){const o=JSON.parse(r),d=o.db&&JSON.parse(o.db);if(d&&Array.isArray(d.labs)&&d.labs.length){const nx=JSON.stringify(d),old=localStorage.getItem('labsampel3d.v2');if(old&&old!==nx)window.__preMigrate=old;localStorage.setItem('labsampel3d.v2',nx);const P=o.prefs||{};for(const k in P){if(/^(cryopeta\.(lang|theme|accent|user|pin|intro|lastBackup|label|boxview|gsync\.url|gsync\.ts|gsync\.last)|labsampel3d\.v2\.cur)$/.test(k)&&typeof P[k]==='string')localStorage.setItem(k,P[k])}if(d.cur)localStorage.setItem('labsampel3d.v2.cur',d.cur)}A.flutterDone()}}}catch(e){}
 window.addEventListener('error',e=>{const p=document.getElementById('panel');if(p&&/Memuat/.test(p.textContent))p.innerHTML='<p><b>Aplikasi gagal dimuat.</b></p><p class="mut">'+String(e.message||e).replace(/[<>&]/g,'')+'</p>'});
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='labsampel3d.v1',APP_VERSION='0.25.0';
+const KEY='labsampel3d.v1',APP_VERSION='0.26.0';
 const TYPES=[['Stok gliserol','#f2b62e'],['DNA','#3b82f6'],['RNA','#8b5cf6'],['Protein','#10b981'],['Sel','#ec4f7f'],['Serum/plasma','#f97316'],['Jaringan','#a16207'],['Semen/sperma','#0ea5e9'],['Embrio','#d946ef'],['Lainnya','#64748b']];
 const TPAL=['#f2b62e','#3b82f6','#8b5cf6','#10b981','#ec4f7f','#f97316','#a16207','#0ea5e9','#d946ef','#14b8a6','#84cc16','#e11d48','#6366f1','#facc15','#64748b'];
 const TY=()=>(S&&Array.isArray(S.types)&&S.types.length)?S.types:TYPES;
@@ -14443,8 +14460,8 @@ function rackPath(id){const x=findRack(id);return x?`${x.u.name} › ${x.r.name}
 function rackOpts(exclude){return S.units.map(u=>`<optgroup label="${esc(u.name)}">${u.racks.map(r=>`<option value="${r.id}"${r.id===exclude||r.boxes.length>=r.cap?' disabled':''}>${esc(r.name)} (${r.boxes.length}/${r.cap}${r.id===exclude?', sekarang':r.boxes.length>=r.cap?', penuh':''})</option>`).join('')}</optgroup>`).join('')}
 function moveBox(boxId,rackId){const x=findBox(boxId),t=findRack(rackId);if(!x||!t)return;if(t.r.boxes.length>=t.r.cap){toast(`${t.r.name} penuh`);return}if(x.b.kind==='straw'&&t.u&&t.u.type!=='ln2'&&!isBench(t.u)){toast('Goblet straw hanya bisa disimpan di tangki LN2.');return}
  const toBench=isBench(t.u),fromBench=isBench(x.u);
- mutate(`Kotak ${x.b.name} dipindah ${x.u.name} › ${x.r.name} → ${t.u.name} › ${t.r.name}`,()=>{x.r.boxes=x.r.boxes.filter(b=>b!==x.b);t.r.boxes.push(x.b);
-  if(toBench&&!fromBench){x.b.home=x.r.id;x.b.outAt=Date.now();Object.values(x.b.s).forEach(o=>{if(o)o.ft=(o.ft||0)+1})}else if(!toBench){delete x.b.home;delete x.b.outAt}});openBox(boxId)}
+ if(mutate(`Kotak ${x.b.name} dipindah ${x.u.name} › ${x.r.name} → ${t.u.name} › ${t.r.name}`,()=>{x.r.boxes=x.r.boxes.filter(b=>b!==x.b);t.r.boxes.push(x.b);
+  if(toBench&&!fromBench){x.b.home=x.r.id;x.b.outAt=Date.now();Object.values(x.b.s).forEach(o=>{if(o)o.ft=(o.ft||0)+1})}else if(!toBench){delete x.b.home;delete x.b.outAt}}))openBox(boxId)}
 function outList(){const o=[];for(const x of allBoxes()){if(x.b.outAt)o.push({k:'box',x,t:x.b.outAt});for(const [p,s] of Object.entries(x.b.s))if(s.outAt)o.push({k:'s',x,p,s,t:s.outAt})}return o.sort((a,b)=>a.t-b.t)}
 const capSummary=(r,c,p)=>`Kapasitas: ${r} rak × ${c} kotak = ${r*c} kotak · ${(r*c*p).toLocaleString(LOC())} posisi tabung`;
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -14492,14 +14509,39 @@ function seedL(){const x=seed();if(langNow()!=='en')return x;const ty=t=>TYPES_E
  for(const u of x.units){u.name=enSeedStr(u.name);for(const r of u.racks){r.name=enSeedStr(r.name);for(const b of r.boxes){b.name=enSeedStr(b.name);for(const k in b.s){const o=b.s[k];if(o){o.name=enSeedStr(o.name);o.type=ty(o.type);o.qty=o.qty.replace(',','.')}}}}}return x}
 const CAPMAX=120,HASDEEP=u=>['upright','small','fridge'].includes(u.type);
 function normalize(x){if(!safeImg(x.logo)||String(x.logo).length>70000)delete x.logo;if(!Array.isArray(x.fields))x.fields=[];x.types=Array.isArray(x.types)?x.types.filter(t=>Array.isArray(t)&&String(t[0]||'').trim()).map(t=>[String(t[0]).trim(),hexOk(t[1])?t[1]:'#94a3b8']):[];if(!x.types.length)x.types=TYPES.map(t=>langNow()==='en'?[TYPES_EN[t[0]]||t[0],t[1]]:[...t]);for(const u of x.units){if(!UTYPES[u.type])u.type='upright';u.rackCap=Math.max(1,+u.rackCap||DEFCAP[u.type]);if(!u.boxSize)u.boxSize=u.type==='ln2'?'box10':u.type==='bench'?'plate96':'box9';for(const r of u.racks){r.cap=Math.max(+r.cap||u.rackCap,r.boxes.length,1);r.deep=Math.min(4,Math.max(1,+r.deep||1));r.stack=Math.min(6,Math.max(1,+r.stack||1))}}return x}
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.units))return normalize(j)}catch(e){}return normalize(seedL())}
-const KEY2='labsampel3d.v2';let DB;
-function loadDB(){try{const j=JSON.parse(localStorage.getItem(KEY2));if(j&&Array.isArray(j.labs)&&j.labs.length){j.labs.forEach(normalize);return j}}catch(e){}const one=load();one.id=one.id||uid();return {v:2,cur:one.id,labs:[one]}}
+/* satu pemeriksa untuk loadDB dan pulihkan cadangan. j = hasil JSON.parse (bukan data yang sedang dipakai).
+   Wadah yang hilang diisi kosong (dihitung "diperbaiki"); tipe yang salah ditolak. */
+function checkDB(j){let repaired=0,samples=0;
+ const bad=w=>{throw new Error(w)},obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ const list=(o,k)=>{if(o[k]===undefined||o[k]===null){o[k]=[];repaired++}else if(!Array.isArray(o[k]))bad(k);return o[k]};
+ const named=(o,d)=>{if(!obj(o))bad(d);if(typeof o.name!=='string'){o.name=o.name==null?d:String(o.name);repaired++}if(!o.id)o.id=uid()};
+ const dim=v=>Number.isInteger(+v)&&+v>=1&&+v<=100;
+ try{if(!obj(j))bad('json');
+  const single=j.labs===undefined&&Array.isArray(j.units),labs=single?[j]:j.labs;if(!Array.isArray(labs)||!labs.length)bad('labs');
+  const hadName=single&&typeof j.lab==='string'?j.lab:'';
+  for(const l of labs){if(!obj(l))bad('lab');if(typeof l.lab!=='string'){l.lab=l.lab==null?'Lab':String(l.lab);if(!single)repaired++}if(!l.id)l.id=uid();
+   list(l,'log');if(!list(l,'fields').every(obj))bad('fields');
+   for(const u of list(l,'units')){named(u,'Unit');
+    for(const r of list(u,'racks')){named(r,'Rak');
+     for(const b of list(r,'boxes')){named(b,'Kotak');if(!dim(b.rows)||!dim(b.cols))bad('rows/cols');b.rows=+b.rows;b.cols=+b.cols;
+      if(b.s===undefined||b.s===null){b.s={};repaired++}else if(!obj(b.s))bad('s');
+      for(const [p,x] of Object.entries(b.s)){if(x===null){delete b.s[p];repaired++;continue}if(!obj(x)||!/^\s*[A-Za-z]\s*\d+\s*$/.test(p))bad('sample');samples++}}}}}
+  labs.forEach(normalize);
+  return {db:{v:2,cur:labs.some(l=>l.id===j.cur)?j.cur:labs[0].id,labs},labs:labs.length,samples,repaired,single,hadName,error:''}}
+ catch(e){return {db:null,labs:0,samples:0,repaired:0,error:String(e&&e.message||e)}}}
+function parseDB(raw){let j;try{j=JSON.parse(raw)}catch(e){return {error:'json'}}return checkDB(j)}
+const KEY2='labsampel3d.v2',REVK=KEY2+'.rev',CURK=KEY2+'.cur';let DB;
+/* BROKEN: data tersimpan ada tapi tidak bisa dibaca; dibiarkan apa adanya, save() dan sinkron diblokir */
+let BROKEN=null,myRaw=null,myRev='';
+function loadDB(){let v1=null;try{myRev=localStorage.getItem(REVK)||'';myRaw=localStorage.getItem(KEY2);if(myRaw===null)v1=localStorage.getItem(KEY)}catch(e){}
+ const raw=myRaw!==null?myRaw:v1;
+ if(!REMOTE&&raw!==null){const c=parseDB(raw);if(!c.error)return c.db;BROKEN={raw}}
+ const x=normalize(seedL());x.id=x.id||uid();return {v:2,cur:x.id,labs:[x]}}
 const REMOTE=!!(window.google&&google.script&&google.script.run);let SHEET_URL='';
 let RV=0,USER=(()=>{try{return localStorage.getItem('cryopeta.user')||''}catch(e){return ''}})(),syncBusy=false,syncAgain=false,syncT=0,dirty=false;
 function gs(fn,...a){return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))}
 function syncStatus(t,cls){const el=document.getElementById('sync');if(!el)return;el.hidden=!t;el.textContent=t||'';el.className=cls||''}
-function savePref(){if(REMOTE){try{localStorage.setItem(KEY2+'.cur',DB.cur)}catch(e){}}else save()}
+function savePref(){try{localStorage.setItem(CURK,DB.cur)}catch(e){}}
 async function push(){if(syncBusy){syncAgain=true;return}syncBusy=true;syncStatus('Menyimpan…','');
  try{const r=JSON.parse(await gs('saveData',JSON.stringify({v:2,labs:DB.labs}),RV));
   if(r.ok){RV=r.version;if(!syncAgain)dirty=false;syncStatus('Tersimpan di Sheet','ok')}
@@ -14509,7 +14551,7 @@ async function push(){if(syncBusy){syncAgain=true;return}syncBusy=true;syncStatu
  finally{syncBusy=false;if(syncAgain){syncAgain=false;push()}}}
 function applyRemote(db,ver){const labs=(db&&db.labs||[]).map(l=>normalize({...l,units:l.units||[],log:l.log||[]}));
  if(!labs.length)labs.push(normalize({id:uid(),lab:'Lab saya',units:[],fields:[],log:[]}));
- let cur='';try{cur=localStorage.getItem(KEY2+'.cur')||''}catch(e){}
+ let cur='';try{cur=localStorage.getItem(CURK)||''}catch(e){}
  DB={v:2,cur:labs.some(l=>l.id===(DB&&DB.cur))?DB.cur:labs.some(l=>l.id===cur)?cur:labs[0].id,labs};S=DB.labs.find(l=>l.id===DB.cur);RV=ver;undoStack=[];
  if(started){fixView();renderLabSel();rebuild(false);renderPanel()}}
 
@@ -14520,6 +14562,7 @@ const gsUrl=()=>{try{return localStorage.getItem(GSK+'url')||''}catch(e){return 
 const gsTs=()=>{try{return +localStorage.getItem(GSK+'ts')||0}catch(e){return 0}};
 const gsSet=(k,v)=>{try{localStorage.setItem(GSK+k,String(v))}catch(e){}};
 const gsGet=k=>{try{return localStorage.getItem(GSK+k)}catch(e){return null}};
+const gsOff=()=>['url','ts','last','dirty','sv','chk'].forEach(k=>gsDel(k));
 const gsDel=k=>{try{localStorage.removeItem(GSK+k)}catch(e){}};
 let gsBusy=false,gsTimer=0,gsApplying=false,gsAgain=false;
 /* Jadwal otomatis (Pengaturan): cek pembaruan tiap <upd> jam (0 = mati), sinkron <deb> detik sesudah perubahan,
@@ -14579,15 +14622,18 @@ function gsRebuild(items){const live=items.filter(i=>!i.del).sort((a,b)=>(a.ord|
   lab._del=items.filter(i=>i.del&&i.lab===li.lab).map(i=>({k:i.k,type:i.type,parent:i.parent,id:i.id,u:i.u,by:i.by}));
   if(!lab._del.length)delete lab._del;if(!Array.isArray(lab.log))lab.log=[];return lab});
  return {v:2,labs}}
-function gsStamp(beforeLab){try{const now=Date.now(),user=USER||'';
+/* tandai yang berubah di lab terhadap beforeLab, supaya menang saat digabung dengan data Google */
+function gsStamp(beforeLab,lab=S){try{const now=Date.now(),user=USER||'';
  const old={};gsFlatten({labs:[beforeLab]}).forEach(it=>old[it.k]=it);
- const live={};const lab=S;live['lab|'+lab.id+'|'+lab.id]=lab;
+ const live={};live['lab|'+lab.id+'|'+lab.id]=lab;
  (lab.fields||[]).forEach(f=>live['field|'+lab.id+'|'+f.id]=f);
  (lab.units||[]).forEach(u=>{live['unit|'+lab.id+'|'+u.id]=u;(u.racks||[]).forEach(r=>{live['rack|'+lab.id+'|'+r.id]=r;
   (r.boxes||[]).forEach(b=>{live['box|'+lab.id+'|'+b.id]=b;Object.keys(b.s||{}).forEach(pos=>live['sample|'+lab.id+'|'+b.id+'@'+pos]=b.s[pos])})})});
+ /* yang dibuat lagi di tempat lama bukan hapusan lagi */
+ if(lab._del){lab._del=lab._del.filter(d=>!live[d.k]);if(!lab._del.length)delete lab._del}
  const neu=gsFlatten({labs:[lab]}),keys=new Set();
  neu.forEach(it=>{keys.add(it.k);if(it.del)return;const o=old[it.k];
-  const d=gsStrip(it.d,['log']),od=o?gsStrip(o.d,['log']):null;
+  const d=gsStrip(it.d,['log','_del']),od=o?gsStrip(o.d,['log','_del']):null;
   if((!o||o.parent!==it.parent||o.ord!==it.ord||JSON.stringify(od)!==JSON.stringify(d))&&live[it.k]){live[it.k]._u=now;live[it.k]._by=user}});
  Object.values(old).forEach(it=>{if(keys.has(it.k)||it.del)return;
   lab._del=(lab._del||[]).filter(d=>d.k!==it.k);
@@ -14597,34 +14643,59 @@ async function gsPost(payload,keep){const body=JSON.stringify(payload);
  /* keepalive: kiriman saat aplikasi ditutup tetap jalan; browser membatasinya 64 KB */
  const r=await gsFetch(gsUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:!!keep&&body.length<60000});
  if(!r||!r.ok)throw new Error((r&&r.error)||'jawaban tidak dikenali');return r}
-function gsApplyItems(items){if(!items||!items.length)return false;
- const merged=gsMerge(gsFlatten(DB),items),d=gsRebuild(merged);
- if(!d.labs.length)return false;
+/* Terapkan data Google ke perangkat: salinan pengaman dulu bila ada isi lokal yang hilang atau berganti,
+   lalu simpan; bila penyimpanan gagal, memori kembali seperti semula dan penanda sinkron tidak maju. */
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(n=>[n,x[n]])):x);
+let gsNoSnap=false;
+function gsPlan(items){if(!items||!items.length)return null;
+ const mine=gsFlatten(DB),d=gsRebuild(gsMerge(mine,items));if(!d.labs.length)return null;
  d.labs.forEach(l=>{const old=DB.labs.find(x=>x.id===l.id);if(!old)return;const seen=new Set(),all=[];
   [...(l.log||[]),...(old.log||[])].forEach(g=>{const k=g.t+'|'+g.m+'|'+(g.u||'');if(!seen.has(k)){seen.add(k);all.push(g)}});
   l.log=all.sort((a,b)=>b.t-a.t).slice(0,300)});
- gsApplying=true;applyRemote(d,RV);gsApplying=false;
- try{localStorage.setItem(KEY2,JSON.stringify(DB))}catch(e){}
- return true}
+ const c=checkDB(JSON.parse(JSON.stringify(d)));if(c.error)throw new Error('data dari Google tidak bisa dibaca');
+ const sig=it=>canon([it.parent,gsStrip(it.d,['log','_del','_u','_by'])]),nu={};
+ gsFlatten(c.db).forEach(it=>{if(!it.del)nu[it.k]=sig(it)});
+ const core=labs=>canon(labs.map(l=>gsStrip(l,['log','_del'])));
+ return {db:c.db,lost:mine.some(it=>!it.del&&nu[it.k]!==sig(it)),changed:core(c.db.labs)!==core(DB.labs)}}
+function gsAdopt(p){const full=()=>{throw new Error('penyimpanan perangkat penuh atau ditolak')},put=()=>{gsApplying=true;try{return save(true)}finally{gsApplying=false}};
+ if(!p.changed){ /* hanya riwayat: tampilan, form, dan Batalkan tidak terganggu */
+  const old=DB.labs.map(l=>[l,l.log,l._del]);
+  p.db.labs.forEach(n=>{const l=DB.labs.find(x=>x.id===n.id);l.log=n.log;if(n._del)l._del=n._del;else delete l._del});
+  if(!put()){old.forEach(([l,g,d])=>{l.log=g;if(d)l._del=d;else delete l._del});full()}return}
+ const before=formFp(),id=S.id,prev=DB,prevS=S;DB=p.db;S=DB.labs.find(l=>l.id===id)||DB.labs[0];DB.cur=S.id;
+ if(!put()){DB=prev;S=prevS;full()}
+ undoStack=[];if(S.id!==id)V={view:'lab'};
+ if(busy()){if(formFp()!==before)V.conflict=true;clearInterval(pendT);pendT=setInterval(()=>{if(!busy())refreshAll()},500)}else refreshAll()}
+async function gsTake(items,manual){
+ const plan=()=>{pullTab();if(SAVEFAIL&&stale())throw new Error('data belum tersimpan');return gsPlan(items)};
+ let p=plan();
+ if(p&&p.lost&&!gsNoSnap){if(!await safeSnap('Sebelum mengambil data Google')){if(manual)noSnapDlg(()=>{gsNoSnap=true;gsSync(true)});throw new Error('salinan pengaman tidak bisa dibuat')}
+  p=plan()} /* hitung ulang: mungkin ada edit selagi menyalin */
+ if(p)gsAdopt(p)}
 async function gsRestoreBackup(){const r=await gsPost({action:'backups'}),dates=r.dates||[];
  if(!dates.length){toast('Belum ada backup di server. Backup dibuat otomatis saat sinkron.');return}
  const pick=prompt('Pulihkan backup tanggal (yyyy-MM-dd):\n'+dates.join('\n'),dates[0]);
- if(!pick)return;const r2=await gsPost({action:'restore',date:pick.trim(),user:USER||''});
- gsApplyItems(r2.items);gsSet('last',Date.now());toast('Dipulihkan dari backup '+pick.trim());fixView();rebuild(false);renderPanel()}
+ if(!pick)return;
+ const go=async()=>{const r2=await gsPost({action:'restore',date:pick.trim(),user:USER||''});gsDel('sv');
+  await gsTake(r2.items,true);gsSet('last',Date.now());toast('Dipulihkan dari backup '+pick.trim())};
+ if(gsNoSnap||await safeSnap('Sebelum memulihkan backup Google'))await go();
+ else noSnapDlg(()=>{gsNoSnap=true;go().catch(e=>toast('Gagal: '+e.message))})}
 /* Hemat kuota Apps Script: tanpa perubahan lokal, cek dulu versi server (ping ringan);
    sinkron penuh hanya bila ada perubahan lokal atau data server berubah sejak sinkron terakhir. */
 async function gsSync(manual,why){
- const url=gsUrl();if(!url||REMOTE)return;
+ const url=gsUrl();if(!url||REMOTE||BROKEN)return;
  if(gsBusy){if(manual||why==='change'||why==='close')gsAgain=true;return}
- gsBusy=true;const d0=gsGet('dirty');
+ gsBusy=true;
  try{
+  pullTab();if(SAVEFAIL&&stale())throw new Error('data belum tersimpan');
+  const d0=gsGet('dirty');
   if(!manual&&!d0&&gsGet('sv')){
    const p=await gsTest(url);
    if(url+'|'+p.version===gsGet('sv')){gsSet('chk',Date.now());return}
   }
   syncStatus('Menyinkronkan ke Google…','');
   const r=await gsPost({action:'sync2',user:USER||'',items:gsFlatten(DB)},why==='close');
-  gsApplyItems(r.items);
+  await gsTake(r.items,manual);
   const now=Date.now();gsSet('ts',r.ts||now);gsSet('last',now);gsSet('chk',now);
   if(r.version!=null)gsSet('sv',url+'|'+r.version);else gsDel('sv');
   if(gsGet('dirty')===d0)gsDel('dirty');
@@ -14645,13 +14716,95 @@ document.addEventListener('visibilitychange',()=>cryoLife(!document.hidden));
 addEventListener('pagehide',()=>cryoLife(false));
 setInterval(()=>{const m=autoCfg('per');if(!gsVis||!m||REMOTE||!gsUrl()||gsBusy)return;
  if(Date.now()-(+gsGet('chk')||0)>=m*60000)gsSync(false,'tick')},30000);
-function save(){if(REMOTE){dirty=true;clearTimeout(syncT);syncT=setTimeout(push,600);syncStatus('Belum tersimpan…','');return}try{localStorage.setItem(KEY2,JSON.stringify(DB));if(!gsApplying){const t=Date.now();gsSet('ts',t);gsSet('dirty',t);gsQueue()}}catch(e){if(/quota/i.test(e.name+e.message))setTimeout(()=>toast('Penyimpanan browser penuh. Kurangi foto atau ekspor cadangan.'),50)}}
+/* true = tersimpan. quiet: pemanggil menangani kegagalan sendiri (memori dikembalikan seperti semula) */
+function save(quiet){if(BROKEN)return false;if(REMOTE){dirty=true;clearTimeout(syncT);syncT=setTimeout(push,600);syncStatus('Belum tersimpan…','');return true}
+ try{if(S)DB.cur=S.id;const raw=JSON.stringify(DB);localStorage.setItem(KEY2,raw);myRaw=raw}catch(e){if(!quiet)setFail(true);return false}
+ try{const r=uid()+uid();localStorage.setItem(REVK,r);myRev=r}catch(e){}
+ savePref();setFail(false);if(!gsApplying){const t=Date.now();gsSet('ts',t);gsSet('dirty',t);gsQueue()}return true}
+
+/* ---------- salinan pengaman (IndexedDB, 10 terbaru) ---------- */
+const SNAPMAX=10,SNAPSYNC='Sebelum mengambil data Google';let snapQ=Promise.resolve();
+function snapTx(mode,fn){return new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('timeout')),8000),end=(f,v)=>{clearTimeout(t);f(v)};
+ const rq=indexedDB.open('cryopeta-safety',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('snaps',{keyPath:'id',autoIncrement:true});
+ rq.onerror=()=>end(no,rq.error);rq.onsuccess=()=>{const db=rq.result;try{const tx=db.transaction('snaps',mode);let out;fn(tx.objectStore('snaps'),v=>out=v);
+   tx.oncomplete=()=>{db.close();end(ok,out)};tx.onabort=tx.onerror=()=>{db.close();end(no,tx.error)}}catch(e){db.close();end(no,e)}}})}
+const snapRun=(mode,fn)=>{const p=snapQ.then(()=>snapTx(mode,fn));snapQ=p.catch(()=>{});return p};
+const nSamples=labs=>labs.reduce((a,l)=>a+l.units.reduce((n,u)=>n+unitN(u),0),0);
+/* string JSON diambil saat itu juga; hasil: true/false, tidak pernah melempar */
+function safeSnap(reason,json){
+ try{if(json===undefined)json=JSON.stringify(DB);if(typeof json!=='string')return Promise.resolve(false)}catch(e){return Promise.resolve(false)}
+ let labs=0,samples=0;try{const j=JSON.parse(json),ls=j.labs||[j];labs=ls.length;samples=nSamples(ls)}catch(e){}
+ const rec={t:Date.now(),reason,app:APP_VERSION,labs,samples,json};
+ try{return snapRun('readwrite',st=>{st.openCursor(null,'prev').onsuccess=e=>{const c=e.target.result;if(c&&c.value.json===json)return;
+   st.add(rec);st.getAll().onsuccess=k=>{const drop=(l,n)=>l.slice(0,Math.max(0,l.length-n)).forEach(x=>st.delete(x.id)),all=k.target.result,syn=all.filter(x=>x.reason===SNAPSYNC);
+    drop(syn,3);drop(all.filter(x=>!syn.slice(0,-3).includes(x)),SNAPMAX)}}}).then(()=>true,()=>false)}catch(e){return Promise.resolve(false)}}
+const snapList=()=>snapRun('readonly',(st,out)=>{st.getAll().onsuccess=e=>out(e.target.result.reverse())});
+const snapClear=()=>snapRun('readwrite',st=>{st.clear()});
+
+/* ---------- dua tab: jangan menulis di atas perubahan tab lain ---------- */
+const STALEMSG='Data baru saja berubah di tab lain dan sudah dimuat. Silakan ulangi.';
+const staleToast=()=>toast(STALEMSG);
+function stale(){if(REMOTE||BROKEN)return false;try{return (localStorage.getItem(REVK)||'')!==myRev||localStorage.getItem(KEY2)!==myRaw}catch(e){return false}}
+let pulling=false,pendT=0;
+/* true = tab ini tertinggal: pemanggil harus membatalkan perubahannya */
+function pullTab(){if(!stale())return false;
+ if(!SAVEFAIL){applyStored();return true}
+ if(!pulling){pulling=true;safeSnap('Perubahan belum tersimpan').then(ok=>{pulling=false;if(ok){setFail(false);applyStored();toast('Perubahan yang belum tersimpan dipindah ke Salinan pengaman. Data dari tab lain dimuat.')}else toast('Tab lain mengubah data. Unduh cadangan dulu, lalu muat ulang.')})}
+ return true}
+const formFp=()=>{const x=V.boxId&&findBox(V.boxId),u=V.unitId&&findUnit(V.unitId);return JSON.stringify([x&&V.pos?x.b.s[V.pos]||null:null,x?[x.b.name,x.b.color,x.b.rows,x.b.cols]:0,u?[u.name,u.type,u.temp,u.code,u.serial,u.racks.map(r=>[r.id,r.name,r.cap,r.deep,r.stack])]:0,S.types,S.lab])};
+function applyStored(){let raw,rev;try{raw=localStorage.getItem(KEY2);rev=localStorage.getItem(REVK)||''}catch(e){return}
+ if(raw===null){setFail(false);location.reload();return} /* dihapus dari tab lain */
+ const c=parseDB(raw);
+ if(c.error){safeSnap('Sebelum memuat perubahan tab lain');BROKEN={raw};myRaw=raw;showRecover();return}
+ /* tanpa revisi baru = ditulis versi lama, yang bisa saja menimpa dengan data usang */
+ if(rev===myRev&&JSON.stringify(c.db.labs)!==JSON.stringify(DB.labs))safeSnap('Sebelum memuat perubahan tab lain');
+ const before=formFp(),id=S.id;myRaw=raw;myRev=rev;DB=c.db;S=DB.labs.find(l=>l.id===id)||DB.labs[0];DB.cur=S.id;undoStack=[];setFail(false);
+ if(S.id!==id)V={view:'lab'};
+ if(busy()){if(formFp()!==before)V.conflict=true;clearInterval(pendT);pendT=setInterval(()=>{if(!busy())refreshAll()},500)}else refreshAll()}
+function busy(){const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden};
+ if(vis('wz')||vis('prep')||vis('intro')||vis('dlg')||SDLG)return true;if(V.mode||(V.quick&&V.quick.step===4))return true;
+ const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return true;
+ return [...document.querySelectorAll('#panel input,#panel textarea,#panel select,#set input[type=text]')].some(e=>/^(checkbox|radio|file|hidden)$/.test(e.type)?false:e.tagName==='SELECT'?[...e.options].some(o=>o.defaultSelected&&!o.selected):e.value!==e.defaultValue)}
+function refreshAll(){clearInterval(pendT);delete V.conflict;fixView();renderLabSel();if(!started)return;try{rebuild(false)}catch(e){console.error(e)}renderPanel();reHome();if(!$('#set').hidden)renderSet()}
+/* form ubah yang sudah terbuka saat isinya berubah di tab lain tidak boleh menimpa */
+function formBlocked(name){if(pullTab()){staleToast();return true}
+ if(V.conflict&&(/^(editSample|useQty|editBox|editUnit|editRack|editLab|saveTypes|move|moveBox)$/.test(name)||V.boxId&&!findBox(V.boxId)||V.unitId&&!findUnit(V.unitId))){V.mode=null;refreshAll();staleToast();return true}return false}
+function checkTab(){if(REMOTE)return;if(BROKEN){let raw=null;try{raw=localStorage.getItem(KEY2)}catch(e){}if(raw!==null&&raw!==BROKEN.raw&&!parseDB(raw).error)location.reload();return}pullTab()}
+if(!REMOTE){addEventListener('storage',e=>{if(e.key===null||e.key===KEY2||e.key===REVK)setTimeout(checkTab,60)});
+ const back=()=>{if(!document.hidden)checkTab()};document.addEventListener('visibilitychange',back);addEventListener('focus',back);addEventListener('pageshow',back)}
+addEventListener('beforeunload',e=>{if(SAVEFAIL){e.preventDefault();e.returnValue=''}});
+
+/* ---------- gagal menyimpan: banner menetap ---------- */
+let SAVEFAIL=false;
+function setFail(v){const was=SAVEFAIL;SAVEFAIL=v;if(!v&&!was)return;renderFail();if(v!==was&&PR&&PR.step==='done')renderPrep()}
+function renderFail(){const el=$('#savefail');el.hidden=!SAVEFAIL;document.body.classList.toggle('savefail',SAVEFAIL);if(!SAVEFAIL){el.innerHTML='';return}
+ el.innerHTML=`<span><b>${L('Perubahan belum tersimpan.','Changes are not saved.')}</b> ${L('Penyimpanan penuh atau ditolak. Jangan tutup aplikasi.','Storage is full or blocked. Do not close the app.')}</span><span class="sfb"><button type="button" data-f="dl">${L('Unduh cadangan','Download backup')}</button><button type="button" data-f="retry">${L('Coba simpan lagi','Try saving again')}</button></span>`;
+ document.documentElement.style.setProperty('--failh',el.offsetHeight+'px')}
+addEventListener('resize',()=>{if(SAVEFAIL)renderFail()});
+$('#savefail').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;if(b.dataset.f==='dl'){dlBackup();return}
+ if(pullTab()){staleToast();return}if(save())toast('Perubahan tersimpan');else toast('Masih belum bisa menyimpan')});
+const dlBackup=(json=JSON.stringify(DB),name=`cryopeta-cadangan-${today()}.json`)=>download(new Blob([json],{type:'application/json'}),name);
+
+/* ---------- dialog ---------- */
+let DLG=null;
+function openDlg(title,html,buttons){DLG=buttons;const el=$('#dlg');
+ el.innerHTML=`<div class="sdlg"><div role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${html}<div class="dbtn">${buttons.map((b,i)=>`<button type="button" class="${b.cls||''}" data-d="${i}">${esc(b.t)}</button>`).join('')}</div></div></div>`;el.hidden=false;kick3D()}
+function closeDlg(){const el=$('#dlg');el.hidden=true;el.innerHTML='';DLG=null;kick3D(8)}
+$('#dlg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b&&DLG){const x=DLG[+b.dataset.d];if(!x.keep)closeDlg();if(x.fn)x.fn();return}if(e.target.classList.contains('sdlg'))closeDlg()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&DLG){e.stopImmediatePropagation();closeDlg()}},true);
+const cancelBtn=()=>({t:L('Batal','Cancel')});
+function noSnapDlg(go,json){openDlg(L('Salinan pengaman tidak bisa dibuat','No safety copy could be made'),
+ `<p>${L('Kalau dilanjutkan, data sekarang tidak bisa dikembalikan dari Salinan pengaman. Unduh cadangan dulu.','If you continue, the current data cannot be brought back from Safety copies. Download a backup first.')}</p>`,
+ [cancelBtn(),{t:L('Unduh cadangan','Download backup'),cls:'ok',keep:1,fn:()=>dlBackup(json)},{t:L('Lanjutkan saja','Continue anyway'),cls:'dz',fn:go}])}
+let guarding=false;
+/* buat salinan pengaman, baru jalankan go(); kalau salinan gagal, tanya dulu */
+async function guard(reason,go,json){if(guarding)return;guarding=true;let ok=false;try{ok=await safeSnap(reason,json)}finally{guarding=false}if(ok)go();else noSnapDlg(go,json)}
 function setS(x){x.id=S.id;DB.labs[DB.labs.indexOf(S)]=x;S=x}
 const FIRST_RUN=(()=>{try{return !localStorage.getItem('labsampel3d.v2')&&!localStorage.getItem('labsampel3d.v1')&&!localStorage.getItem('cryopeta.intro')}catch(e){return false}})();
-DB=loadDB();S=DB.labs.find(l=>l.id===DB.cur)||DB.labs[0];DB.cur=S.id;
-if(!REMOTE&&!FIRST_RUN&&!gsTs())gsSet('ts',Date.now());
+DB=loadDB();{let pref='';try{pref=localStorage.getItem(CURK)||''}catch(e){}S=DB.labs.find(l=>l.id===pref)||DB.labs.find(l=>l.id===DB.cur)||DB.labs[0];DB.cur=S.id}
+if(!REMOTE&&!FIRST_RUN&&!BROKEN&&!gsTs())gsSet('ts',Date.now());
 setTimeout(autoUpd,1500);
-if(!REMOTE&&gsUrl())setTimeout(()=>gsSync(false,'open'),2500);
+if(!REMOTE&&!BROKEN&&gsUrl())setTimeout(()=>gsSync(false,'open'),2500);
 
 function allBoxes(){const o=[];for(const u of S.units)for(const r of u.racks)for(const b of r.boxes)o.push({u,r,b});return o}
 const findBox=id=>allBoxes().find(x=>x.b.id===id);
@@ -14667,8 +14820,9 @@ const where=x=>`${x.u.name} › ${x.r.name} › ${x.b.name} › ${x.pos}`;
 
 /* ---------- undo + log ---------- */
 let undoStack=[];
-function mutate(msg,fn){const _before=JSON.parse(JSON.stringify(S));undoStack.push(JSON.stringify(S));if(undoStack.length>30)undoStack.shift();fn();gsStamp(_before);S.log.unshift({t:Date.now(),m:msg,...(USER?{u:USER}:{})});S.log=S.log.slice(0,300);save();toast(msg,true);fixView();rebuild(false);renderPanel()}
-function undo(){const p=undoStack.pop();if(!p)return;setS(JSON.parse(p));S.log.unshift({t:Date.now(),m:'Perubahan terakhir dibatalkan'});save();fixView();rebuild(false);renderPanel();toast('Perubahan dibatalkan')}
+/* false = perubahan TIDAK diterapkan (tab ini tertinggal). true = diterapkan di memori; tersimpan atau banner muncul */
+function mutate(msg,fn){if(pullTab()){staleToast();return false}const before=JSON.stringify(S);undoStack.push(before);if(undoStack.length>30)undoStack.shift();fn();gsStamp(JSON.parse(before));S.log.unshift({t:Date.now(),m:msg,...(USER?{u:USER}:{})});S.log=S.log.slice(0,300);if(save())toast(msg,true);else toast('Belum tersimpan di perangkat ini',true);fixView();rebuild(false);renderPanel();return true}
+function undo(){if(pullTab()||!undoStack.length){staleToast();return}const p=undoStack.pop(),was=S;setS(JSON.parse(p));gsStamp(was);S.log.unshift({t:Date.now(),m:'Perubahan terakhir dibatalkan'});const ok=save();fixView();rebuild(false);renderPanel();if(ok)toast('Perubahan dibatalkan')}
 let toastT;
 const HAPSEL='.btn.p,.tile,.lacts button,#fab,.gbtns .btn.p,button[type=submit].p,.labcard,.tabs button,#home .hres button,.scanb,[data-scan]';let hapAt=0;
 /* Android: getar langsung saat jari menyentuh, tapi Chrome menolak vibrate sebelum ada ketukan pertama (pointerdown sentuh tidak dihitung aktivasi), jadi ketukan pertama ditangani di click */
@@ -14700,7 +14854,7 @@ renderer.outputEncoding=THREE.sRGBEncoding;
 stage.prepend(renderer.domElement);
 var GLLOST=false;
 /* konteks 3D tidak pulih: muat ulang halaman otomatis dan kembali ke lab/unit/rak yang sama (maks. sekali per menit, tidak saat sedang mengetik) */
-function glReload(force){try{const last=+sessionStorage.getItem('cryopeta.glrl')||0;if(!force&&Date.now()-last<60000)return false;const ae=document.activeElement;if(!force&&ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return false;
+function glReload(force){try{const last=+sessionStorage.getItem('cryopeta.glrl')||0;if(!force&&Date.now()-last<60000)return false;if(!force&&SAVEFAIL)return false;const ae=document.activeElement;if(!force&&ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return false;
  sessionStorage.setItem('cryopeta.glrl',String(Date.now()));sessionStorage.setItem('cryopeta.resume',JSON.stringify({lab:S&&S.id,view:V.view,unit:V.unitId||null,rack:V.rackId||null,box:V.view==='box'?V.boxId:null,launch:!$('#home').hidden&&$('#home').dataset.mode==='launch'}))}catch(e){}location.reload();return true}
 function glResume(){let r=null;try{r=JSON.parse(sessionStorage.getItem('cryopeta.resume')||'null');sessionStorage.removeItem('cryopeta.resume')}catch(e){}if(!r||r.launch||r.lab!==S.id)return;
  try{enterLab();if(r.unit&&findUnit(r.unit)){if(r.box&&findBox(r.box))openBox(r.box);else{openUnit(r.unit);if(r.rack&&findUnit(r.unit).racks.some(x=>x.id===r.rack))ACT.focusRack(r.rack)}}}catch(e){console.warn('resume',e)}}
@@ -14970,7 +15124,7 @@ function resize(){kick3D(4);const w=stage.clientWidth,h=stage.clientHeight;if(!w
 const ro=new ResizeObserver(resize);ro.observe(stage);
 /* 3D hanya digambar bila terlihat dan ada yang berubah; sebelumnya digambar 60x/detik terus, termasuk di balik layar depan, Pengaturan, dan tampilan kartu, sehingga HP panas dan UI tersendat */
 var rDirty=4,lastR=0,wasCov=true;function kick3D(n){rDirty=Math.max(rDirty||0,n||3)}
-const COVER=['home','intro','set','doc','wz','scan','find','prep'];
+const COVER=['home','intro','set','doc','wz','scan','find','prep','dlg','recover'];
 const covered=()=>{if(document.hidden||stage.classList.contains('cards')||stage.classList.contains('bmapv'))return true;const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('done'))return true;for(const id of COVER){const e=document.getElementById(id);if(e&&!e.hidden)return true}return false};
 ['pointerdown','pointerup','wheel','keydown','click'].forEach(t=>addEventListener(t,()=>kick3D(12),{passive:true,capture:true}));
 addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')kick3D(6)},{passive:true,capture:true});
@@ -15060,6 +15214,7 @@ $('#labSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__new'
 function openLab(){V={view:'lab',lastUnit:V.lastUnit||V.unitId};rebuild(true);renderPanel()}
 /* ---------- bahasa / language ---------- */
 let LANG='id',i18nReady=false;try{LANG=localStorage.getItem('cryopeta.lang')||'id'}catch(e){}
+const L=(a,b)=>LANG==='en'?b:a;
 const EN={'Arahkan kamera ke QR di label tabung atau kotak':'Point the camera at the QR on a tube or box label','Label QR kotak':'Box QR label','Jumlah label':'Number of labels','Kode kotak':'Box code','Cetak label QR semua kotak':'Print QR labels for all boxes','Cetak label QR semua goblet':'Print QR labels for all goblets','Belum ada kotak':'No boxes yet','Gagal membuka cetak':'Could not open printing','Cek pembaruan gagal':'Update check failed','Tampilan 3D berhenti sementara':'3D view paused','Memori grafis HP sedang penuh. Kartu dan peta kotak tetap bisa dipakai.':'The phone\'s graphics memory is full. Cards and box maps still work.','Muat ulang 3D':'Reload 3D',
 'Ambil':'Take out','Kembalikan':'Return','Habis':'Used up','Klik lagi: sampel habis':'Click again: sample used up','Bergaris: sedang diambil':'Striped: taken out','Tabung':'Tube',
 'Jenis sampel apa?':'Which sample type?','Ketuk jenis sampel yang akan disimpan.':'Tap the type of sample you are storing.','Ukuran tabung?':'Tube size?','Berapa tabung?':'How many tubes?','Nama dasar':'Base name','Kurangi satu':'One less','Tambah satu':'One more','Lanjut':'Next',
@@ -15178,7 +15333,7 @@ Object.assign(EN,{'Memuat CryoPeta':'Loading CryoPeta','Bukan gambar':'Not an im
 'Kanister & goblet':'Canisters & goblets','Rak & kotak':'Racks & boxes','Data sampel':'Sample data',
 'bukan web app CryoPeta':'not a CryoPeta web app','‹ Beranda':'‹ Home','Pratinjau foto':'Photo preview'});
 RX.push([/^Terhubung\. Sinkron terakhir (.+)\. Perubahan berikutnya tersinkron otomatis\.$/,'Connected. Last sync $1. Further changes sync automatically.'],
- [/^Sinkron gagal: ([\s\S]+)\. Periksa URL dan izin web app\.$/,'Sync failed: $1. Check the URL and the web app access settings.'],[/^Koneksi gagal: ([\s\S]+)$/,'Connection failed: $1'],
+ [/^Sinkron gagal: ([\s\S]+)\. Periksa URL dan izin web app\..*$/,(m,a)=>`Sync failed: ${EN[a]||a}. Check the URL and the web app access settings. After updating the app, copy the Google Script code again and apply a new deployment.`],[/^Koneksi gagal: ([\s\S]+)$/,'Connection failed: $1'],
  [/^(\d+) KB · tersimpan saat formulir disimpan$/,'$1 KB · saved when the form is saved'],[/^Logo tidak bisa dibaca: ([\s\S]+)$/,'Could not read the logo: $1'],[/^Foto tidak bisa dibaca: ([\s\S]+)$/,'Could not read the photo: $1'],[/^Gagal membaca berkas: ([\s\S]+)$/,'Could not read the file: $1'],
  [/^(\d+)\/(\d+) terisi$/,'$1/$2 filled'],[/^([\d.,]+) posisi kosong$/,'$1 empty positions'],[/^Pakai posisi kosong pertama \((.+)\)$/,'Use the first empty position ($1)'],
  [/^([A-Z]{1,2}\d{1,3}|Straw \d+) kosong$/,'$1 empty'],[/^([A-Z]{1,2}\d{1,3}|Straw \d+) terisi (.+)$/,'$1 filled: $2'],
@@ -15199,6 +15354,18 @@ RX.push([/^Terhubung\. Sinkron terakhir (.+)\. Perubahan berikutnya tersinkron o
  [/^Di (.+) sejak (.+) lalu\.$/,'On $1 for $2.'],[/^Asal: (.+)$/,'Origin: $1'],
  [/^(.+) \((\d+) tabung\) → (.+)$/,'$1 ($2 tubes) → $3'],
  [/^Impor (.+)$/,'Import $1'],[/^Foto (.+)$/,'Photo of $1'],[/^Logo (.+)$/,'$1 logo'],[/^Kolom (.+)$/,'$1 field']);
+// EN: keamanan data (v0.25)
+Object.assign(EN,{'Data baru saja berubah di tab lain dan sudah dimuat. Silakan ulangi.':'The data just changed in another tab and has been loaded. Please try again.',
+ 'Perubahan yang belum tersimpan dipindah ke Salinan pengaman. Data dari tab lain dimuat.':'Your unsaved changes were moved to Safety copies. The data from the other tab has been loaded.',
+ 'Tab lain mengubah data. Unduh cadangan dulu, lalu muat ulang.':'Another tab changed the data. Download a backup first, then reload.',
+ 'Belum tersimpan di perangkat ini':'Not saved on this device','Belum tersimpan':'Not saved','Belum tersimpan:':'Not saved:','Perubahan tersimpan':'Changes saved','Masih belum bisa menyimpan':'Still cannot save',
+ 'Berkas JSON tidak dikenali. Data tidak berubah.':'Unrecognised JSON file. Nothing was changed.','Berkas tidak bisa dibuka. Data tidak berubah.':'The file could not be opened. Nothing was changed.',
+ 'Pilih file cadangan .json atau .txt':'Choose a .json or .txt backup file','Salinan pengaman tidak bisa dibaca. Data tidak berubah.':'The safety copy cannot be read. Nothing was changed.',
+ 'Tidak ada yang diimpor. Data tidak berubah.':'Nothing was imported. Nothing was changed.','Penyimpanan penuh atau ditolak. Data lama tidak diubah.':'Storage is full or blocked. The old data was not changed.',
+ 'Sebelum memulihkan cadangan':'Before restoring a backup','Sebelum memulihkan backup Google':'Before restoring a Google backup','penyimpanan perangkat penuh atau ditolak':'device storage is full or blocked','salinan pengaman tidak bisa dibuat':'no safety copy could be made','data dari Google tidak bisa dibaca':'the data from Google cannot be read','Belum ada backup di server. Backup dibuat otomatis saat sinkron.':'No backups on the server yet. They are made automatically during sync.','Sebelum impor Excel':'Before an Excel import','Sebelum menghapus lab':'Before deleting a lab','Sebelum menghapus unit':'Before deleting a unit','Sebelum menghapus kotak':'Before deleting a box','Sebelum mengosongkan lab':'Before emptying a lab','Sebelum mengisi data contoh':'Before loading sample data','Sebelum memulihkan salinan':'Before restoring a safety copy','Sebelum mengambil data Google':'Before loading data from Google','Data Google sebelum ditimpa':'Google data before being overwritten','Data tidak terbaca':'Unreadable data','Sebelum memuat perubahan tab lain':'Before loading another tab’s changes','Perubahan belum tersimpan':'Unsaved changes','Sebelum pindah data aplikasi lama':'Before moving data from the old app','Unit kosong':'Unit is empty','Kotak kosong':'Box is empty','Posisi kosong':'Position is empty','Nama kosong':'Name is empty','Posisi tidak dikenali':'Position not recognised','Salinan pengaman':'Safety copy',
+ 'data dari Google tidak bisa dibaca':'the data from Google cannot be read','data belum tersimpan':'changes are not saved yet'});
+RX.unshift([/^Impor (.+): (\d+) sampel ditambahkan, (\d+) ditimpa, (\d+) dilewati(?:, (\d+) kotak baru)?$/,(m,f,a,o,k,b)=>`Import ${f}: ${a} ${a==1?'sample':'samples'} added, ${o} overwritten, ${k} skipped${b?`, ${b} new ${b==1?'box':'boxes'}`:''}`],
+ [/^Lab (.+) dihapus\. Bisa dipulihkan dari Salinan pengaman\.$/,'Lab $1 deleted. It can be restored from Safety copies.'],[/^Lab (.+) dihapus dari perangkat ini\. Kalau lab ini[\s\S]*$/,'Lab $1 deleted from this device. If it is already in Google, it comes back at the next sync.']);
 function T(s){if(LANG!=='en'||!s)return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),t=m[2];if(!t)return s;let r=EN[t];if(r===undefined){for(const [re,to] of RX){if(re.test(t)){r=typeof to==='string'?t.replace(re,(...a)=>to.replace(/\$(\d)/g,(_,i)=>{const g=a[+i];return /^[\d.,\s]*$/.test(g||'')?g:T(g)})):t.replace(re,to);break}}}if(r===undefined){const sp=t.includes(' › ')?' › ':t.includes(' · ')?' · ':'';if(sp){const q=t.split(sp),w=q.map(T);if(w.join('|')!==q.join('|'))r=w.join(sp)}}
  return r===undefined?s:m[1]+r.replace(/(^|[^\d.,])1 (racks|boxes|tubes|samples|positions|rows|canisters|goblets|units|matches|results|min|empty slots)\b/g,(x,a,w)=>a+'1 '+({racks:'rack',boxes:'box',tubes:'tube',samples:'sample',positions:'position',rows:'row',canisters:'canister',goblets:'goblet',units:'unit',matches:'match',results:'result','empty slots':'empty slot'}[w]||w))+m[3]}
 const I18N_ATTR=['placeholder','title','aria-label','data-confirm','alt'];
@@ -15211,6 +15378,7 @@ function trAttr(e,a){const v=e.getAttribute(a),k='__o_'+a;if(e[k+'t']!==v)e[k]=v
 const i18nObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName);else m.addedNodes.forEach(trNode)}});
 function setLang(l){LANG=l==='en'?'en':'id';try{localStorage.setItem('cryopeta.lang',LANG)}catch(e){}document.documentElement.lang=LANG;i18nObs.disconnect();trNode(document.body);i18nObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTR});
  const b=$('#langBtn');if(b){b.textContent=LANG==='en'?'ID':'EN';b.title=LANG==='en'?'Bahasa Indonesia':'English'}
+ if(SAVEFAIL)renderFail();if(BROKEN&&!$('#recover').hidden)showRecover();
  if(i18nReady&&started){try{rebuild(false)}catch(e){}renderPanel();reHome()}}
 
 $('#langBtn').addEventListener('click',()=>setLang(LANG==='en'?'id':'en'));
@@ -15249,15 +15417,15 @@ function renderIntro(){const el=$('#intro'),n=SLIDES.length,last=introI>=n;let b
   <button data-i="restore"><i>${ICN2.restore}</i><span><b>Pulihkan cadangan</b><small>Buka file cadangan CryoPeta (.json atau .txt) dari Drive atau HP</small></span></button></div>
   <div class="inav"><button class="ig" data-i="${LNCH?'backL':'back'}">‹ Kembali</button></div>`;
  el.innerHTML=`<div class="ihm"><div class="top"><b>${$('.brand svg').outerHTML}CryoPeta</b></div>${body}</div>`}
-function freshLab(name){const L=normalize({id:uid(),lab:name||(LANG==='en'?'My lab':'Lab saya'),units:[],fields:[],log:[{t:Date.now(),m:'Lab dibuat'}]});if(LNCH&&DB.labs.length){DB.labs.push(L);DB.cur=L.id}else DB={v:2,cur:L.id,labs:[L]};LNCH=false;S=L;undoStack=[];save();renderLabSel();return L}
+function freshLab(name){if(pullTab()){staleToast();return null}const L=normalize({id:uid(),lab:name||(LANG==='en'?'My lab':'Lab saya'),units:[],fields:[],log:[{t:Date.now(),m:'Lab dibuat'}]});if((LNCH||myRaw!==null)&&DB.labs.length){DB.labs.push(L);DB.cur=L.id}else DB={v:2,cur:L.id,labs:[L]};LNCH=false;S=L;undoStack=[];save();renderLabSel();return L}
 const INTRO_ACT={backL:()=>{LNCH=false;closeIntro();showLaunch()},next:()=>{if(introRe&&introI===SLIDES.length-1){closeIntro();return}introI++;renderIntro()},back:()=>{introI=SLIDES.length-1;renderIntro()},skip:()=>{if(introRe){closeIntro();return}introI=SLIDES.length;renderIntro()},
  startNew:()=>{introSub='name';renderIntro();setTimeout(()=>{const i=$('#in-lab');if(i)i.focus()},50)},
  subBack:()=>{if(introSub==='how')introSub='color';else if(introSub==='color')introSub='user';else if(introSub==='user')introSub='name';else introSub='';renderIntro()},
  nameNext:()=>{const i=$('#in-lab'),nm=(i.value||'').trim();if(!nm){i.focus();i.classList.add('need');toast('Isi nama lab dulu');return}if(LNCH&&DB.labs.some(l=>l.lab.toLowerCase()===nm.toLowerCase())){i.focus();i.classList.add('need');toast('Nama lab sudah dipakai');return}introNm=nm;introSub='user';renderIntro();setTimeout(()=>{const u=$('#in-user');if(u)u.focus()},50)},
  userNext:()=>{if(!REMOTE){USER=(($('#in-user')||{}).value||'').trim().slice(0,40);try{localStorage.setItem('cryopeta.user',USER)}catch(e){}}introSub='color';renderIntro()},
  accent:v=>{setAccent(v);renderIntro()},colorNext:()=>{introSub='how';renderIntro()},colorSkip:()=>{setAccent('blue');introSub='how';renderIntro()},
- empty:()=>{const nm=introNm||(LANG==='en'?'My lab':'Lab saya');introSub='';freshLab(nm);closeIntro();closeHome();V={view:'lab'};rebuild(true);renderPanel();openWz()},
- excel:()=>{const nm=introNm||(LANG==='en'?'My lab':'Lab saya');introSub='';freshLab(nm);closeIntro();closeHome();V={view:'lab'};rebuild(true);renderPanel();downloadTemplate('full');setTimeout(()=>{const d=$('[data-act=pickImport]');if(d)d.scrollIntoView({block:'center'})},200);toast('Template diunduh. Isi di Excel, lalu tekan Impor Excel/CSV/JSON.')},
+ empty:()=>{const nm=introNm||(LANG==='en'?'My lab':'Lab saya');introSub='';if(!freshLab(nm))return;closeIntro();closeHome();V={view:'lab'};rebuild(true);renderPanel();openWz()},
+ excel:()=>{const nm=introNm||(LANG==='en'?'My lab':'Lab saya');introSub='';if(!freshLab(nm))return;closeIntro();closeHome();V={view:'lab'};rebuild(true);renderPanel();downloadTemplate('full');setTimeout(()=>{const d=$('[data-act=pickImport]');if(d)d.scrollIntoView({block:'center'})},200);toast('Template diunduh. Isi di Excel, lalu tekan Impor Excel/CSV/JSON.')},
  demo:()=>{if(LNCH){LNCH=false;const f=new FormData();const nm0=LANG==='en'?'Example lab':'Lab contoh';let nm=nm0,k=2;while(DB.labs.some(l=>l.lab===nm))nm=`${nm0} ${k++}`;f.set('name',nm);f.set('mode','sample');closeIntro();FORM.newLab(f);showHome();return}closeIntro();showHome()},
  restore:()=>{const f=document.createElement('input');f.type='file';f.accept='.json,.txt,application/json,text/plain';f.onchange=()=>{if(f.files[0]){closeIntro();closeHome();importFile(f.files[0])}};f.click()}};
 $('#intro').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&INTRO_ACT[b.dataset.i])INTRO_ACT[b.dataset.i](b.dataset.v)});
@@ -15289,6 +15457,7 @@ function downloadTemplate(kind){const full=kind==='full',fl=S.fields.map(fd=>fd.
  download(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),en?(full?'cryopeta-template-boxes-and-samples.xlsx':'cryopeta-template-samples.xlsx'):(full?'template-cryopeta-kotak-dan-sampel.xlsx':'template-cryopeta-sampel.xlsx'))}
 /* ---------- manual + about pages (bilingual content, not run through the translator) ---------- */
 const CL=[
+ ['0.26.0','23 Des 2026',['Keamanan data di perangkat: Salinan pengaman (10 terbaru) dibuat otomatis sebelum memulihkan cadangan, impor Excel, menghapus lab, unit, atau kotak berisi sampel, dan reset. Ada di Pengaturan › Data.','Pulihkan cadangan memeriksa file dulu dan menampilkan isinya serta apa yang diganti sebelum ada yang berubah.','Impor Excel/CSV menampilkan pratinjau. Posisi yang sudah terisi dilewati, kecuali Anda memilih menimpa.','Data yang tidak bisa dibaca tidak lagi diganti data contoh: ada halaman pemulihan.','Dua tab tidak saling menimpa. Bila penyimpanan gagal, peringatan tetap tampil sampai berhasil disimpan.'],['Data safety on the device: a safety copy (newest 10) is made automatically before a backup restore, an Excel import, deleting a lab, unit or filled box, and a reset. See Settings › Data.','Restoring a backup checks the file first and shows what it holds and what it replaces before anything changes.','Excel/CSV import shows a preview. Filled positions are skipped unless you choose to overwrite them.','Unreadable data is no longer replaced by sample data: a recovery page opens instead.','Two tabs no longer overwrite each other. If saving fails, a warning stays until the data is saved.']],
  ['0.25.0','17 Des 2026',['Sinkron Google kini berjalan sendiri: saat aplikasi dibuka dan ditutup, 30 detik sesudah ada perubahan, dan tiap 15 menit selama aplikasi terbuka. Bila tidak ada yang berubah, aplikasi hanya cek ringan ke server, jadi kuota Apps Script tetap hemat. Ketiga angka bisa diubah di Pengaturan, dan status sinkron menunjukkan kapan terakhir sinkron dan dicek.','Aplikasi Android mengecek pembaruan saat dibuka dan saat kembali dari latar belakang, paling sering sekali sehari. Jaraknya bisa diatur di Pengaturan › Sinkron › Pembaruan aplikasi, yang juga punya tombol Cek pembaruan sekarang dan waktu cek terakhir. Bila cek gagal karena tidak ada internet, aplikasi mencoba lagi sejam kemudian.'],['Google sync now runs by itself: when the app opens and closes, 30 seconds after a change, and every 15 minutes while the app is open. When nothing changed, the app only makes a light check with the server, so the Apps Script quota stays low. All three numbers can be changed in Settings, and the sync status shows when the last sync and check happened.','The Android app checks for updates when it opens and when it comes back from the background, at most once a day. Set the gap in Settings › Sync › App updates, which also has Check for updates now and the time of the last check. If a check fails because there is no internet, the app tries again an hour later.']],
  ['0.24.4','16 Des 2026',['Di HP, halaman kotak dan halaman unit kini bisa digulir. Peta kotak tidak lagi memenuhi layar, jadi nama kotak dan tombolnya langsung terlihat. Di tampilan 3D unit, usap ke atas atau ke bawah untuk menggulir halaman dan usap ke samping untuk memutar.'],['On phones, the box and unit pages now scroll. The box map no longer fills the screen, so the box name and its buttons show right away. In the 3D unit view, swipe up or down to scroll the page and sideways to rotate.']],
  ['0.24.1','14 Des 2026',['CryoPeta kini berlisensi Apache 2.0. Teks lisensi dan daftar lisensi pustaka serta font pihak ketiga ada di Panduan › Tentang.'],['CryoPeta is now licensed under the Apache License 2.0. The license text and the third-party library and font licenses are in Manual › About.']],
@@ -15354,12 +15523,14 @@ const MAN=[
  ['Jenis sampel dan kolom','Sample types and fields',[['Jenis sampel','Sample types','Di halaman lab, buka Atur jenis sampel untuk menambah, mengganti nama, mengganti warna, atau menghapus jenis. Daftar jenis bisa diimpor dari file teks (satu per baris) atau Excel.','On the lab page open Manage sample types to add, rename, recolour or remove types. Import a list from a text file (one per line) or Excel.'],
   ['Kolom tambahan','Custom fields','Kolom tambahan sampel (mis. Passage, Proyek) berlaku per lab dan ikut di formulir, pencarian, dan Excel.','Custom sample fields (e.g. Passage, Project) are per lab and appear in the form, search and Excel.']]],
  ['Excel','Excel',[['Template','Templates','Di bagian Data, unduh Template Excel kotak + sampel (untuk lab baru) atau Template Excel sampel saja. Tab Petunjuk menjelaskan cara mengisi, tab Pilihan berisi daftar jenis unit, ukuran kotak, dan jenis sampel.','Under Data, download the boxes + samples template (for a new lab) or the samples-only template. The Petunjuk tab explains how to fill it and the Pilihan tab lists unit types, box sizes and sample types.'],
-  ['Impor','Import','Tekan Impor Excel/CSV/JSON dan pilih file. Unit, rak, dan kotak yang belum ada dibuat otomatis. Posisi ditulis huruf baris + nomor kolom (A1, B12); untuk goblet, A3 berarti straw 3. Baris yang Unit-nya diawali CONTOH (atau EXAMPLE) dilewati. Nama kolom bahasa Indonesia maupun Inggris bisa dipakai.','Press Import Excel/CSV/JSON and pick the file. Missing units, racks and boxes are created. Positions are row letter + column number (A1, B12); for goblets A3 means straw 3. Rows whose Unit starts with EXAMPLE (or CONTOH) are skipped. Indonesian and English column names both work.'],
+  ['Impor','Import','Tekan Impor Excel/CSV/JSON dan pilih file. Pratinjau menampilkan sampel baru, baris yang sama, posisi yang sudah terisi sampel lain (dilewati, kecuali Anda memilih timpa), posisi ganda di file (baris pertama dipakai), dan baris yang dilewati. Tidak ada yang berubah sebelum Anda menekan Impor. Kolom Unit, Kotak, Posisi, dan Nama wajib ada. Unit, rak, dan kotak yang belum ada dibuat otomatis. Posisi ditulis huruf baris + nomor kolom (A1, B12); untuk goblet, A3 berarti straw 3. Baris yang Unit-nya diawali CONTOH (atau EXAMPLE) dilewati. Nama kolom bahasa Indonesia maupun Inggris bisa dipakai.','Press Import Excel/CSV/JSON and pick the file. A preview shows new samples, identical rows, positions holding a different sample (skipped unless you choose to overwrite), positions repeated in the file (first row wins) and skipped rows. Nothing changes until you press Import. The Unit, Box, Position and Name columns are required. Missing units, racks and boxes are created. Positions are row letter + column number (A1, B12); for goblets A3 means straw 3. Rows whose Unit starts with EXAMPLE (or CONTOH) are skipped. Indonesian and English column names both work.'],
   ['Ekspor','Export','Ekspor Excel menghasilkan semua sampel dalam format yang sama dengan template, jadi bisa diedit lalu diimpor lagi.','Export Excel writes every sample in the same layout as the template, so you can edit it and import it again.']]],
  ['Cetak','Printing',[['Peta kotak','Box map','Di halaman kotak tekan Cetak peta kotak. Hasilnya peta kotak kecil (sekitar sepertiga lebar kertas) dengan nomor posisi, keterangan lokasi di sampingnya, dan daftar sampel bernomor di bawahnya. Pilih printer atau Simpan sebagai PDF.','On a box page press Print box map: a small box map (about a third of the page width) with position numbers, location details beside it and a numbered sample list below. Choose a printer or Save as PDF.'],
   ['Label QR kotak','Box QR labels','Setiap kotak punya kode unik (tertulis di bawah nama kotak). Di halaman kotak tekan Label QR kotak untuk mencetak label lewat Niimbot, menyimpan gambar label, atau ekspor Excel. Untuk banyak kotak sekaligus, tekan Cetak label QR semua kotak di halaman unit atau di bagian Data halaman lab: hasilnya lembar A4 tiga kolom yang tinggal dipotong dan ditempel. Peta kotak yang dicetak juga memuat QR ini.','Every box has a unique code (shown under the box name). On a box page press Box QR label to print it on a Niimbot, save it as an image or export Excel. For many boxes at once press Print QR labels for all boxes on the unit page or under Data on the lab page: an A4 sheet in three columns, ready to cut and stick. Printed box maps carry the same QR.'],
   ['Label Niimbot','Niimbot labels','Tekan Cetak label (satu sampel) atau Cetak label sampel (satu kotak). Ekspor Excel untuk Niimbot lalu hubungkan file itu sebagai sumber data di aplikasi Niimbot, atau cetak langsung lewat Bluetooth dari Chrome di Android atau laptop.','Press Print label (one sample) or Print sample labels (a whole box). Export Excel for Niimbot and link it as the data source in the Niimbot app, or print directly over Bluetooth from Chrome on Android or a laptop.']]],
  ['Cadangan dan perangkat','Backups and devices',[['Cadangkan','Back up','Data tersimpan di perangkat ini. Buka Pengaturan › Data dan cadangan, tekan Cadangkan ke Drive, lalu pilih Google Drive di menu bagikan.','Data is stored on this device. Open Settings › Data and backup, press Back up to Drive, and choose Google Drive in the share menu.'],
+  ['Pulihkan cadangan','Restore a backup','Setelah file dipilih, CryoPeta menampilkan jumlah lab dan sampel di file serta data yang akan diganti, lalu menunggu tombol Pulihkan. Data sekarang disimpan dulu sebagai salinan pengaman.','After you pick a file, CryoPeta shows how many labs and samples it holds and what will be replaced, then waits for Restore. The current data is first kept as a safety copy.'],
+  ['Salinan pengaman','Safety copies','Pengaturan › Data › Salinan pengaman menyimpan 10 salinan terbaru di perangkat ini, dibuat otomatis sebelum data diganti atau dihapus. Tiap salinan bisa dipulihkan atau diunduh. Salinan hilang bila data aplikasi atau situs dihapus, jadi tetap buat cadangan.','Settings › Data › Safety copies keeps the newest 10 copies on this device, made automatically before data is replaced or deleted. Each can be restored or downloaded. They are lost if the app or site data is cleared, so keep making backups.'],
   ['Pindah perangkat','Move to another device','Di perangkat baru, buka CryoPeta, pilih Pulihkan cadangan (atau Data › Impor) dan pilih file cadangan (.json atau .txt) dari Drive.','On the new device open CryoPeta, choose Restore a backup (or Data › Import) and pick the backup (.json or .txt) from Drive.'],
   ['Pasang sebagai aplikasi','Install as an app','iPhone: buka di Safari, Bagikan › Tambah ke Layar Utama. Android: pasang aplikasi Android CryoPeta (lihat di bawah), atau buka di Chrome lalu tekan Pasang. Laptop: ikon pasang di bilah alamat Chrome atau Edge.','iPhone: open in Safari, Share › Add to Home Screen. Android: install the CryoPeta Android app (see below), or open it in Chrome and tap Install. Laptop: the install icon in the Chrome or Edge address bar.'],
   ['Aplikasi Android','Android app','Unduh berkas APK dari Panduan › Unduh aplikasi Android, lalu pasang (izinkan pemasangan dari sumber ini bila diminta). Aplikasi memeriksa versi baru saat dibuka, paling sering sekali sehari (atur di Pengaturan › Sinkron › Pembaruan aplikasi), lalu menawarkan pembaruan; tekan Perbarui lalu Pasang. Cek manual lewat Panduan › Cek pembaruan atau Pengaturan › Sinkron › Cek pembaruan sekarang. Data aplikasi Android terpisah dari data di Chrome: pindahkan dengan cadangan (Data › Cadangkan lalu Pulihkan) atau Sinkron Google. Cetak label lewat Bluetooth belum bisa di aplikasi Android; pakai Simpan gambar label atau Ekspor Excel untuk Niimbot, atau Chrome.','Download the APK from Manual › Download the Android app and install it (allow installs from this source if asked). The app checks for a new version when it opens, at most once a day (set it in Settings › Sync › App updates), and offers the update; tap Update then Install. Check by hand with Manual › Check for updates or Settings › Sync › Check for updates now. Android app data is separate from Chrome: move it with a backup (Data › Back up, then Restore) or Google Sync. Bluetooth label printing does not work in the Android app yet; use Save label image or Export Excel for Niimbot, or Chrome.']]],
@@ -15440,7 +15611,7 @@ let SDLG=null,SETTAB='display';
 function setDlg(){if(!SDLG)return '';const en=LANG==='en',L=(a,b)=>esc(en?b:a),has=pinSet(),EE={'PIN salah':'Wrong PIN','PIN lama salah':'Current PIN is wrong','PIN harus 4 sampai 8 angka':'The PIN must be 4 to 8 digits','Ulangan PIN tidak sama':'The repeated PIN does not match'},err=SDLG.err?`<p class="derr">${esc(en?EE[SDLG.err]||SDLG.err:SDLG.err)}</p>`:'';
  const pinIn=(id,lab)=>`<label>${lab}<input type="password" id="${id}" inputmode="numeric" autocomplete="off" maxlength="8"></label>`;
  if(SDLG.k==='reset')return `<div class="sdlg" data-s="dlgBg"><div><h3>${L('Reset data','Reset data')}</h3>
-  ${[['wipe',L('Kosongkan lab ini','Empty this lab'),L(`Hapus semua unit dan sampel di ${S.lab}. Lab lain tidak berubah.`,`Delete every unit and sample in ${S.lab}. Other labs are untouched.`)],['demo',L('Ganti dengan data contoh','Replace with sample data'),L('Isi lab ini dengan data contoh untuk latihan.','Fill this lab with sample data for practice.')],...(REMOTE?[]:[['all',L('Hapus semua lab dan mulai dari awal','Delete all labs and start over'),L('Semua lab, sampel, dan riwayat di perangkat ini dihapus.','Every lab, sample and history entry on this device is deleted.')]])].map(([v,t,d],i)=>`<label class="ropt"><input type="radio" name="rs" value="${v}"${(SDLG.v||'wipe')===v?' checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}
+  ${[['wipe',L('Kosongkan lab ini','Empty this lab'),L(`Hapus semua unit dan sampel di ${S.lab}. Lab lain tidak berubah.`,`Delete every unit and sample in ${S.lab}. Other labs are untouched.`)],['demo',L('Ganti dengan data contoh','Replace with sample data'),L('Isi lab ini dengan data contoh untuk latihan.','Fill this lab with sample data for practice.')],...(REMOTE?[]:[['all',L('Hapus semua lab dan mulai dari awal','Delete all labs and start over'),L('Semua lab, sampel, riwayat, dan salinan pengaman di perangkat ini dihapus. Sinkron Google diputus; data di Google Sheet tidak dihapus.','Every lab, sample, history entry and safety copy on this device is deleted. Google sync is disconnected; data in the Google Sheet is kept.')]])].map(([v,t,d],i)=>`<label class="ropt"><input type="radio" name="rs" value="${v}"${(SDLG.v||'wipe')===v?' checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}
   ${has?pinIn('pin1',L('Masukkan PIN','Enter PIN')):`<p class="mut" style="margin:0">${L('Belum ada PIN. Buat PIN (4 sampai 8 angka) supaya reset tidak terpencet tanpa sengaja.','No PIN yet. Create a PIN (4 to 8 digits) so a reset cannot happen by accident.')}</p>${pinIn('pin1',L('PIN baru','New PIN'))}${pinIn('pin2',L('Ulangi PIN','Repeat PIN'))}`}
   ${err}<p class="mut" style="margin:0;font-size:12.5px">${L('Sebaiknya cadangkan dulu sebelum reset.','Back up first before resetting.')}</p><div class="dbtn"><button data-s="dlgClose">${L('Batal','Cancel')}</button><button class="dz" data-s="doReset">${L('Reset','Reset')}</button></div></div></div>`;
  return `<div class="sdlg" data-s="dlgBg"><div><h3>${has?L('Ganti PIN','Change PIN'):L('Buat PIN','Create PIN')}</h3><p class="mut" style="margin:0">${L('PIN diminta sebelum data direset. PIN hanya tersimpan di perangkat ini.','The PIN is asked before data is reset. It is stored on this device only.')}</p>
@@ -15534,6 +15705,7 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
   ${row('niimbot',L('Ekspor label Niimbot','Export Niimbot labels'),L('Excel untuk aplikasi Niimbot','Excel for the Niimbot app'),'<em>↓</em>')}
   ${row('fields',L('Kolom tambahan sampel','Extra sample fields'),L(`${S.fields.length} kolom`,`${S.fields.length} field(s)`))}
 </div>
+ <h2>${L('Salinan pengaman','Safety copies')}</h2><div class="grp" id="snaps"></div>
  <h2>${L('Keamanan dan reset','Security and reset')}</h2><div class="grp">
   ${row('pin',pinSet()?L('Ganti PIN','Change PIN'):L('Buat PIN','Create PIN'),pinSet()?L('PIN sudah dibuat','A PIN is set'):L('Belum ada PIN','No PIN yet'))}
   ${row('reset','<span style="color:#dc2626">'+L('Reset data','Reset data')+'</span>',L('Kosongkan lab, isi data contoh, atau hapus semua. Perlu PIN.','Empty the lab, load sample data or delete everything. Needs the PIN.'))}
@@ -15541,8 +15713,18 @@ function renderSet(){const en=LANG==='en',L=(a,b)=>esc(en?b:a),lb=lastBk(),n=all
  <h2>${L('Bantuan','Help')}</h2><div class="grp">
   ${row('intro',L('Pengenalan fitur','Feature tour'))}${row('manual',L('Panduan','Manual'))}${row('about',L('Tentang CryoPeta','About CryoPeta'),'Tragulus Workshop')}</div>
  <p class="ver">CryoPeta ${APP_VERSION}</p>${setDlg()}
- <input id="set-imp" type="file" accept=".xlsx,.xls,.csv,.json,.txt" hidden><input id="set-impT" type="file" accept=".xlsx,.xls,.csv,.txt" hidden></article>`;applySetTabs()}
-function applySetTabs(){const art=$('#set article');if(!art)return;const map={'Tampilan':'display','Display':'display','Pengguna':'user','User':'user','Lab':'user','Jenis sampel':'data','Sample types':'data','Template Excel':'data','Excel templates':'data','Data dan cadangan':'data','Data and backup':'data','Sinkron Google':'sync','Google sync':'sync','Pembaruan aplikasi':'sync','App updates':'sync','Alat':'tools','Tools':'tools','Keamanan dan reset':'data','Security and reset':'data','Bantuan':'tools','Help':'tools'};
+ <input id="set-imp" type="file" accept=".xlsx,.xls,.csv,.json,.txt" hidden><input id="set-impT" type="file" accept=".xlsx,.xls,.csv,.txt" hidden></article>`;applySetTabs();fillSnaps()}
+const snapWhen=t=>new Date(t).toLocaleString(LOC(),{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const snapFile=r=>{const d=new Date(r.t);return `cryopeta-salinan-${ymd(d)}-${pad(d.getHours())}${pad(d.getMinutes())}.${r.reason==='Data tidak terbaca'?'txt':'json'}`};
+const plural=(n,id,en,ens)=>`${n.toLocaleString(LOC())} ${L(id,n===1?en:ens||en+'s')}`;
+const snapRows=(list,act)=>list.map(r=>{const raw=r.reason==='Data tidak terbaca';return `<div class="snap"><span><b>${esc(snapWhen(r.t))}</b><small>${esc(L(r.reason,EN[r.reason]||r.reason))}${raw?'':` · ${plural(r.labs,'lab','lab')} · ${plural(r.samples,'sampel','sample')}`}</small></span><span class="sb2">${raw?'':`<button type="button" class="sb btn" ${act}="snapRestore" data-v="${r.id}">${L('Pulihkan','Restore')}</button>`}<button type="button" class="sb btn" ${act}="snapDl" data-v="${r.id}">${L('Unduh','Download')}</button></span></div>`}).join('');
+async function fillSnaps(){let list=[],err=false;try{list=await snapList()}catch(e){err=true}const el=$('#snaps');if(!el)return;
+ el.innerHTML=(list.length?snapRows(list,'data-s'):`<div class="snap"><span><small>${err?L('Salinan pengaman tidak tersedia di browser ini.','Safety copies are not available in this browser.'):L('Belum ada salinan.','No copies yet.')}</small></span></div>`)+`<div class="snap"><span><small>${L('Dibuat otomatis sebelum memulihkan, mengimpor, atau menghapus. Hanya 10 terbaru, tersimpan di perangkat ini; bukan pengganti cadangan.','Made automatically before a restore, import or delete. Only the newest 10, kept on this device; not a replacement for backups.')}</small></span></div>`}
+async function snapPick(id){try{return (await snapList()).find(r=>r.id===+id)}catch(e){return null}}
+async function snapRestore(id){const r=await snapPick(id),c=r&&parseDB(r.json);if(!c||c.error){toast('Salinan pengaman tidak bisa dibaca. Data tidak berubah.');return}
+ askRestore(`${L('Salinan pengaman','Safety copy')} ${snapWhen(r.t)}`,c,'Sebelum memulihkan salinan')}
+async function snapDl(id){const r=await snapPick(id);if(r)dlBackup(r.json,snapFile(r))}
+function applySetTabs(){const art=$('#set article');if(!art)return;const map={'Tampilan':'display','Display':'display','Pengguna':'user','User':'user','Lab':'user','Jenis sampel':'data','Sample types':'data','Template Excel':'data','Excel templates':'data','Data dan cadangan':'data','Data and backup':'data','Salinan pengaman':'data','Safety copies':'data','Sinkron Google':'sync','Google sync':'sync','Pembaruan aplikasi':'sync','App updates':'sync','Alat':'tools','Tools':'tools','Keamanan dan reset':'data','Security and reset':'data','Bantuan':'tools','Help':'tools'};
  art.querySelectorAll('h2').forEach(h=>{const tab=map[h.textContent.trim()]||'tools',show=tab===SETTAB;h.hidden=!show;const g=h.nextElementSibling;if(g&&g.classList.contains('grp'))g.hidden=!show});
  const ver=art.querySelector('.ver');if(ver)ver.hidden=false}
 function downloadTypesTemplate(){const en=LANG==='en',wb=XLSX.utils.book_new();
@@ -15551,17 +15733,18 @@ function downloadTypesTemplate(){const en=LANG==='en',wb=XLSX.utils.book_new();
  XLSX.writeFile(wb,en?'cryopeta-template-sample-types.xlsx':'cryopeta-template-jenis-sampel.xlsx')}
 function setToLab(id,flag){closeSet();closeHome();V.quick=null;V.list=null;V.mode=null;if(flag)V[flag]=true;openLab();renderPanel();if(flag)V[flag]=false;toPanel();setTimeout(()=>{const d=$('#'+id);if(d){if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView({block:'start',behavior:'auto'})}},80)}
 const SETA={tab:v=>{SETTAB=v;renderSet();$('#set').scrollTop=0},close:()=>closeSet(),lang:v=>{setLang(v);renderSet();reHome()},theme:v=>{setTheme(v);renderSet()},lite:v=>{if((v==='1')===LITE)return;try{localStorage.setItem('cryopeta.lite',v)}catch(e){}location.reload()},
- labName:()=>{const v=($('#set-lab').value||'').trim();if(!v){toast('Nama lab tidak boleh kosong');return}const f=new FormData();f.set('name',v);FORM.editLab(f);toast('Nama lab disimpan');renderSet()},
+ labName:()=>{const v=($('#set-lab').value||'').trim();if(!v){toast('Nama lab tidak boleh kosong');return}const f=new FormData();f.set('name',v);if(FORM.editLab(f)&&!SAVEFAIL)toast('Nama lab disimpan');renderSet()},
  labLogo:()=>$('#set-logo-file').click(),
  labLogoDel:()=>{mutate(`Logo ${S.lab} dihapus`,()=>{delete S.logo});renderSet();reHome()},
  labs:()=>{SETTAB='user';renderSet();const d=$('#d-labs');if(d){d.open=true;d.scrollIntoView({block:'start'})}},units:()=>{closeSet();closeHome();openWz()},types:()=>setToLab('d-types','openTypes'),fields:()=>setToLab('d-fields','openFields'),reset:()=>{SDLG={k:'reset'};renderSet();const i=$('#pin1');if(i)i.focus()},pin:()=>{SDLG={k:'pin'};renderSet();const i=$('#pin0')||$('#pin1');if(i)i.focus()},
  dlgClose:()=>{SDLG=null;renderSet()},dlgBg:(v,e)=>{if(e&&e.target.classList.contains('sdlg')){SDLG=null;renderSet()}},
  savePin:()=>{if(pinSet()&&!pinOk(($('#pin0')||{}).value||'')){SDLG.err='PIN lama salah';renderSet();return}const [v,er]=newPinFrom('pin1','pin2');if(!v){SDLG.err=er;renderSet();return}try{localStorage.setItem(PINK,pinHash(v))}catch(e){}SDLG=null;renderSet();toast('PIN disimpan')},
  doReset:()=>{const pick=(document.querySelector('#set input[name=rs]:checked')||{}).value||'wipe';SDLG.v=pick;if(pinSet()){if(!pinOk(($('#pin1')||{}).value||'')){SDLG.err='PIN salah';renderSet();return}}else{const [v,er]=newPinFrom('pin1','pin2');if(!v){SDLG.err=er;renderSet();return}try{localStorage.setItem(PINK,pinHash(v))}catch(e){}}
-  SDLG=null;if(pick==='all'){try{['labsampel3d.v2','labsampel3d.v1','cryopeta.intro','cryopeta.lastBackup'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload();return}
+  SDLG=null;if(pick==='all'){const wipeAll=()=>{SAVEFAIL=false;try{['labsampel3d.v2','labsampel3d.v2.rev','labsampel3d.v2.cur','labsampel3d.v1','cryopeta.intro','cryopeta.lastBackup'].forEach(k=>localStorage.removeItem(k))}catch(e){}clearTimeout(gsTimer);gsOff();location.reload()};
+   snapClear().then(wipeAll,()=>openDlg(L('Salinan pengaman tidak bisa dihapus','Safety copies could not be deleted'),`<p>${L('Kalau dilanjutkan, data dihapus tetapi salinan pengaman mungkin masih tersimpan di perangkat ini.','If you continue, the data is deleted but safety copies may remain on this device.')}</p>`,[cancelBtn(),{t:L('Hapus data saja','Delete data anyway'),cls:'dz',fn:wipeAll}]));return}
   closeSet();closeHome();if(pick==='demo')ACT.reset();else ACT.wipe()},
  accent:v=>{setAccent(v);renderSet()},userName:()=>{USER=($('#set-user').value||'').trim().slice(0,40);try{localStorage.setItem('cryopeta.user',USER)}catch(e){}toast(USER?`Nama disimpan: ${USER}`:'Nama dihapus');renderSet();renderAva(V.view==='lab'&&PHONE())},scan:()=>{closeSet();openScan()},
- tplTypes:()=>downloadTypesTemplate(),tplFull:()=>downloadTemplate('full'),tplSample:()=>downloadTemplate('sample'),imp:()=>$('#set-imp').click(),impTypes:()=>$('#set-impT').click(),
+ tplTypes:()=>downloadTypesTemplate(),tplFull:()=>downloadTemplate('full'),tplSample:()=>downloadTemplate('sample'),snapRestore:v=>snapRestore(v),snapDl:v=>snapDl(v),imp:()=>$('#set-imp').click(),impTypes:()=>$('#set-impT').click(),
 
  gsyncCopy:()=>gsCopyCode(),
  gsyncDownload:()=>{if(!GS_CODE){toast('Kode belum tertanam di versi ini.');return}download(new Blob([GS_CODE],{type:'text/plain;charset=utf-8'}),'Code.gs')},
@@ -15583,7 +15766,7 @@ $('#set').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.au
  if(e.target.id==='nu-preset'){const P=PRESETS[e.target.value];if(P[1]){$('#nu-name').value=T(P[0]);$('#nu-type').value=P[1];$('#nu-temp').value=P[2];$('#nu-racks').value=P[3];$('#nu-cap').value=P[4];$('#nu-kind').value=P[5];$('#nu-kind').closest('form').querySelector('.custom-size').hidden=true}else $('#nu-name').select();{const dq=$('#nu-deep'),sq=$('#nu-stack');if(dq){dq.value=P[6]||'';sq.value=P[7]||''}};if(e.target.form)updSum(e.target.form);return}
  if(e.target.matches&&e.target.matches('[data-size]')){e.target.closest('form').querySelector('.custom-size').hidden=e.target.value!=='custom';if(e.target.form)updSum(e.target.form);return}
  if(e.target.id==='set-logo-file'){resizeLogo(f).then(d=>{mutate(`Logo ${S.lab} diperbarui`,()=>{S.logo=d});hap([25,50,25]);renderSet();reHome()}).catch(err=>{hap([45,70,45]);toast('Logo tidak bisa dibaca: '+err.message)});e.target.value='';return}if(e.target.id==='set-imp'){closeSet();closeHome();if(V.view!=='lab')openLab();importFile(f)}else if(e.target.id==='set-impT'){importTypes(f);setTimeout(renderSet,400)}e.target.value=''});
-$('#set').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!FORM[f.dataset.form])return;if(f.dataset.form==='addUnit'){closeSet();closeHome()}FORM[f.dataset.form](new FormData(f),f);if(!$('#set').hidden){renderSet();reHome()}});
+$('#set').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!FORM[f.dataset.form])return;if(formBlocked(f.dataset.form))return;if(f.dataset.form==='addUnit'){closeSet();closeHome()}FORM[f.dataset.form](new FormData(f),f);if(!$('#set').hidden){renderSet();reHome()}});
 $('#set').addEventListener('input',e=>{if(e.target.form&&e.target.type==='number')updSum(e.target.form)});
 $('#set').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='set-lab'){e.preventDefault();SETA.labName()}else if(id==='set-user'){e.preventDefault();SETA.userName()}else if(/^pin\d$/.test(id)&&SDLG){e.preventDefault();(SDLG.k==='reset'?SETA.doReset:SETA.savePin)()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#set').hidden&&$('#doc').hidden){if(SDLG){SDLG=null;renderSet()}else closeSet()}});
@@ -15644,9 +15827,9 @@ function renderWz(){const el=$('#wz'),st=wzKey(),T0=WZ.type&&WZT[WZ.type];let bo
  el.innerHTML=`<div class="ihm wzm"><div class="wtop"><button class="wb" data-w="back" aria-label="Kembali">‹</button><div class="wprog">${wzSteps().map((_,i)=>`<i class="${i<=WZ.step?'on':''}"></i>`).join('')}</div><button class="wb" data-w="close" aria-label="Tutup">×</button></div>
  <h2>${WZ_T[st]}</h2>${body}<div class="wnav">${['temp','fill','name'].includes(st)?`<button class="ip" data-w="${st==='name'?'done':'next'}">${st==='name'?'Tambah unit':'Lanjut'}</button>`:''}</div></div>`}
 function wzFit(k){if(!wzDeep())return;while(wzRC()>CAPMAX){if(k!=='cap'&&WZ.cap>1)WZ.cap--;else if(k!=='deep'&&WZ.deep>1)WZ.deep--;else if(k!=='stk'&&WZ.stk>2)WZ.stk--;else{WZ[k]--;if(k==='stk'&&WZ.stk<2)WZ.stk=1}}}
-function wzCreate(){const fd=new FormData(),z=KINDS[WZ.kind];fd.set('racks',WZ.racks);fd.set('cap',wzRC());if(wzDeep()){fd.set('deep',WZ.deep);fd.set('stack',WZ.stk)}fd.set('name',WZ.name||wzName());fd.set('type',WZ.type);fd.set('kind',WZ.kind);if(WZ.type==='ln2'&&WZ.style)fd.set('style',WZ.style);fd.set('temp',WZ.temp);if(WZ.fill)fd.set('fill','1');if(WZ.photo)fd.set('photo',WZ.photo);fd.set('code','');fd.set('serial','');
+function wzCreate(){if(pullTab()){staleToast();return}const fd=new FormData(),z=KINDS[WZ.kind];fd.set('racks',WZ.racks);fd.set('cap',wzRC());if(wzDeep()){fd.set('deep',WZ.deep);fd.set('stack',WZ.stk)}fd.set('name',WZ.name||wzName());fd.set('type',WZ.type);fd.set('kind',WZ.kind);if(WZ.type==='ln2'&&WZ.style)fd.set('style',WZ.style);fd.set('temp',WZ.temp);if(WZ.fill)fd.set('fill','1');if(WZ.photo)fd.set('photo',WZ.photo);fd.set('code','');fd.set('serial','');
  const fz=WZ.type==='fridge'&&WZ.frz?WZ.frz:0,nm=fd.get('name');let fd2=null;if(fz){fd2=new FormData();for(const [k,v] of fd)fd2.set(k,v);fd2.set('racks',fz);fd2.set('type','small');fd2.set('temp','-20 °C');fd2.set('name',`${nm} - freezer`);fd2.delete('photo')}
- closeWz();closeHome();if(V.view!=='lab')openLab();FORM.addUnit(fd);if(fd2){const id=S.units.at(-1).id;FORM.addUnit(fd2);openUnit(id)}}
+ closeWz();closeHome();if(V.view!=='lab')openLab();if(FORM.addUnit(fd)&&fd2){const id=S.units.at(-1).id;if(FORM.addUnit(fd2))openUnit(id)}}
 const WZA={cat:v=>{if(WZ.cat!==v)WZ.type=null;WZ.cat=v;if(v==='freezer')wzGo('shape');else WZA.type(v)},
  type:v=>{if(WZ.type!==v){WZ.type=v;const T0=WZT[v];WZ.kind=T0.kinds[0];WZ.temp=T0.temps[0];WZ.size=1;[,WZ.racks,WZ.cap]=T0.sizes[1];if(v==='ln2')WZ.style=null}wzGo(v==='ln2'?'ln2k':'size')},
  ln2k:v=>{WZ.style=v;WZ.kind=v==='semen'?'goblet10':'box10';[,WZ.racks,WZ.cap]=wzSizes()[1];WZ.size=1;wzGo('size')},
@@ -15780,7 +15963,7 @@ function cardFocus(){const box=$('#cards');if(box.hidden)return;const mid=box.sc
 
 /* ---------- v0.19: tab bar bawah, strip peringatan, momentum kartu ---------- */
 const isFullBox=x=>!isBench(x.u)&&cap(x.b)>0&&nOf(x.b)/cap(x.b)>=.9;
-function updateTabs(){try{const B=document.body,ok=PHONE()&&started&&!!S&&!['home','intro','wz','doc','set'].some(id=>{const e=document.getElementById(id);return e&&!e.hidden});B.classList.toggle('tabv',ok);if(!ok)return;
+function updateTabs(){try{const B=document.body,ok=PHONE()&&started&&!!S&&!['home','intro','wz','doc','set','recover'].some(id=>{const e=document.getElementById(id);return e&&!e.hidden});B.classList.toggle('tabv',ok);if(!ok)return;
  if(!$('#home').hidden){closeFind();closePrep()}const cur=findOpen()||B.classList.contains('hdr')?'find':(prepOpen()||(V.list&&V.list.work))?'prep':'store';
  [...$('#tabs').children].forEach(b=>{const on=b.dataset.tab===cur;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}catch(e){}}
 function renderAlerts(){const el=$('#alerts');if(!el)return;if(!PHONE()||V.view!=='lab'||!S){if(el.innerHTML)el.innerHTML='';el._h='';return}
@@ -15913,19 +16096,19 @@ function renderPrep(){const el=$('#prep');if(!el||!PR||!S)return;const P=PR,st=P
  else if(st==='unit')body=`<h3 class="pq">Freezer mana?</h3><p class="ps">&nbsp;</p><div class="pbtns">${prFreeFz().map(u=>`<button type="button" class="pch" data-p="unit" data-v="${u.id}"><span><b>${esc(u.name)}</b><small><span>${esc(UTYPES[u.type]||u.type)}</span>${u.temp?' · '+esc(u.temp):''}</small></span><em>${prRoom(prFreeRacks(u).reduce((a,r)=>a+r.cap-r.boxes.length,0))}</em></button>`).join('')}</div>`;
  else if(st==='rack'){const u=findUnit(P.unitId);body=`<h3 class="pq">${u&&isSemen(u)?'Kanister mana?':'Rak mana?'}</h3><p class="ps">${esc(u?u.name:'')}</p><div class="pbtns">${(u?prFreeRacks(u):[]).map(r=>`<button type="button" class="pch" data-p="rack" data-v="${r.id}"><span><b>${esc(r.name)}</b></span><em>${prRoom(r.cap-r.boxes.length)}</em></button>`).join('')}</div>`}
  else if(st==='done'){const D=P.done,x=findBox(D.boxId);
-  body=`<div class="pok"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 class="pq">Tersimpan</h3><p class="ps">${D.n} tabung <b>${esc(P.type)}</b> · ${esc(P.tube)}</p>${x?`<div class="pcard"><b>${esc(x.u.name)} › ${esc(x.r.name)} › ${esc(x.b.name)}</b><br><small class="mut">Posisi</small> <b>${esc(posLbl(x.b,D.pos[0]))}${D.pos.length>1?'–'+esc(posLbl(x.b,D.pos.at(-1))):''}</b></div>`:''}${D.bench?`<div class="pcard warn">Kotak masih di meja kerja. Pindahkan ke freezer nanti lewat "Pindahkan kotak ke rak lain".</div>`:''}<div class="pbtns"><button type="button" class="pbig" data-p="label">Cetak label</button><button type="button" class="pbig sec" data-p="map">Cetak peta kotak</button><button type="button" class="pbig sec" data-p="view">Lihat kotak</button><button type="button" class="pbig sec" data-p="again">Siapkan lagi</button></div>`;foot=`<button type="button" class="pbig" data-p="fin">Selesai</button>`}
+  body=`<div class="pok"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 class="pq">${SAVEFAIL?'Belum tersimpan':'Tersimpan'}</h3><p class="ps">${D.n} tabung <b>${esc(P.type)}</b> · ${esc(P.tube)}</p>${x?`<div class="pcard"><b>${esc(x.u.name)} › ${esc(x.r.name)} › ${esc(x.b.name)}</b><br><small class="mut">Posisi</small> <b>${esc(posLbl(x.b,D.pos[0]))}${D.pos.length>1?'–'+esc(posLbl(x.b,D.pos.at(-1))):''}</b></div>`:''}${D.bench?`<div class="pcard warn">Kotak masih di meja kerja. Pindahkan ke freezer nanti lewat "Pindahkan kotak ke rak lain".</div>`:''}<div class="pbtns"><button type="button" class="pbig" data-p="label">Cetak label</button><button type="button" class="pbig sec" data-p="map">Cetak peta kotak</button><button type="button" class="pbig sec" data-p="view">Lihat kotak</button><button type="button" class="pbig sec" data-p="again">Siapkan lagi</button></div>`;foot=`<button type="button" class="pbig" data-p="fin">Selesai</button>`}
  el.innerHTML=`<div class="ph">${st==='done'?'':bk}<div><h2>Siapkan sampel</h2>${ix>=0?`<small>Langkah ${ix+1} dari ${PR_STEPS.length}</small>`:''}</div></div>${ix>=0?`<div class="pdots">${PR_STEPS.map((_,i)=>`<i class="${i<=ix?'on':''}"></i>`).join('')}</div>`:''}<div class="pb">${body}</div>${foot?`<div class="pf">${foot}</div>`:''}`;
  const pb=el.querySelector('.pb');if(pb)pb.scrollTop=0;prPrev()}
 function openPrep(){hap(15);if(!S)return;closeHome();closeFind();V.quick=null;const el=$('#prep');if(!prepOpen()){PR={step:'type',hist:[],type:'',tube:'',n:12,name:'',nameAuto:true,kind:'',boxId:'',unitId:'',done:null};document.body.classList.add('prepv');el.hidden=false}renderPrep();updateTabs();kick3D()}
 function closePrep(){const el=document.getElementById('prep');if(!el||el.hidden)return;el.hidden=true;el.innerHTML='';PR=null;document.body.classList.remove('prepv');kick3D(8);updateTabs()}
 function prRack(){const u=findUnit(PR.unitId),rs=u?prFreeRacks(u):[];if(!rs.length){toast('Tidak ada rak kosong');return}if(rs.length===1)prCreate(rs[0].id);else prGo('rack')}
-function prCreate(rackId){const P=PR,n=P.n,ex=P.boxId?findBox(P.boxId):null,base=P.name.trim()||prName();let tgt=null;
+function prCreate(rackId){if(pullTab()){staleToast();return}const P=PR,n=P.n,ex=P.boxId?findBox(P.boxId):null,base=P.name.trim()||prName();let tgt=null;
  if(ex){if(cap(ex.b)-nOf(ex.b)<n){toast('Kotak ini sudah penuh');return}}else{tgt=findRack(rackId);if(!tgt)return;if(tgt.r.boxes.length>=tgt.r.cap){toast(`${tgt.r.name} penuh`);return}}
  const bx=ex?ex.b:{id:uid(),name:`${P.kind.startsWith('goblet')?'Goblet':LANG==='en'?'Box':'Kotak'} ${base}`,...sizeFrom({get:k=>k==='kind'?P.kind:null}),color:BOXCOL[allBoxes().length%6],s:{}};
  const ps=[];for(let r=0;r<bx.rows&&ps.length<n;r++)for(let c=0;c<bx.cols&&ps.length<n;c++){const p=posName(r,c);if(!bx.s[p])ps.push(p)}
  if(ps.length<n){toast('Kotak ini sudah penuh');return}
  const w=Math.max(2,String(n).length),own=USER||'',dt=today(),bench=!!tgt&&isBench(tgt.u);
- mutate(`${n} tabung ${base} disiapkan di ${bx.name}`,()=>{if(tgt)tgt.r.boxes.push(bx);ps.forEach((p,i)=>{const o={name:n>1?`${base}-${String(i+1).padStart(w,'0')}`:base,type:P.type,owner:own,date:dt,exp:'',qty:'',notes:'',x:{},tube:P.tube};bx.s[p]=o})});
+ if(!mutate(`${n} tabung ${base} disiapkan di ${bx.name}`,()=>{if(tgt)tgt.r.boxes.push(bx);ps.forEach((p,i)=>{const o={name:n>1?`${base}-${String(i+1).padStart(w,'0')}`:base,type:P.type,owner:own,date:dt,exp:'',qty:'',notes:'',x:{},tube:P.tube};bx.s[p]=o})}))return;
  hap([25,50,25]);P.done={boxId:bx.id,pos:ps,n,bench:bench||(ex&&isBench(ex.u))};P.step='done';P.hist=[];renderPrep()}
 const PRA={
  back:()=>{if(!PR.hist.length){closePrep();return}PR.step=PR.hist.pop();renderPrep()},
@@ -15952,7 +16135,7 @@ const PRA={
 function openStore(){hap(15);document.body.classList.remove('hdr');try{$('#q').blur()}catch(e){}V.quick=null;V.list=null;openLab();window.scrollTo(0,0);kick3D()}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;const t=b.dataset.tab;if(t==='find'){if(findOpen()){hap(15);return}openFind();return}closeFind();if(t==='prep'){if(prepOpen()){hap(15);return}openPrep();return}closePrep();if(t==='store')openStore();else{hap(15);showSet()}});
 $('#alerts').addEventListener('click',e=>{const b=e.target.closest('button[data-al]');if(!b)return;hap(15);const k=b.dataset.al;if(k==='exp')openFind({exp:1});else if(k==='bk')backupNow();else if(k==='out'||k==='late')openOut();else if(k==='full'){V.quick=null;V.list={f:'full'};renderPanel();toPanel()}else if(k==='prep')openPrep();else if(k==='scan')openScan()});
-{const mo=new MutationObserver(updateTabs);['home','intro','wz','doc','set'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});addEventListener('resize',()=>{updateTabs();renderAlerts()})}
+{const mo=new MutationObserver(updateTabs);['home','intro','wz','doc','set','recover'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});addEventListener('resize',()=>{updateTabs();renderAlerts()})}
 /* kibasan cepat: pakai momentum bawaan browser (tanpa scroll-snap-stop:always), lebih halus dari scrollTo JS */
 function openUnit(id){V={view:'unit',unitId:id,lastUnit:id};rebuild(true);renderPanel()}
 function openBox(id,pos){const x=findBox(id);V={view:'box',unitId:x.u.id,boxId:id,pos:pos||null};rebuild(true);renderPanel()}
@@ -16193,13 +16376,13 @@ function pList(){
 function saveNew(boxId,pos0,f){const {b}=findBox(boxId);const n=Math.max(1,Math.min(100,+f.get('n')||1));const base={name:f.get('name').trim(),type:f.get('type'),owner:f.get('owner').trim(),date:f.get('date'),exp:f.get('exp'),qty:f.get('qty').trim(),notes:f.get('notes').trim(),x:readX(f)};
   const ps=[];const st=parsePos(pos0),startI=st[0]*b.cols+st[1];for(let i=startI;i<cap(b)&&ps.length<n;i++){const p=posName(Math.floor(i/b.cols),i%b.cols);if(!b.s[p])ps.push(p)}
   if(ps.length<n){hap([45,70,45]);toast(`Hanya ${ps.length} posisi kosong tersisa setelah ${pos0}`)}else hap([25,50,25]);
-  mutate(ps.length>1?`${ps.length} tabung ${base.name} disimpan di ${b.name} ${ps[0]}–${ps[ps.length-1]}`:`${base.name} disimpan di ${b.name} ${ps[0]}`,()=>ps.forEach((p,i)=>b.s[p]={...base,x:{...base.x},name:n>1?`${base.name}-${i+1}`:base.name}));return ps}
+  return mutate(ps.length>1?`${ps.length} tabung ${base.name} disimpan di ${b.name} ${ps[0]}–${ps[ps.length-1]}`:`${base.name} disimpan di ${b.name} ${ps[0]}`,()=>ps.forEach((p,i)=>b.s[p]={...base,x:{...base.x},name:n>1?`${base.name}-${i+1}`:base.name}))?ps:[]}
 function boxOpts(sel){return S.units.map(u=>`<optgroup label="${esc(u.name)}">${u.racks.flatMap(r=>r.boxes.map(b=>`<option value="${b.id}"${b.id===sel?' selected':''}${nOf(b)>=cap(b)?' disabled':''}>${esc(r.name)} · ${esc(b.name)} (${cap(b)-nOf(b)} kosong)</option>`)).join('')}</optgroup>`).join('')}
 function firstEmpty(id){const {b}=findBox(id);for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){const p=posName(r,c);if(!b.s[p])return p}return null}
 function qHead(Q,step,title,sub){
  const qu=Q.unitId&&findUnit(Q.unitId),labels=['Freezer',isSemen(qu)?'Kanister & goblet':'Rak & kotak','Posisi','Data sampel'];
  const back=step===1?(Q.fromHome?'‹ Beranda':'‹ Tutup'):'‹ Kembali';
- return `<button class="link" data-act="qBack">${back}</button><h1>Tambah sampel</h1><div class="qsteps">${labels.map((l,i)=>`<span class="${i+1<=step?'on':''}">${i+1}. ${l}</span>`).join('')}</div><h2 style="margin-top:0">${title}</h2><p class="mut">${sub}</p>${Q.last?`<div class="card" style="border-color:var(--acc)"><b>Tersimpan:</b> ${esc(Q.last)}</div>`:''}`}
+ return `<button class="link" data-act="qBack">${back}</button><h1>Tambah sampel</h1><div class="qsteps">${labels.map((l,i)=>`<span class="${i+1<=step?'on':''}">${i+1}. ${l}</span>`).join('')}</div><h2 style="margin-top:0">${title}</h2><p class="mut">${sub}</p>${Q.last?`<div class="card" style="border-color:var(--acc)"><b>${SAVEFAIL?'Belum tersimpan:':'Tersimpan:'}</b> ${esc(Q.last)}</div>`:''}`}
 function pQuick(){
  const Q=V.quick;Q.step=Q.step||1;
  if(Q.step===1){
@@ -16244,8 +16427,8 @@ const ACT={
  editRack:id=>{V.editRack=V.editRack===id?null:id;V.keepScroll=true;renderPanel()},cancelRack:()=>{V.editRack=null;V.keepScroll=true;renderPanel()},
  delRackId:id=>{const {u,r}=findRack(id);if(r.boxes.length){toast(`${r.name} masih berisi ${r.boxes.length} kotak. Pindahkan atau hapus kotaknya dulu.`);return}V.editRack=null;mutate(`${r.name} dihapus dari ${u.name}`,()=>{u.racks=u.racks.filter(x=>x!==r)})},
  delRack:()=>{const u=findUnit(V.unitId),r=u.racks[u.racks.length-1];if(r.boxes.some(b=>nOf(b))){toast(`${r.name} masih berisi sampel`);return}mutate(`${r.name} dihapus dari ${u.name}`,()=>u.racks.pop())},
- delUnit:()=>{const u=findUnit(V.unitId);mutate(`Unit ${u.name} dihapus`,()=>{S.units=S.units.filter(x=>x!==u)});openLab()},
- delBox:()=>{const {u,r,b}=findBox(V.boxId);mutate(`Kotak ${b.name} dihapus (${nOf(b)} sampel)`,()=>{r.boxes=r.boxes.filter(x=>x!==b)});openUnit(u.id)},
+ delUnit:()=>{const u=findUnit(V.unitId);if(!stale())safeSnap('Sebelum menghapus unit');if(mutate(`Unit ${u.name} dihapus`,()=>{S.units=S.units.filter(x=>x!==u)}))openLab()},
+ delBox:()=>{const {u,r,b}=findBox(V.boxId);if(nOf(b)&&!stale())safeSnap('Sebelum menghapus kotak');if(mutate(`Kotak ${b.name} dihapus (${nOf(b)} sampel)`,()=>{r.boxes=r.boxes.filter(x=>x!==b)}))openUnit(u.id)},
  list:()=>{V.list={f:'all'};renderPanel()},listAll:()=>{V.list={...(V.list||{}),f:'all'};renderPanel()},listExp:()=>{V.list={...(V.list||{}),f:'exp'};renderPanel()},closeList:()=>{V.list=null;renderPanel()},
  sort:k=>{V.list.sort=k;renderPanel()},
  goto:v=>{const [id,p]=v.split('|');openBox(id,p||null)},
@@ -16253,8 +16436,8 @@ const ACT={
  switchLab:id=>switchLab(id),
  returnBox:()=>{const {b}=findBox(V.boxId);moveBox(b.id,b.home)},
  toBench:()=>{const t=S.units.filter(isBench).flatMap(u=>u.racks).find(r=>r.boxes.length<r.cap);if(!t){toast('Meja kerja penuh. Tambah kapasitasnya lewat "atur".');return}moveBox(V.boxId,t.id)},
- returnSample:v=>{const [id,from]=v?v.split('|'):[V.boxId,V.pos];const {b}=findBox(id),s=b.s[from];if(!s.home){hap(20);mutate(`${s.name} dikembalikan`,()=>{delete s.outAt;delete s.outBy});if(V.list&&V.list.work){V.keepScroll=true;renderPanel()}return}const h=findBox(s.home.box);if(!h||h.b.s[s.home.pos]){toast('Posisi asal sudah terisi atau kotaknya tidak ada. Pakai "Pindahkan".');return}const hp=s.home.pos;mutate(`${s.name} dikembalikan ke ${h.b.name} ${posLbl(h.b,hp)}`,()=>{h.b.s[hp]=s;delete b.s[from];delete s.home;delete s.outAt;delete s.outBy});if(V.list&&V.list.work){V.keepScroll=true;renderPanel()}else openBox(h.b.id,hp)},
- benchSample:v=>{const [id,p]=v?v.split('|'):[V.boxId,V.pos];const x=findBox(id),s=x.b.s[p];const t=allBoxes().find(y=>isBench(y.u)&&nOf(y.b)<cap(y.b));if(!t){toast('Belum ada kotak/plate kosong di meja kerja. Tambahkan dulu lewat unit Meja kerja.');return}const tp=firstEmpty(t.b.id);mutate(`${s.name} dibawa ke meja kerja (${t.b.name} ${tp})`,()=>{t.b.s[tp]=s;delete x.b.s[p];const was=!!s.outAt;s.home={box:id,pos:p};s.outAt=Date.now();if(USER)s.outBy=USER;s.ft=(s.ft||0)+(was?0:1)});if(V.list&&V.list.work){V.keepScroll=true;renderPanel()}else openBox(t.b.id,tp)},
+ returnSample:v=>{const [id,from]=v?v.split('|'):[V.boxId,V.pos];const {b}=findBox(id),s=b.s[from];if(!s.home){hap(20);mutate(`${s.name} dikembalikan`,()=>{delete s.outAt;delete s.outBy});if(V.list&&V.list.work){V.keepScroll=true;renderPanel()}return}const h=findBox(s.home.box);if(!h||h.b.s[s.home.pos]){toast('Posisi asal sudah terisi atau kotaknya tidak ada. Pakai "Pindahkan".');return}const hp=s.home.pos;if(!mutate(`${s.name} dikembalikan ke ${h.b.name} ${posLbl(h.b,hp)}`,()=>{h.b.s[hp]=s;delete b.s[from];delete s.home;delete s.outAt;delete s.outBy}))return;if(V.list&&V.list.work){V.keepScroll=true;renderPanel()}else openBox(h.b.id,hp)},
+ benchSample:v=>{const [id,p]=v?v.split('|'):[V.boxId,V.pos];const x=findBox(id),s=x.b.s[p];const t=allBoxes().find(y=>isBench(y.u)&&nOf(y.b)<cap(y.b));if(!t){toast('Belum ada kotak/plate kosong di meja kerja. Tambahkan dulu lewat unit Meja kerja.');return}const tp=firstEmpty(t.b.id);if(!mutate(`${s.name} dibawa ke meja kerja (${t.b.name} ${tp})`,()=>{t.b.s[tp]=s;delete x.b.s[p];const was=!!s.outAt;s.home={box:id,pos:p};s.outAt=Date.now();if(USER)s.outBy=USER;s.ft=(s.ft||0)+(was?0:1)}))return;if(V.list&&V.list.work){V.keepScroll=true;renderPanel()}else openBox(t.b.id,tp)},
  clearPhoto:pre=>{$('#'+pre+'photo').value='__del';$('#'+pre+'prev').innerHTML='<span class="mut">Foto akan dihapus saat disimpan</span>'},
  closeQuick:()=>{V.quick=null;renderPanel()},
  qBack:()=>{const Q=V.quick;if(!Q)return;if(Q.step<=1){const home=Q.fromHome;V.quick=null;renderPanel();if(home)showHome();return}if(Q.step===4){const f=panel.querySelector('form[data-form=quick]');if(f)Q.keep={name:f.name.value,type:f.type.value,owner:f.owner.value,date:f.date.value,exp:f.exp.value,qty:f.qty.value,notes:f.notes.value,x:readX(new FormData(f))}}Q.step--;Q.last=null;renderPanel();panel.scrollTop=0},
@@ -16264,16 +16447,18 @@ const ACT={
  qAllRacks:()=>{V.quick.rackId=null;renderPanel();panel.scrollTop=0},
  qFirst:()=>{const pos=firstEmpty(V.quick.boxId);if(pos)ACT.qPos(pos)},
  delField:id=>{const fd=S.fields.find(x=>x.id===id);V.openFields=true;V.keepScroll=true;mutate(`Kolom ${fd.label} dihapus`,()=>{S.fields=S.fields.filter(x=>x!==fd);for(const {b} of allBoxes())for(const s of Object.values(b.s))if(s.x)delete s.x[id]});V.openFields=false},
- delLab:()=>{if(DB.labs.length<2){toast('Minimal harus ada satu lab');return}const nm=S.lab;DB.labs=DB.labs.filter(l=>l!==S);save();switchLab(DB.labs[0].id);toast(`Lab ${nm} dihapus`)},
+ delLab:()=>{if(DB.labs.length<2){toast('Minimal harus ada satu lab');return}if(pullTab()){staleToast();return}const id=S.id,nm=S.lab;
+  guard('Sebelum menghapus lab',()=>{if(pullTab()){staleToast();return}if(DB.labs.length<2||!DB.labs.some(l=>l.id===id))return;DB.labs=DB.labs.filter(l=>l.id!==id);if(!DB.labs.some(l=>l.id===S.id))S=DB.labs[0];
+   const ok=save();switchLab(S.id);reHome();if(!$('#set').hidden)renderSet();if(ok)toast(gsUrl()?`Lab ${nm} dihapus dari perangkat ini. Kalau lab ini sudah ada di Google, ia kembali saat sinkron berikutnya.`:`Lab ${nm} dihapus. Bisa dipulihkan dari Salinan pengaman.`)})},
  pickImport:()=>$('#imp').click(),openSet:()=>showSet(),exportBoxes:()=>exportBoxes(),exportBox:()=>exportXlsx(V.boxId),wz:()=>openWz(),tplFull:()=>downloadTemplate('full'),tplSample:()=>downloadTemplate('sample'),pickTypes:()=>$('#impT').click(),
  delType:i=>{const t=S.types[+i];if(!t)return;if(S.types.length<2){toast('Sisakan minimal satu jenis');return}V.openTypes=true;V.keepScroll=true;mutate(`Jenis ${t[0]} dihapus`,()=>{S.types.splice(+i,1)});V.openTypes=false},
- reset:()=>{mutate('Data contoh dipulihkan',()=>{const k=S.log,nm=S.lab;setS(normalize(seedL()));S.log=k;S.lab=nm});openLab()},
- wipe:()=>{mutate('Semua data dikosongkan',()=>{S.units=[]});openLab()}
+ reset:()=>guard('Sebelum mengisi data contoh',()=>{if(mutate('Data contoh dipulihkan',()=>{const k=S.log,nm=S.lab;setS(normalize(seedL()));S.log=k;S.lab=nm}))openLab()}),
+ wipe:()=>guard('Sebelum mengosongkan lab',()=>{if(mutate('Semua data dikosongkan',()=>{S.units=[]}))openLab()})
 };
 panel.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||!panel.contains(el))return;const a=el.dataset.act;
  if(el.dataset.confirm&&!el.dataset.armed){el.dataset.armed='1';el.dataset.orig=el.textContent;el.textContent=el.dataset.confirm;el.classList.add('armed');setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent=el.dataset.orig;el.classList.remove('armed')}},3500);e.preventDefault();return}
- if(ACT[a]){e.preventDefault();ACT[a](el.dataset.id,el)}});
-panel.addEventListener('change',e=>{if(e.target.dataset.photo&&e.target.files[0]){const pre=e.target.dataset.photo;resizeImg(e.target.files[0]).then(d=>{$('#'+pre+'photo').value=d;$('#'+pre+'prev').innerHTML=`<img src="${d}" alt="Pratinjau foto"><span class="mut">${Math.round(d.length*.75/1024)} KB · tersimpan saat formulir disimpan</span>`},()=>toast('Berkas bukan gambar'));return}if(e.target.id==='q-box'){V.quick.boxId=e.target.value;V.quick.pos=null;const f=e.target.form;V.quick.keep={name:f.name.value,type:f.type.value,owner:f.owner.value,date:f.date.value,exp:f.exp.value,qty:f.qty.value,notes:f.notes.value,x:readX(new FormData(f))};renderPanel();return}if(e.target.id==='mv-box')$('#mv-pos').innerHTML=emptyOpts(e.target.value);if(e.target.id==='imp'&&e.target.files[0])importFile(e.target.files[0]);if(e.target.id==='impT'&&e.target.files[0])importTypes(e.target.files[0]);if(e.target.closest&&e.target.closest('form[data-form=label]')){lblSync();V.keepScroll=true;renderPanel();return}if(e.target.id==='nu-preset'){const P=PRESETS[e.target.value];if(P[1]){$('#nu-name').value=T(P[0]);$('#nu-type').value=P[1];$('#nu-temp').value=P[2];$('#nu-racks').value=P[3];$('#nu-cap').value=P[4];$('#nu-kind').value=P[5];$('#nu-kind').closest('form').querySelector('.custom-size').hidden=true}else $('#nu-name').select();{const dq=$('#nu-deep'),sq=$('#nu-stack');if(dq){dq.value=P[6]||'';sq.value=P[7]||''}}}if(e.target.id==='nf-type')$('.nf-opts').hidden=e.target.value!=='select';if(e.target.matches('[data-size]'))e.target.closest('form').querySelector('.custom-size').hidden=e.target.value!=='custom';if(e.target.form)updSum(e.target.form)});
+ if(ACT[a]){e.preventDefault();if(V.conflict){V.mode=null;refreshAll();staleToast();return}ACT[a](el.dataset.id,el)}});
+panel.addEventListener('change',e=>{if(e.target.dataset.photo&&e.target.files[0]){const pre=e.target.dataset.photo;resizeImg(e.target.files[0]).then(d=>{$('#'+pre+'photo').value=d;$('#'+pre+'prev').innerHTML=`<img src="${d}" alt="Pratinjau foto"><span class="mut">${Math.round(d.length*.75/1024)} KB · tersimpan saat formulir disimpan</span>`},()=>toast('Berkas bukan gambar'));return}if(e.target.id==='q-box'){V.quick.boxId=e.target.value;V.quick.pos=null;const f=e.target.form;V.quick.keep={name:f.name.value,type:f.type.value,owner:f.owner.value,date:f.date.value,exp:f.exp.value,qty:f.qty.value,notes:f.notes.value,x:readX(new FormData(f))};renderPanel();return}if(e.target.id==='mv-box')$('#mv-pos').innerHTML=emptyOpts(e.target.value);if(e.target.id==='imp'&&e.target.files[0]){importFile(e.target.files[0]);e.target.value=''}if(e.target.id==='impT'&&e.target.files[0])importTypes(e.target.files[0]);if(e.target.closest&&e.target.closest('form[data-form=label]')){lblSync();V.keepScroll=true;renderPanel();return}if(e.target.id==='nu-preset'){const P=PRESETS[e.target.value];if(P[1]){$('#nu-name').value=T(P[0]);$('#nu-type').value=P[1];$('#nu-temp').value=P[2];$('#nu-racks').value=P[3];$('#nu-cap').value=P[4];$('#nu-kind').value=P[5];$('#nu-kind').closest('form').querySelector('.custom-size').hidden=true}else $('#nu-name').select();{const dq=$('#nu-deep'),sq=$('#nu-stack');if(dq){dq.value=P[6]||'';sq.value=P[7]||''}}}if(e.target.id==='nf-type')$('.nf-opts').hidden=e.target.value!=='select';if(e.target.matches('[data-size]'))e.target.closest('form').querySelector('.custom-size').hidden=e.target.value!=='custom';if(e.target.form)updSum(e.target.form)});
 function updSum(form){const el=form.querySelector('[data-sum]');if(!el)return;const fd=new FormData(form),z=sizeFrom(fd);el.textContent=capSummary(clampInt(fd.get('racks'),1,40),clampInt(fd.get('cap'),1,40),z.rows*z.cols)}
 {let sx=0,sy=0,dir=null,on=false;
  panel.addEventListener('touchstart',e=>{const t=e.touches[0];on=e.touches.length===1&&!!e.target.closest('.sdet')&&!e.target.closest('input,textarea,select,form');sx=t.clientX;sy=t.clientY;dir=null},{passive:true});
@@ -16283,7 +16468,7 @@ panel.addEventListener('input',e=>{if(e.target.form&&e.target.type==='number')up
 const FORM={
  addUnit:f=>{const n=clampInt(f.get('racks'),1,40),cap=clampInt(f.get('cap'),1,CAPMAX),name=f.get('name').trim(),type=f.get('type'),sz=f.get('kind'),size=sizeFrom(f),fillB=!!f.get('fill');let k=allBoxes().length;
   const ph=f.get('photo');const u={id:uid(),name,type,code:String(f.get('code')||'').trim(),serial:String(f.get('serial')||'').trim(),...(ph&&ph!=='__del'?{photo:ph}:{}),temp:f.get('temp').trim(),...(type==='ln2'&&(f.get('style')==='semen'||f.get('style')==='cell')?{style:f.get('style')}:{}),rackCap:cap,boxSize:sz,racks:Array.from({length:n},(_,i)=>({id:uid(),name:type==='bench'?(n>1?`Area ${i+1}`:(LANG==='en'?'Bench':'Meja')):size.kind==='straw'?`${LANG==='en'?'Canister':'Kanister'} ${i+1}`:`${LANG==='en'?'Rack':'Rak'} ${i+1}`,cap,...(f.get('deep')&&HASDEEP({type})?{deep:clampInt(f.get('deep'),1,4),stack:clampInt(f.get('stack')||1,1,6)}:{}),boxes:fillB?Array.from({length:cap},(_,j)=>({id:uid(),name:size.kind==='straw'?`${LANG==='en'?'C':'K'}${i+1}-Goblet ${j+1}`:`R${i+1}-${LANG==='en'?'B':'K'}${j+1}`,...size,color:BOXCOL[k++%6],s:{}})):[]}))};if(sz==='custom')u.custom=size;
-  mutate(`Unit ${name} ditambahkan (${n} rak × ${cap} kotak)`,()=>S.units.push(u));openUnit(u.id)},
+  if(!mutate(`Unit ${name} ditambahkan (${n} rak × ${cap} kotak)`,()=>S.units.push(u)))return false;openUnit(u.id);return true},
  editUnit:f=>{const u=findUnit(V.unitId);const n=clampInt(f.get('racks'),1,40),cap=clampInt(f.get('cap'),1,CAPMAX),all=!!f.get('applyAll'),sz=f.get('kind');
   if(n<u.racks.length){const full=u.racks.slice(n).filter(r=>r.boxes.length);if(full.length){toast(`Tidak bisa mengurangi rak: ${full.map(r=>r.name).join(', ')} masih berisi kotak`);return}}
   if(all){const over=u.racks.slice(0,n).find(r=>r.boxes.length>cap);if(over){toast(`${over.name} berisi ${over.boxes.length} kotak, lebih dari ${cap}`);return}}
@@ -16292,18 +16477,18 @@ const FORM={
   if(rid!=='__new'){const r=u.racks.find(r=>r.id===rid);if(r.boxes.length>=r.cap){toast(`${r.name} penuh (${r.cap} kotak)`);return}}
   mutate(`${b.name} ditambahkan ke ${u.name}`,()=>{if(rid==='__new'){const r={id:uid(),name:`${UW(u).R} ${u.racks.length+1}`,cap:u.rackCap,boxes:[]};u.racks.push(r);rid=r.id}u.racks.find(r=>r.id===rid).boxes.push(b)})},
  editBox:f=>{const {b}=findBox(V.boxId);const sz=sizeFrom(f);const bad=Object.keys(b.s).filter(p=>{const q=parsePos(p);return q[0]>=sz.rows||q[1]>=sz.cols});if(bad.length){toast(`Ukuran terlalu kecil: ${bad.length} sampel di luar grid (mis. ${bad[0]})`);return}mutate(`Kotak ${b.name} diperbarui`,()=>{b.name=f.get('name').trim();b.color=f.get('color');Object.assign(b,sz)});rebuild(true)},
- newLab:f=>{const name=f.get('name').trim(),mode=f.get('mode');let L;if(!name){toast('Isi nama lab dulu');return}if(DB.labs.some(l=>l.lab.toLowerCase()===name.toLowerCase())){toast('Nama lab sudah dipakai');return}
+ newLab:f=>{if(pullTab()){staleToast();return}const name=f.get('name').trim(),mode=f.get('mode');let L;if(!name){toast('Isi nama lab dulu');return}if(DB.labs.some(l=>l.lab.toLowerCase()===name.toLowerCase())){toast('Nama lab sudah dipakai');return}
   if(mode==='sample'){L=normalize(seedL());L.lab=name}
   else if(mode==='copy'){L={lab:name,fields:JSON.parse(JSON.stringify(S.fields)),units:JSON.parse(JSON.stringify(S.units)).map(u=>({...u,id:uid(),racks:u.racks.map(r=>({...r,id:uid(),boxes:r.boxes.map(b=>({...b,id:uid(),s:{}}))}))})),log:[]}}
   else L={lab:name,units:[],log:[]};
-  L.id=uid();L.log=[{t:Date.now(),m:`Lab ${name} dibuat${mode==='copy'?` (salinan konfigurasi ${S.lab})`:mode==='sample'?' dengan data contoh':''}`}];normalize(L);DB.labs.push(L);save();V.newLab=false;switchLab(L.id);toast(`Lab ${name} dibuat`)},
+  L.id=uid();L.log=[{t:Date.now(),m:`Lab ${name} dibuat${mode==='copy'?` (salinan konfigurasi ${S.lab})`:mode==='sample'?' dengan data contoh':''}`}];normalize(L);DB.labs.push(L);const ok=save();V.newLab=false;switchLab(L.id);if(ok)toast(`Lab ${name} dibuat`)},
  addType:f=>{const n=String(f.get('n')||'').trim();if(!n)return;if(S.types.some(t=>t[0].toLowerCase()===n.toLowerCase())){toast(`Jenis ${n} sudah ada`);return}V.openTypes=true;V.keepScroll=true;mutate(`Jenis ${n} ditambahkan`,()=>addTypes([n],[f.get('c')]));V.openTypes=false},
  saveTypes:f=>{const ns=f.getAll('n').map(x=>String(x).replace(/\s+/g,' ').trim()),cs=f.getAll('c'),os=f.getAll('o');
   if(ns.some(x=>!x)){toast('Nama jenis tidak boleh kosong');return}if(new Set(ns.map(x=>x.toLowerCase())).size!==ns.length){toast('Ada nama jenis yang sama');return}
   const ren=os.map((o,i)=>[o,ns[i]]).filter(([o,n])=>o!==n);let moved=0;
-  V.openTypes=true;V.keepScroll=true;mutate(ren.length?`Jenis sampel diubah: ${ren.map(([o,n])=>o+' → '+n).join(', ')}`:'Warna jenis sampel diubah',()=>{S.types=ns.map((n,i)=>[n,hexOk(cs[i])?cs[i]:'#94a3b8']);const m=Object.fromEntries(ren);if(ren.length)for(const {b} of allBoxes())for(const s of Object.values(b.s))if(s.type in m){s.type=m[s.type];moved++}});V.openTypes=false;if(moved)toast(`${moved} sampel ikut diganti jenisnya`)},
+  V.openTypes=true;V.keepScroll=true;mutate(ren.length?`Jenis sampel diubah: ${ren.map(([o,n])=>o+' → '+n).join(', ')}`:'Warna jenis sampel diubah',()=>{S.types=ns.map((n,i)=>[n,hexOk(cs[i])?cs[i]:'#94a3b8']);const m=Object.fromEntries(ren);if(ren.length)for(const {b} of allBoxes())for(const s of Object.values(b.s))if(s.type in m){s.type=m[s.type];moved++}});V.openTypes=false;if(moved&&!SAVEFAIL&&!stale())toast(`${moved} sampel ikut diganti jenisnya`)},
  addField:f=>{const label=f.get('label').trim(),type=f.get('type');if(S.fields.some(fd=>fd.label.toLowerCase()===label.toLowerCase())){toast(`Kolom ${label} sudah ada`);return}const options=type==='select'?String(f.get('options')||'').split(',').map(x=>x.trim()).filter(Boolean):undefined;if(type==='select'&&!options.length){toast('Isi minimal satu pilihan');return}V.openFields=true;V.keepScroll=true;mutate(`Kolom ${label} ditambahkan`,()=>S.fields.push({id:uid(),label,type,...(options?{options}:{})}));V.openFields=false},
- editLab:f=>{const nm=f.get('name').trim();if(!nm)return;if(DB.labs.some(l=>l!==S&&l.lab.toLowerCase()===nm.toLowerCase())){toast('Nama lab sudah dipakai');return}mutate(`Nama lab diubah menjadi ${nm}`,()=>{S.lab=nm});renderLabSel()},
+ editLab:f=>{const nm=f.get('name').trim();if(!nm)return;if(DB.labs.some(l=>l!==S&&l.lab.toLowerCase()===nm.toLowerCase())){toast('Nama lab sudah dipakai');return}const ok=mutate(`Nama lab diubah menjadi ${nm}`,()=>{S.lab=nm});renderLabSel();return ok},
  editRack:(f,form)=>{const {r}=findRack(form.dataset.id);const c=clampInt(f.get('cap'),1,CAPMAX);if(c<r.boxes.length){toast(`Rak berisi ${r.boxes.length} kotak; kapasitas minimal ${r.boxes.length}`);return}V.editRack=null;const dp=clampInt(f.get('deep')||r.deep||1,1,4),stk=clampInt(f.get('stack')||r.stack||1,1,6);mutate(`${r.name} diperbarui (${c} kotak${dp>1?`, ${dp} baris`:''}${stk>1?`, ${stk} tumpuk`:''})`,()=>{r.name=f.get('name').trim();r.cap=c;r.deep=dp;r.stack=stk})},
  addSample:f=>{const ps=saveNew(V.boxId,V.pos,f);if(ps.length){V.pos=ps[0];placeRing(selRing,V.pos);renderPanel()}},
  quick:f=>{const id=f.get('box'),pos=f.get('pos');if(!id||!pos){toast('Pilih kotak dan posisi kosong');return}const keep={type:f.get('type'),owner:f.get('owner').trim(),date:f.get('date'),exp:f.get('exp'),qty:f.get('qty').trim(),x:readX(f)};
@@ -16311,10 +16496,10 @@ const FORM={
  editSample:f=>{const {b}=findBox(V.boxId),s=b.s[V.pos];mutate(`${s.name} diperbarui`,()=>{Object.assign(s,{name:f.get('name').trim(),type:f.get('type'),owner:f.get('owner').trim(),date:f.get('date'),exp:f.get('exp'),qty:f.get('qty').trim(),notes:f.get('notes').trim(),x:readX(f)});const ft=Math.max(0,Math.round(+f.get('ft')||0));if(ft)s.ft=ft;else delete s.ft});V.mode=null;renderPanel()},
  useQty:f=>{const {b}=findBox(V.boxId),s=b.s[V.pos],r=qtyMinus(s.qty,f.get('used'));if(!r){toast('Isi jumlah yang dipakai, mis. 50');return}mutate(`${s.name}: dipakai ${r.used}, sisa ${r.left}`,()=>{s.qty=r.left});V.mode=null;renderPanel()},
  moveBox:f=>moveBox(V.boxId,f.get('rack')),
- move:f=>{const from=findBox(V.boxId),to=findBox(f.get('box')),p=f.get('pos');if(!p||to.b.s[p]){toast('Pilih posisi tujuan yang kosong');return}const s=from.b.s[V.pos];
-  const fromPos=V.pos;mutate(`${s.name} dipindah ${from.b.name} ${fromPos} → ${to.b.name} ${p}`,()=>{to.b.s[p]=s;delete from.b.s[fromPos];if(isBench(to.u)&&!isBench(from.u)&&!from.b.outAt){s.home={box:from.b.id,pos:fromPos};s.outAt=Date.now();if(USER)s.outBy=USER}else if(!isBench(to.u)){delete s.home;delete s.outAt;delete s.outBy}});openBox(to.b.id,p)}
+ move:f=>{const from=findBox(V.boxId),to=findBox(f.get('box')),p=f.get('pos');if(!p||!to||to.b.s[p]){toast('Pilih posisi tujuan yang kosong');return}const s=from.b.s[V.pos];
+  const fromPos=V.pos;if(mutate(`${s.name} dipindah ${from.b.name} ${fromPos} → ${to.b.name} ${p}`,()=>{to.b.s[p]=s;delete from.b.s[fromPos];if(isBench(to.u)&&!isBench(from.u)&&!from.b.outAt){s.home={box:from.b.id,pos:fromPos};s.outAt=Date.now();if(USER)s.outBy=USER}else if(!isBench(to.u)){delete s.home;delete s.outAt;delete s.outBy}}))openBox(to.b.id,p)}
 };
-panel.addEventListener('submit',e=>{e.preventDefault();const f=e.target;FORM[f.dataset.form]&&FORM[f.dataset.form](new FormData(f),f)});
+panel.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(formBlocked(f.dataset.form))return;FORM[f.dataset.form]&&FORM[f.dataset.form](new FormData(f),f)});
 
 /* ---------- search ---------- */
 const q=$('#q'),res=$('#results');
@@ -16341,31 +16526,117 @@ function exportBoxes(){const en=LANG==='en',rows=allBoxes().map(({u,r,b})=>({Uni
  if(!rows.length){toast('Belum ada kotak untuk diekspor');return}const H=['Unit','Jenis unit','Suhu','Rak','Kotak','Ukuran kotak','Warna','Terisi','Kapasitas'];
  const ws=XLSX.utils.json_to_sheet(locRows(rows),{header:H.map(hdr)});ws['!cols']=[22,24,10,12,16,12,12,8,10].map(w=>({wch:w}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,en?'Boxes':'Kotak');
  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});download(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`${en?'boxes':'kotak'}-${slug(S.lab)||'lab'}-${today()}.xlsx`);toast(`${rows.length} kotak diekspor`)}
-function importFile(file){const rd=new FileReader();
- if(/\.(json|txt)$/i.test(file.name)){rd.onload=()=>{try{const j=JSON.parse(rd.result);if(Array.isArray(j.labs)&&j.labs.length){j.labs.forEach(l=>{normalize(l);l.id=l.id||uid();l.log=l.log||[]});DB={v:2,cur:j.labs.some(l=>l.id===j.cur)?j.cur:j.labs[0].id,labs:j.labs};S=DB.labs.find(l=>l.id===DB.cur);undoStack=[];save();renderLabSel();openLab();toast(`Cadangan dipulihkan: ${DB.labs.length} lab`);return}if(!Array.isArray(j.units))throw 0;mutate(`Cadangan ${file.name} dipulihkan ke ${S.lab}`,()=>{const nm=S.lab;setS(normalize(j));S.log=S.log||[];S.lab=j.lab||nm});openLab()}catch(e){toast('Berkas JSON tidak dikenali')}};rd.readAsText(file);return}
- rd.onload=()=>{try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array',cellDates:true});const fs=n=>wb.SheetNames.find(x=>x.trim().toLowerCase()===n),kot=fs('kotak')||fs('boxes'),smp=fs('sampel')||fs('samples')||wb.SheetNames.find(x=>!/^(petunjuk|pilihan|kotak|instructions|options|boxes)$/i.test(x.trim()))||wb.SheetNames[0];const rows=XLSX.utils.sheet_to_json(wb.Sheets[smp],{defval:''}),brows=kot?XLSX.utils.sheet_to_json(wb.Sheets[kot],{defval:''}):[];importRows(rows,file.name,brows)}catch(e){toast('Gagal membaca berkas: '+e.message)}};rd.readAsArrayBuffer(file)}
+const noUserData=()=>{try{return FIRST_RUN&&!localStorage.getItem(KEY2)&&!localStorage.getItem(KEY)}catch(e){return false}};
+/* c = hasil checkDB yang lolos. Tidak ada yang berubah sebelum tombol Pulihkan ditekan. */
+function askRestore(name,c,reason){if(!BROKEN&&pullTab())staleToast();
+ const partial=c.single&&!BROKEN,shown=myRaw,fresh=noUserData();
+ const build=()=>{const db=JSON.parse(JSON.stringify(c.db));if(!partial)return db;
+  const x=db.labs[0];x.id=S.id;x.lab=c.hadName||S.lab;x.log.unshift({t:Date.now(),m:`Cadangan ${name} dipulihkan ke ${S.lab}`});return {v:2,cur:S.id,labs:DB.labs.map(l=>l.id===S.id?x:l)}};
+ const write=()=>{if(!BROKEN&&(pullTab()||myRaw!==shown)){staleToast();askRestore(name,c,reason);return}
+  const prev=DB,prevS=S,bk=BROKEN,next=build();
+  /* isi yang dipulihkan harus menang atas versi yang sudah terkirim ke Google */
+  if(!bk&&!fresh)next.labs.forEach(l=>{const w=prev.labs.find(x=>x.id===l.id);if(w!==l)gsStamp(w||{id:l.id},l)});
+  BROKEN=null;DB=next;S=DB.labs.find(l=>l.id===next.cur)||DB.labs[0];
+  if(!save(true)){DB=prev;S=prevS;BROKEN=bk;openDlg(L('Tidak jadi dipulihkan','Nothing was restored'),`<p>${L('Penyimpanan penuh atau ditolak. Data lama tetap dipakai.','Storage is full or blocked. The previous data is still in use.')}</p>`,[{t:L('Tutup','Close')}]);return}
+  if(bk){location.reload();return}
+  undoStack=partial?[JSON.stringify(prevS)]:[];V={view:'lab'};renderLabSel();closeSet();openLab();reHome();
+  toast(partial?`Cadangan ${name} dipulihkan ke ${prevS.lab}`:`Cadangan dipulihkan: ${DB.labs.length} lab`,partial)};
+ if(fresh&&!BROKEN){write();return}
+ const now=BROKEN?0:partial?nSamples([S]):nSamples(DB.labs),n=c.samples;
+ const old=BROKEN?L('Data yang tidak terbaca. Data mentahnya disimpan dulu di Salinan pengaman.','The unreadable data. Its raw text is stored in Safety copies first.')
+  :partial?`${L('Hanya lab aktif','Only the active lab')} <b>${esc(S.lab)}</b>: ${plural(now,'sampel','sample')}`
+  :`${plural(DB.labs.length,'lab','lab')}, ${plural(now,'sampel','sample')}`;
+ openDlg(L('Pulihkan cadangan?','Restore this backup?'),
+  `<p><b>${esc(name)}</b></p><p>${L('Isi file','In the file')}: <b>${plural(c.labs,'lab','lab')}, ${plural(n,'sampel','sample')}</b>${c.repaired?`<br>${c.repaired.toLocaleString(LOC())} ${L('bagian yang hilang diisi kosong',c.repaired===1?'missing part filled in as empty':'missing parts filled in as empty')}`:''}</p><p>${L('Yang diganti','Will be replaced')}: ${old}</p>${n<now?`<p class="warnbox">${L(`Isi file ${(now-n).toLocaleString(LOC())} sampel LEBIH SEDIKIT daripada data sekarang.`,`The file has ${(now-n).toLocaleString(LOC())} FEWER ${now-n===1?'sample':'samples'} than your current data.`)}</p>`:''}${gsUrl()&&!BROKEN?`<p>${L('Sinkron Google aktif: isi file ini juga dikirim ke Google dan ke perangkat lain.','Google sync is on: this content is also sent to Google and to other devices.')}</p>`:''}`,
+  [cancelBtn(),{t:L('Pulihkan','Restore'),cls:n<now?'dz':'ok',fn:()=>BROKEN?storeRaw(write):guard(reason,write)}])}
+function importFile(file){const rd=new FileReader();rd.onerror=()=>toast('Berkas tidak bisa dibuka. Data tidak berubah.');
+ if(/\.(json|txt)$/i.test(file.name)){rd.onload=()=>{let c=null;try{c=checkDB(JSON.parse(String(rd.result).replace(/^\uFEFF/,'')))}catch(e){}
+   if(!c||c.error){toast('Berkas JSON tidak dikenali. Data tidak berubah.');return}askRestore(file.name,c,'Sebelum memulihkan cadangan')};rd.readAsText(file);return}
+ if(BROKEN){toast('Pilih file cadangan .json atau .txt');return}
+ rd.onload=()=>{try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array',cellDates:true});const fs=n=>wb.SheetNames.find(x=>x.trim().toLowerCase()===n),kot=fs('kotak')||fs('boxes'),smp=fs('sampel')||fs('samples')||wb.SheetNames.find(x=>!/^(petunjuk|pilihan|kotak|instructions|options|boxes)$/i.test(x.trim()))||(kot?null:wb.SheetNames[0]);
+   const rows=smp?XLSX.utils.sheet_to_json(wb.Sheets[smp],{defval:''}):[],heads=smp?(XLSX.utils.sheet_to_json(wb.Sheets[smp],{header:1,defval:''})[0]||[]):null,brows=kot?XLSX.utils.sheet_to_json(wb.Sheets[kot],{defval:''}):[];
+   importRows(rows,file.name,brows,heads)}catch(e){toast('Gagal membaca berkas: '+e.message)}};rd.readAsArrayBuffer(file)}
 function importTypes(file){const rd=new FileReader(),txt=/\.txt$/i.test(file.name);
  const done=(names,cols)=>{const hdr=/^(jenis( sampel)?|sample ?types?|types?|nama|name)$/i;if(names.length&&hdr.test(String(names[0]).trim())){names=names.slice(1);cols=cols.slice(1)}
-  let n=0;V.openTypes=true;V.keepScroll=true;mutate(`Impor jenis dari ${file.name}`,()=>{n=addTypes(names,cols)});V.openTypes=false;S.log[0].m=`Impor jenis dari ${file.name}: ${n} jenis baru`;save();toast(n?`${n} jenis baru ditambahkan`:'Tidak ada jenis baru; semua sudah ada',true)};
+  let n=0;V.openTypes=true;V.keepScroll=true;const done1=mutate(`Impor jenis dari ${file.name}`,()=>{n=addTypes(names,cols)});V.openTypes=false;if(!done1)return;S.log[0].m=`Impor jenis dari ${file.name}: ${n} jenis baru`;if(save())toast(n?`${n} jenis baru ditambahkan`:'Tidak ada jenis baru; semua sudah ada',true)};
  if(txt){rd.onload=()=>{const L=String(rd.result).split(/\r?\n/).map(x=>x.replace(/^\uFEFF/,'').trim()).filter(Boolean);done(L,[])};rd.readAsText(file);return}
  rd.onload=()=>{try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});const a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}).filter(r=>String(r[0]).trim());done(a.map(r=>r[0]),a.map(r=>r[1]))}catch(e){toast('Gagal membaca berkas: '+e.message)}};rd.readAsArrayBuffer(file)}
-function importRows(rows,name,brows){brows=brows||[];
- const key=(r,k)=>{const ks=[k,HDR_EN[k],k==='Freeze-thawing'?'Beku-cair':''].filter(Boolean).map(x=>x.toLowerCase()),f=Object.keys(r).find(x=>ks.includes(x.trim().toLowerCase()));return f?r[f]:''};
- const dstr=v=>v instanceof Date?ymd(v):String(v||'').trim().slice(0,10);
- let ok=0,skip=0,nb=0;const std=COLS.concat(COLS.map(c=>HDR_EN[c]||c)).map(c=>c.toLowerCase()).concat(['lab','ukuran kotak','box size']);
- mutate(`Impor ${name}`,()=>{const hdr=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(h=>h.trim()&&!/^__EMPTY/.test(h)&&!std.includes(h.trim().toLowerCase()));
-  for(const h of hdr)if(!S.fields.some(fd=>fd.label.toLowerCase()===h.trim().toLowerCase()))S.fields.push({id:uid(),label:h.trim(),type:'text'});
-  const fmap=hdr.map(h=>[h,S.fields.find(fd=>fd.label.toLowerCase()===h.trim().toLowerCase()).id]);
-  const getU=(un,r)=>{let u=S.units.find(x=>x.name.toLowerCase()===un.toLowerCase());if(!u){const ju=String(key(r,'Jenis unit')).trim().toLowerCase(),jk=Object.keys(UTYPES).find(k=>UTYPES[k].toLowerCase()===ju||enOf(UTYPES[k]).toLowerCase()===ju);const tp=jk||(/ln2|nitrogen|dewar/i.test(un)?'ln2':/meja|bench/i.test(un)?'bench':/-20|kulkas|4 ?°?c/i.test(un)?'small':'upright');u={id:uid(),name:un,type:tp,rackCap:DEFCAP[tp],temp:String(key(r,'Suhu')).trim()||(tp==='ln2'?'-196 °C':tp==='bench'?'Suhu ruang':'-80 °C'),racks:[]};S.units.push(u)}return u};
-  const getR=(u,rn)=>{let rk=u.racks.find(x=>x.name.toLowerCase()===rn.toLowerCase());if(!rk){rk={id:uid(),name:rn,cap:u.rackCap||DEFCAP[u.type],boxes:[]};u.racks.push(rk)}return rk};
-  const getB=(rk,bn,szv)=>{let b=rk.boxes.find(x=>x.name.toLowerCase()===bn.toLowerCase());if(!b){const z=parseSize(szv),pl=/plate|pcr|elisa|96/i.test(bn),sw=/goblet|straw/i.test(bn);b=z?{id:uid(),name:bn,kind:z.kind,rows:z.rows,cols:z.cols,color:BOXCOL[allBoxes().length%6],s:{}}:{id:uid(),name:bn,kind:sw?'straw':pl?'plate':'box',rows:sw?1:pl?8:9,cols:sw?10:pl?12:9,color:BOXCOL[allBoxes().length%6],s:{}};rk.boxes.push(b);nb++}return b};
-  for(const r of brows){const un=String(key(r,'Unit')).trim(),bn=String(key(r,'Kotak')).trim();if(!un||!bn||isExample(un))continue;getB(getR(getU(un,r),String(key(r,'Rak')).trim()||'Rak 1'),bn,key(r,'Ukuran kotak'))}
-  for(const r of rows){const un=String(key(r,'Unit')).trim(),rn=String(key(r,'Rak')).trim()||'Rak 1',bn=String(key(r,'Kotak')).trim(),pos=String(key(r,'Posisi')).trim().toUpperCase(),nm=String(key(r,'Nama')).trim();const pp=parsePos(pos);
-  if(isExample(un))continue;if(!un||!bn||!pp||!nm){if(un||nm)skip++;continue}
-  const u=getU(un,r),rk=getR(u,rn),b=getB(rk,bn,key(r,'Ukuran kotak'));
+/* rencana impor: murni, bekerja pada salinan lab; tidak menyentuh data yang dipakai */
+function planImport(lab,rows,brows,heads,overwrite){
+ const x=JSON.parse(JSON.stringify(lab));
+ const key=(r,k)=>{const ks=[k,HDR_EN[k],k==='Freeze-thawing'?'Beku-cair':''].filter(Boolean).map(v=>v.toLowerCase()),f=Object.keys(r).find(v=>ks.includes(v.trim().toLowerCase()));return f?r[f]:''};
+ const dstr=v=>v instanceof Date?ymd(v):String(v||'').trim().slice(0,10),str=v=>String(v??'').trim(),low=v=>v.toLowerCase();
+ const std=COLS.concat(COLS.map(c=>HDR_EN[c]||c)).map(low).concat(['lab','ukuran kotak','box size']);
+ const has=c=>heads.some(h=>[c,HDR_EN[c]].filter(Boolean).some(n=>low(n)===low(str(h))));
+ const res={lab:x,added:0,over:0,same:0,nu:0,nr:0,nb:0,clashes:[],dups:[],skips:[],missing:heads&&(heads.length||!brows.length)?['Unit','Kotak','Posisi','Nama'].filter(c=>!has(c)):[]};
+ if(res.missing.length)return res;
+ const hdr=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(h=>h.trim()&&!/^__EMPTY/.test(h)&&!std.includes(low(h.trim())));
+ const nf=x.fields.length;
+ for(const h of hdr)if(!x.fields.some(fd=>low(fd.label)===low(h.trim())))x.fields.push({id:uid(),label:h.trim(),type:'text'});
+ const fmap=hdr.map(h=>[h,x.fields.find(fd=>low(fd.label)===low(h.trim())).id]);
+ const nBoxes=()=>x.units.reduce((a,u)=>a+u.racks.reduce((n,r)=>n+r.boxes.length,0),0);
+ const getU=(un,r)=>{let u=x.units.find(v=>low(v.name)===low(un));if(!u){const ju=low(str(key(r,'Jenis unit'))),jk=Object.keys(UTYPES).find(k=>low(UTYPES[k])===ju||low(enOf(UTYPES[k]))===ju);const tp=jk||(/ln2|nitrogen|dewar/i.test(un)?'ln2':/meja|bench/i.test(un)?'bench':/-20|kulkas|4 ?°?c/i.test(un)?'small':'upright');u={id:uid(),name:un,type:tp,rackCap:DEFCAP[tp],temp:str(key(r,'Suhu'))||(tp==='ln2'?'-196 °C':tp==='bench'?'Suhu ruang':'-80 °C'),racks:[]};x.units.push(u);res.nu++}return u};
+ const getR=(u,rn)=>{let rk=u.racks.find(v=>low(v.name)===low(rn));if(!rk){rk={id:uid(),name:rn,cap:u.rackCap||DEFCAP[u.type],boxes:[]};u.racks.push(rk);res.nr++}return rk};
+ const getB=(rk,bn,szv)=>{let b=rk.boxes.find(v=>low(v.name)===low(bn));if(!b){const z=parseSize(szv),pl=/plate|pcr|elisa|96/i.test(bn),sw=/goblet|straw/i.test(bn),color=BOXCOL[nBoxes()%6];b=z?{id:uid(),name:bn,kind:z.kind,rows:z.rows,cols:z.cols,color,s:{}}:{id:uid(),name:bn,kind:sw?'straw':pl?'plate':'box',rows:sw?1:pl?8:9,cols:sw?10:pl?12:9,color,s:{}};rk.boxes.push(b);res.nb++}return b};
+ for(const r of brows){const un=str(key(r,'Unit')),bn=str(key(r,'Kotak'));if(!un||!bn||isExample(un))continue;getB(getR(getU(un,r),str(key(r,'Rak'))||'Rak 1'),bn,key(r,'Ukuran kotak'))}
+ const seen=new Map();
+ rows.forEach((r,i)=>{const row=(r.__rowNum__??i+1)+1,un=str(key(r,'Unit')),rn=str(key(r,'Rak'))||'Rak 1',bn=str(key(r,'Kotak')),pos=str(key(r,'Posisi')).toUpperCase(),nm=str(key(r,'Nama')),pp=parsePos(pos);
+  if(isExample(un))return;
+  if(!un||!bn||!pos||!nm){if(un||bn||pos||nm)res.skips.push({row,why:!un?'unit':!bn?'box':!pos?'pos':'name'});return}
+  if(!pp){res.skips.push({row,why:'badpos'});return}
+  const p=posName(pp[0],pp[1]),k=low([un,rn,bn,p].join('\u0001'));
+  if(seen.has(k)){res.dups.push({row,first:seen.get(k),where:`${un} › ${rn} › ${bn} ${p}`,name:nm});return}seen.set(k,row);
+  const u=getU(un,r),rk=getR(u,rn),b=getB(rk,bn,key(r,'Ukuran kotak')),old=b.s[p];
+  const tp0=str(key(r,'Jenis')),hit=tp0&&x.types.find(t=>low(t[0])===low(tp0));
+  const tp=tp0?(hit?hit[0]:tp0):(x.types.find(t=>t[0]==='Lainnya')||x.types.at(-1))[0];
+  const ft=+key(r,'Freeze-thawing')>0?Math.round(+key(r,'Freeze-thawing')):0;
+  const o={name:nm,type:tp,owner:str(key(r,'Pemilik')),date:dstr(key(r,'Tanggal simpan')),exp:dstr(key(r,'Kedaluwarsa')),qty:str(key(r,'Volume/jumlah')),...(ft?{ft}:{}),notes:str(key(r,'Catatan')),x:Object.fromEntries(fmap.map(([h,id])=>[id,dstr(r[h])]).filter(([,v])=>v))};
+  if(old){const eq=str(old.name)===o.name&&low(str(old.type))===low(tp)&&str(old.owner)===o.owner&&dstr(old.date)===o.date&&dstr(old.exp)===o.exp&&str(old.qty)===o.qty&&str(old.notes)===o.notes&&(+old.ft||0)===ft&&fmap.every(([,id])=>dstr((old.x||{})[id])===(o.x[id]||''));
+   if(eq){res.same++;return}
+   res.clashes.push({row,where:`${u.name} › ${rk.name} › ${b.name} ${p}`,old:str(old.name),name:nm});if(!overwrite)return;res.over++}else res.added++;
   if(pp[0]>=b.rows)b.rows=Math.min(26,pp[0]+1);if(pp[1]>=b.cols)b.cols=Math.min(24,pp[1]+1);
-  const tp0=String(key(r,'Jenis')).trim();let tp;if(tp0){const hit=S.types.find(t=>t[0].toLowerCase()===tp0.toLowerCase());if(!hit)addTypes([tp0]);tp=hit?hit[0]:tp0}else tp=(S.types.find(t=>t[0]==='Lainnya')||S.types.at(-1))[0];b.s[posName(pp[0],pp[1])]={name:nm,type:tp,owner:String(key(r,'Pemilik')).trim(),date:dstr(key(r,'Tanggal simpan')),exp:dstr(key(r,'Kedaluwarsa')),qty:String(key(r,'Volume/jumlah')).trim(),...(+key(r,'Freeze-thawing')>0?{ft:Math.round(+key(r,'Freeze-thawing'))}:{}),notes:String(key(r,'Catatan')).trim(),x:Object.fromEntries(fmap.map(([h,id])=>[id,dstr(r[h])]).filter(([,v])=>v))};ok++}normalize(S)});
- S.log[0].m=`Impor ${name}: ${ok} sampel masuk${nb?`, ${nb} kotak baru`:''}, ${skip} baris dilewati`;save();toast(S.log[0].m,true);openLab()}
+  if(tp0&&!hit&&!x.types.some(t=>low(t[0])===low(tp0)))x.types.push([tp0.slice(0,60),nextCol(x.types.map(t=>t[1]))]);
+  b.s[p]=o});
+ if(!res.added&&!res.over)x.fields.length=nf;
+ normalize(x);return res}
+const SKIPWHY={unit:'Unit kosong',box:'Kotak kosong',pos:'Posisi kosong',name:'Nama kosong',badpos:'Posisi tidak dikenali'};
+function importRows(rows,name,brows,heads){
+ if(pullTab())staleToast();
+ const plan=planImport(S,rows,brows||[],heads,false),labId=S.id,n=v=>v.toLocaleString(LOC());
+ if(plan.missing.length){openDlg(L('Tidak bisa diimpor','Cannot import'),`<p><b>${esc(name)}</b></p><p>${L('Kolom wajib tidak ada','Required columns are missing')}: <b>${esc(plan.missing.map(hdr).join(', '))}</b></p><p>${L('Baris pertama harus berisi nama kolom. Pakai template Excel. Data tidak berubah.','The first row must hold the column names. Use the Excel template. Nothing was changed.')}</p>`,[{t:L('Tutup','Close')}]);return}
+ const stat=(t,v)=>v?`<br>${t}: <b>${n(v)}</b>`:'';
+ const lines=[...plan.clashes.map(c=>`${esc(c.where)}: ${L('ada','has')} <b>${esc(c.old)}</b>, ${L('file','file')} <b>${esc(c.name)}</b>`),
+  ...plan.dups.map(d=>`${L('Baris','Row')} ${d.row} (${esc(d.where)} <b>${esc(d.name)}</b>): ${L('posisi sama dengan baris','same position as row')} ${d.first}`),
+  ...plan.skips.map(k=>`${L('Baris','Row')} ${k.row}: ${esc(T(SKIPWHY[k.why]))}`)];
+ const can=plan.added||plan.nb||plan.clashes.length;
+ const go=()=>{const over=!!($('#dlg input[value=over]')||{}).checked;closeDlg();
+  if(pullTab()){staleToast();return}
+  guard('Sebelum impor Excel',()=>{if(pullTab()){staleToast();return}if(S.id!==labId)return;
+   const p=planImport(S,rows,brows||[],heads,over),skip=p.same+(over?0:p.clashes.length)+p.dups.length+p.skips.length;
+   if(!p.added&&!p.over&&!p.nb){toast('Tidak ada yang diimpor. Data tidak berubah.');return}
+   if(mutate(`Impor ${name}: ${p.added} sampel ditambahkan, ${p.over} ditimpa, ${skip} dilewati${p.nb?`, ${p.nb} kotak baru`:''}`,()=>setS(p.lab))){closeSet();closeHome();openLab()}})};
+ openDlg(can?L('Impor file ini?','Import this file?'):L('Tidak ada yang baru untuk diimpor','Nothing new to import'),
+  `<p><b>${esc(name)}</b> → ${esc(S.lab)}</p><p>${L('Sampel baru','New samples')}: <b>${n(plan.added)}</b>${stat(L('Unit baru','New units'),plan.nu)}${stat(L('Rak baru','New racks'),plan.nr)}${stat(L('Kotak baru','New boxes'),plan.nb)}${stat(L('Sudah ada dan sama','Already there, identical'),plan.same)}${stat(L('Posisi terisi sampel lain','Positions holding a different sample'),plan.clashes.length)}${stat(L('Posisi ganda di file (baris pertama dipakai)','Positions repeated in the file (first row wins)'),plan.dups.length)}${stat(L('Baris dilewati','Rows skipped'),plan.skips.length)}</p>${lines.length?`<ul>${lines.slice(0,20).map(v=>`<li>${v}</li>`).join('')}${lines.length>20?`<li>${L(`dan ${n(lines.length-20)} lagi`,`and ${n(lines.length-20)} more`)}</li>`:''}</ul>`:''}${plan.clashes.length?`<label class="ropt"><input type="radio" name="clash" value="skip" checked><span><b>${L('Lewati yang terisi','Skip filled positions')}</b></span></label><label class="ropt"><input type="radio" name="clash" value="over"><span><b>${L('Timpa dengan isi file','Overwrite with the file')}</b></span></label>`:''}`,
+  can?[cancelBtn(),{t:L('Impor','Import'),cls:'ok',keep:1,fn:go}]:[{t:L('Tutup','Close')}])}
+
+/* ---------- data tidak terbaca ---------- */
+function storeRaw(go){guard('Data tidak terbaca',go,BROKEN.raw)}
+function showRecover(){const el=$('#recover');if(!el||!BROKEN)return;closeDlg();
+ el.innerHTML=`<div class="rc"><h1>${L('Data tidak bisa dibaca','Your data cannot be read')}</h1><p>${L('Ada data lab di perangkat ini, tetapi CryoPeta tidak bisa membacanya. Data itu BELUM dihapus dan tidak diubah. Sinkron Google berhenti sementara.','There is lab data on this device, but CryoPeta cannot read it. It has NOT been deleted and is not being changed. Google sync is paused.')}</p><p>${L('Unduh dulu data mentahnya, lalu pilih cara memulihkan.','Download the raw data first, then choose how to recover.')}</p>
+ <button type="button" class="btn p" data-r="raw">${L('Unduh data mentah','Download raw data')}</button>
+ <button type="button" class="btn" data-r="snaps" hidden>${L('Pulihkan dari salinan pengaman','Restore from a safety copy')}</button><div class="grp" id="rc-snaps" hidden></div>
+ <button type="button" class="btn" data-r="file">${L('Pulihkan dari file cadangan','Restore from a backup file')}</button>
+ <button type="button" class="btn d" data-r="new">${L('Mulai baru','Start fresh')}</button><input type="file" id="rc-file" accept=".json,.txt,application/json,text/plain" hidden></div>`;
+ el.hidden=false;kick3D();
+ snapList().then(list=>{const ok=list.filter(r=>r.reason!=='Data tidak terbaca');const b=el.querySelector('[data-r=snaps]'),g=el.querySelector('#rc-snaps');if(!ok.length||!b)return;b.hidden=false;g.innerHTML=snapRows(ok,'data-r')},()=>{})}
+function startFresh(){storeRaw(()=>{const bk=BROKEN;clearTimeout(gsTimer);gsOff();
+ const x=normalize({id:uid(),lab:L('Lab saya','My lab'),units:[],fields:[],log:[{t:Date.now(),m:'Lab dibuat'}]});BROKEN=null;DB={v:2,cur:x.id,labs:[x]};S=x;
+ if(!save(true)){BROKEN=bk;toast('Penyimpanan penuh atau ditolak. Data lama tidak diubah.');return}try{localStorage.setItem('cryopeta.intro','1')}catch(e){}location.reload()})}
+$('#recover').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||!BROKEN)return;const k=b.dataset.r;
+ if(k==='raw')dlBackup(BROKEN.raw,`cryopeta-data-mentah-${today()}.txt`);else if(k==='snaps'){const g=$('#rc-snaps');g.hidden=!g.hidden}else if(k==='file')$('#rc-file').click();
+ else if(k==='snapRestore')snapRestore(b.dataset.v);else if(k==='snapDl')snapDl(b.dataset.v);
+ else if(k==='new'){if(!b.dataset.armed){b.dataset.armed='1';b.textContent=L('Klik lagi: mulai dari lab kosong','Tap again: start with an empty lab');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=L('Mulai baru','Start fresh')}},3500);return}startFresh()}});
+$('#recover').addEventListener('change',e=>{if(e.target.id==='rc-file'&&e.target.files[0]){importFile(e.target.files[0]);e.target.value=''}});
 
 /* ---------- Aplikasi Android (WebView): cetak lewat Android, tombol Kembali, cek pembaruan ---------- */
 if(ANDROID){const b64=f=>new Promise((ok,no)=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(',')[1]||'');rd.onerror=()=>no(rd.error);rd.readAsDataURL(f)});
@@ -16373,10 +16644,12 @@ if(ANDROID){const b64=f=>new Promise((ok,no)=>{const rd=new FileReader();rd.onlo
  navigator.share=async d=>{if(!navigator.canShare(d))throw new TypeError('share');const f=d.files[0];const ok=window.CryoAndroid.shareFile(f.name,f.type||'application/octet-stream',await b64(f),d.title||'');if(!ok){const e=new Error('cancel');e.name='AbortError';throw e}};
  window.print=()=>{try{window.CryoAndroid.print(document.title||'CryoPeta')}catch(e){toast('Gagal membuka cetak');dispatchEvent(new Event('afterprint'))}};
  window.__cryoBack=()=>{const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden};
+  if(vis('dlg')){closeDlg();return true}if(vis('recover'))return false;
   if(drawerOpen()){closeDrawer(true);return true}if(vis('scan')){closeScan();return true}if(vis('doc')){closeDoc();return true}if(vis('set')){closeSet();return true}if(vis('wz')){closeWz();return true}if(vis('prep')){closePrep();return true}if(vis('find')){closeFind();return true}
   if(V.mode){V.mode=null;renderPanel();return true}if(V.view==='box'){openUnit(V.unitId);return true}if(V.view==='unit'){openLab();return true}if(!vis('home')&&!vis('intro')){showLaunch();return true}return false}}
 const appVer=()=>{try{return ANDROID&&window.CryoAndroid.version?window.CryoAndroid.version():''}catch(e){return ''}};
 /* ---------- start ---------- */
+if(window.__preMigrate)safeSnap('Sebelum pindah data aplikasi lama',window.__preMigrate);
 let started=false,booted=false;
 /* Splash: tampil minimal ~1 dtk sejak benar-benar tergambar (bukan sejak skrip jalan), hanya saat cold start. */
 let splashPaint=0;const SPLASH_MIN=1000;
@@ -16384,7 +16657,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{splashPaint=performance.now
 function hideSplash(){const sp=$('#splash');if(!sp||sp.dataset.h)return;sp.dataset.h='1';
  const go=()=>{const wait=Math.min(SPLASH_MIN,Math.max(0,SPLASH_MIN-(performance.now()-splashPaint)));setTimeout(()=>{sp.classList.add('done');setTimeout(()=>sp.remove(),340)},wait)};
  const chk=()=>splashPaint?go():setTimeout(chk,30);chk()}
-const start=()=>{if(started)return;started=true;renderLabSel();renderPanel();try{resize();rebuild(true)}catch(e){console.error(e);renderCrumbs()}requestAnimationFrame(loop);if(FIRST_RUN&&!REMOTE){showHome();showIntro(true)}else{showLaunch();glResume();boxLinkFromHash()}hideSplash()};
+const start=()=>{if(started)return;started=true;renderLabSel();renderPanel();try{resize();rebuild(true)}catch(e){console.error(e);renderCrumbs()}requestAnimationFrame(loop);if(BROKEN)showRecover();else if(FIRST_RUN&&!REMOTE){showHome();showIntro(true)}else{showLaunch();glResume();boxLinkFromHash()}hideSplash()};
 const boot=()=>{if(booted)return;booted=true;$('#mode').textContent=REMOTE?'Data di Google Sheet':'Data tersimpan di perangkat ini';
  if(!REMOTE)return start();
  panel.innerHTML='<p class="mut">Memuat data dari Google Sheet…</p>';syncStatus('Memuat…','');

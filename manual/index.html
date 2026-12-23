@@ -73,7 +73,7 @@ th{background:#f4f6fa}
  <h1>Manual CryoPeta</h1>
  <p class="sub">Peta freezer, kotak, dan sampel laboratorium</p>
  <p>Manual resmi untuk versi web (iPhone, Android, laptop) dan aplikasi Android.</p>
- <p class="meta">Versi aplikasi 0.24.0 · Desember 2026</p>
+ <p class="meta">Versi aplikasi 0.26.0 · Desember 2026</p>
  <div class="dl noprint"><a href="CryoPeta-Manual.pdf">Unduh manual (PDF)</a><a class="alt" href="../">Buka CryoPeta</a></div>
 </section>
 
@@ -306,7 +306,7 @@ th{background:#f4f6fa}
 </ul>
 <p>Setiap template punya tab <b>Petunjuk</b> (cara mengisi) dan tab <b>Pilihan</b> (daftar jenis unit, ukuran kotak, dan jenis sampel).</p>
 <h3>Impor</h3>
-<p>Tekan <b class="ui">Impor Excel yang sudah diisi</b> dan pilih file (.xlsx, .csv, atau cadangan .json). Unit, rak, dan kotak yang belum ada dibuat otomatis. Baris yang kolom Unit-nya diawali CONTOH dilewati. Nama kolom bahasa Indonesia maupun Inggris bisa dipakai.</p>
+<p>Tekan <b class="ui">Impor Excel yang sudah diisi</b> dan pilih file (.xlsx, .csv, atau cadangan .json). Unit, rak, dan kotak yang belum ada dibuat otomatis. Baris yang kolom Unit-nya diawali CONTOH dilewati. Nama kolom bahasa Indonesia maupun Inggris bisa dipakai. Sebelum ada yang berubah, muncul pratinjau; posisi yang sudah terisi dilewati kecuali Anda memilih menimpa.</p>
 <h3>Ekspor</h3>
 <p>Ekspor Excel menghasilkan semua sampel dalam format yang sama dengan template, jadi bisa diedit lalu diimpor lagi. Ada juga ekspor per kotak dan daftar kotak.</p>
 
@@ -320,6 +320,9 @@ th{background:#f4f6fa}
 <p>Layar lab mengingatkan bila cadangan terakhir sudah lama. Cadangan berisi semua lab di perangkat itu, termasuk kode kotak, logo lab, dan riwayat.</p>
 <h3>Pindah perangkat</h3>
 <p>Di perangkat baru buka CryoPeta, pilih <b class="ui">Pulihkan cadangan</b> (atau Pengaturan › Data › Impor), lalu pilih file cadangan (.json atau .txt) dari Drive. Label QR kotak yang sudah ditempel tetap berlaku karena kodenya ikut tersimpan.</p>
+
+<h3>Salinan pengaman</h3>
+<p>CryoPeta menyimpan salinan otomatis di perangkat sebelum memulihkan cadangan, mengimpor Excel, menghapus lab, unit, atau kotak berisi sampel, dan sebelum data Google mengganti isi yang ada. Sepuluh salinan terbaru ada di <b class="ui">Pengaturan › Data › Salinan pengaman</b>: tekan Pulihkan atau Unduh. Salinan ini hilang bila aplikasi atau data browser dihapus, jadi tetap buat cadangan.</p>
 
 <h2 id="sinkron">Sinkron Google</h2>
 <p>Sinkron Google menyimpan data lab di Google Sheet milik Anda sendiri, sehingga beberapa HP dan laptop bisa memakai data yang sama. Penyiapannya sekali saja:</p>
@@ -427,7 +430,7 @@ th{background:#f4f6fa}
  <tr><td>Font Inter dan Space Grotesk</td><td>Huruf antarmuka dan logo</td><td>SIL Open Font License 1.1</td></tr>
 </table>
 <p>Rincian dan teks lisensinya: <a href="https://github.com/tragulus/cryopeta-app/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a>.</p>
-<p style="margin-top:40px;color:var(--mut);font-size:13px">Manual CryoPeta · versi aplikasi 0.24.1.</p>
+<p style="margin-top:40px;color:var(--mut);font-size:13px">Manual CryoPeta · versi aplikasi 0.26.0.</p>
 </main>
 </body>
 </html>
